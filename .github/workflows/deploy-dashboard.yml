@@ -2,7 +2,7 @@ name: Deploy dashboard
 
 on:
   schedule:
-    - cron: "*/30 11-23 * * *"   # every 30 min, roughly 7 AM to 7 PM Eastern
+     - cron: "17,47 11-23 * * *"   # off-peak minutes, 6 AM to 7 PM Eastern (UTC hours)
   push:
     branches: [main]
     paths:
