@@ -47,9 +47,9 @@ for (const creds of accounts) {
 
 events.sort((a, b) => new Date(a.start) - new Date(b.start));
 
-fs.mkdirSync("docs", { recursive: true });
+fs.mkdirSync("desk_widget", { recursive: true });
 fs.writeFileSync(
-  "docs/events.json",
+  "desk_widget/events.json",
   JSON.stringify({ generatedAt: new Date().toISOString(), events }, null, 2)
 );
 console.log(`Wrote ${events.length} events`);
