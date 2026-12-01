@@ -3,7 +3,7 @@ import fs from "fs";
 
 const notion = new Client({ auth: process.env.NOTION_TOKEN });
 const DB_ID = process.env.TASKS_DB_ID;
-const DUE_PROP = process.env.TASKS_DUE_PROP || "Due";
+const DUE_PROP = process.env.TASKS_DUE_PROP || "Due Date";
 const DONE_PROP = process.env.TASKS_DONE_PROP || "Status";
 
 // Today's date in Eastern time, as YYYY-MM-DD
