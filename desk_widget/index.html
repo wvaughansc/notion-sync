@@ -60,7 +60,7 @@
     display: grid;
     grid-template-columns: 1fr;
     gap: 16px;
-    padding: 20px;
+    padding: 20px 20px 80px;
     align-content: center;
     max-width: 900px;
     margin: 0 auto;
@@ -111,6 +111,22 @@
   button:active { transform: scale(0.97); }
   .pomo-count { text-align: center; font-size: 14px; opacity: 0.8; margin-top: 12px; }
 
+  /* Verse */
+  .verse-text { font-size: clamp(18px, 3vw, 22px); line-height: 1.5; font-style: italic; }
+  .verse-ref { margin-top: 12px; font-size: 15px; opacity: 0.85; font-weight: 600; }
+
+  /* Tasks banner (fixed to bottom of screen) */
+  .task-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 2;
+    padding: 14px 20px calc(14px + env(safe-area-inset-bottom, 0px));
+    background: rgba(15, 25, 45, 0.5);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(255,255,255,0.18);
+    text-align: center; font-size: 17px; font-weight: 600;
+  }
+  .task-bar .overdue { color: #ffb4a8; }
+
   /* Compact layout for phones in landscape (screen height is only ~375-430px) */
   @media (orientation: landscape) and (max-height: 500px) {
     body { overflow-y: auto; }
@@ -118,7 +134,7 @@
       min-height: auto;
       align-content: start;
       gap: 10px;
-      padding: 10px 14px;
+      padding: 10px 14px 50px;
       grid-template-columns: 1fr 1fr;
     }
     .card { padding: 12px 14px; border-radius: 18px; }
@@ -138,28 +154,8 @@
     button { padding: 6px 14px; font-size: 13px; }
     .verse-text { font-size: 14px; line-height: 1.4; }
     .verse-ref { font-size: 12px; margin-top: 6px; }
-  }
-
-  /* Tasks banner */
-  .wrap { padding-bottom: 80px; }
-  .task-bar {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 2;
-    padding: 14px 20px calc(14px + env(safe-area-inset-bottom, 0px));
-    background: rgba(15, 25, 45, 0.5);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-top: 1px solid rgba(255,255,255,0.18);
-    text-align: center; font-size: 17px; font-weight: 600;
-  }
-  .task-bar .overdue { color: #ffb4a8; }
-  @media (orientation: landscape) and (max-height: 500px) {
     .task-bar { padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px)); font-size: 14px; }
-    .wrap { padding-bottom: 50px; }
   }
-  
-  /* Verse */
-  .verse-text { font-size: clamp(18px, 3vw, 22px); line-height: 1.5; font-style: italic; }
-  .verse-ref { margin-top: 12px; font-size: 15px; opacity: 0.85; font-weight: 600; }
 </style>
 </head>
 <body>
@@ -206,12 +202,15 @@
   </section>
 </div>
 
+<div class="task-bar" id="taskBar">Loading tasks…</div>
+
 <script>
-// ---------- Clock & date ----------
+// ---------- Clock & date (always Eastern time) ----------
+const TZ = { timeZone: "America/New_York" };
 function updateClock() {
   const now = new Date();
-  document.getElementById('time').textContent = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-  document.getElementById('date').textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  document.getElementById('time').textContent = now.toLocaleTimeString('en-US', { ...TZ, hour: 'numeric', minute: '2-digit' });
+  document.getElementById('date').textContent = now.toLocaleDateString('en-US', { ...TZ, weekday: 'long', month: 'long', day: 'numeric' });
 }
 updateClock();
 setInterval(updateClock, 1000);
@@ -254,36 +253,50 @@ function setBackground(key, isNight) {
   document.body.className = isNight && key !== 'storm' && key !== 'rain' ? 'night' : key;
 }
 
+function renderWeather(data) {
+  const c = data.current;
+  const d = data.daily;
+  const info = WMO[c.weather_code] || { label: 'Unknown', icon: '🌡️', bg: 'cloudy' };
+
+  document.getElementById('wIcon').textContent = info.icon;
+  document.getElementById('wTemp').textContent = Math.round(c.temperature_2m) + '°';
+  document.getElementById('wCond').textContent = info.label;
+  document.getElementById('wMeta').textContent =
+    `Feels like ${Math.round(c.apparent_temperature)}° · Humidity ${c.relative_humidity_2m}% · Wind ${Math.round(c.wind_speed_10m)} mph · High ${Math.round(d.temperature_2m_max[0])}° / Low ${Math.round(d.temperature_2m_min[0])}°`;
+
+  setBackground(info.bg, c.is_day === 0);
+}
+
+let lastWeather = null;
+
 async function loadWeather() {
   const status = document.getElementById('wStatus');
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${GREER.lat}&longitude=${GREER.lon}` +
+    `&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,is_day,relative_humidity_2m` +
+    `&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max` +
+    `&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York&forecast_days=1`;
   try {
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${GREER.lat}&longitude=${GREER.lon}` +
-      `&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,is_day,relative_humidity_2m` +
-      `&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max` +
-      `&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York&forecast_days=1`;
     const res = await fetch(url);
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const data = await res.json();
-    const c = data.current;
-    const d = data.daily;
-    const info = WMO[c.weather_code] || { label: 'Unknown', icon: '🌡️', bg: 'cloudy' };
+    if (data.error) throw new Error(data.reason || 'service error');
 
-    document.getElementById('wIcon').textContent = info.icon;
-    document.getElementById('wTemp').textContent = Math.round(c.temperature_2m) + '°';
-    document.getElementById('wCond').textContent = info.label;
-    document.getElementById('wMeta').textContent =
-      `Feels like ${Math.round(c.apparent_temperature)}° · Humidity ${c.relative_humidity_2m}% · Wind ${Math.round(c.wind_speed_10m)} mph · High ${Math.round(d.temperature_2m_max[0])}° / Low ${Math.round(d.temperature_2m_min[0])}°`;
-
-    setBackground(info.bg, c.is_day === 0);
-    status.textContent = `Updated ${new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`;
+    lastWeather = data;
+    renderWeather(data);
+    status.textContent = `Updated ${new Date().toLocaleTimeString('en-US', { ...TZ, hour: 'numeric', minute: '2-digit' })}`;
+    setTimeout(loadWeather, 10 * 60 * 1000); // normal refresh: every 10 min
   } catch (err) {
-    document.getElementById('wCond').textContent = 'Weather unavailable';
-    status.textContent = 'Retrying in 5 minutes…';
     console.error(err);
+    if (lastWeather) {
+      status.textContent = 'Service busy, showing last reading. Retrying…';
+    } else {
+      document.getElementById('wCond').textContent = 'Weather unavailable';
+      status.textContent = 'Service busy. Retrying…';
+    }
+    setTimeout(loadWeather, 2 * 60 * 1000); // on failure: retry in 2 min
   }
 }
 loadWeather();
-setInterval(loadWeather, 10 * 60 * 1000); // refresh every 10 min
 
 // Rain streaks
 (function makeDrops() {
@@ -404,6 +417,25 @@ const VERSES = [
   document.getElementById('verseText').textContent = `“${v.text}”`;
   document.getElementById('verseRef').textContent = v.ref;
 })();
+
+// ---------- Notion tasks banner (reads tasks.json built by GitHub Actions) ----------
+async function loadTasks() {
+  const bar = document.getElementById('taskBar');
+  try {
+    const res = await fetch('tasks.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const d = await res.json();
+    const n = d.remaining;
+    let text = n === 0 ? 'All caught up ✓' : `${n} task${n === 1 ? '' : 's'} remaining`;
+    if (d.overdue > 0) text += ` · <span class="overdue">${d.overdue} overdue</span>`;
+    bar.innerHTML = text;
+  } catch (err) {
+    console.error(err);
+    bar.textContent = 'Tasks unavailable';
+  }
+  setTimeout(loadTasks, 15 * 60 * 1000);
+}
+loadTasks();
 </script>
 </body>
 </html>
