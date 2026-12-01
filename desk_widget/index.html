@@ -140,6 +140,23 @@
     .verse-ref { font-size: 12px; margin-top: 6px; }
   }
 
+  /* Tasks banner */
+  .wrap { padding-bottom: 80px; }
+  .task-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 2;
+    padding: 14px 20px calc(14px + env(safe-area-inset-bottom, 0px));
+    background: rgba(15, 25, 45, 0.5);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-top: 1px solid rgba(255,255,255,0.18);
+    text-align: center; font-size: 17px; font-weight: 600;
+  }
+  .task-bar .overdue { color: #ffb4a8; }
+  @media (orientation: landscape) and (max-height: 500px) {
+    .task-bar { padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px)); font-size: 14px; }
+    .wrap { padding-bottom: 50px; }
+  }
+  
   /* Verse */
   .verse-text { font-size: clamp(18px, 3vw, 22px); line-height: 1.5; font-style: italic; }
   .verse-ref { margin-top: 12px; font-size: 15px; opacity: 0.85; font-weight: 600; }
