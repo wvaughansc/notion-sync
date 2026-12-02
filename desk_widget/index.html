@@ -37,7 +37,7 @@
   body.night   { --sky-top: #0b1026; --sky-bottom: #26336b; }
 
   .overlay {
-    position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    position: fixed; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; z-index: 0;
     overflow: hidden;
   }
   .drop {
@@ -71,6 +71,7 @@
     .weather-card { grid-column: 2 / 3; grid-row: 1 / 2; }
     .pomodoro-card { grid-column: 1 / 2; grid-row: 2 / 3; }
     .verse-card { grid-column: 2 / 3; grid-row: 2 / 3; }
+    .calendar-card { grid-column: 1 / 3; grid-row: 3 / 4; }
   }
 
   .card {
@@ -110,6 +111,16 @@
   }
   button:active { transform: scale(0.97); }
   .pomo-count { text-align: center; font-size: 14px; opacity: 0.8; margin-top: 12px; }
+
+  /* Calendar */
+  .event { display: flex; gap: 12px; padding: 6px 0; border-top: 1px solid rgba(255,255,255,0.12); font-size: 16px; }
+  .event:first-of-type { border-top: 0; }
+  .event-time { flex: 0 0 92px; opacity: 0.8; font-variant-numeric: tabular-nums; }
+  .event-title { flex: 1; min-width: 0; }
+  .event-loc { display: block; font-size: 13px; opacity: 0.7; }
+  .event.now .event-time, .event.now .event-title { font-weight: 700; }
+  .cal-empty { font-size: 16px; opacity: 0.85; }
+  .cal-status { font-size: 12px; opacity: 0.6; margin-top: 8px; }
 
   /* Verse */
   .verse-text { font-size: clamp(18px, 3vw, 22px); line-height: 1.5; font-style: italic; }
@@ -154,6 +165,11 @@
     button { padding: 6px 14px; font-size: 13px; }
     .verse-text { font-size: 14px; line-height: 1.4; }
     .verse-ref { font-size: 12px; margin-top: 6px; }
+    .calendar-card { grid-column: 1 / 3; }
+    .event { font-size: 13px; padding: 3px 0; }
+    .event-time { flex-basis: 76px; }
+    .event-loc { font-size: 11px; }
+    .cal-status { display: none; }
     .task-bar { padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px)); font-size: 14px; }
   }
 </style>
@@ -200,6 +216,12 @@
     <div class="verse-text" id="verseText"></div>
     <div class="verse-ref" id="verseRef"></div>
   </section>
+
+  <section class="card calendar-card">
+    <div class="label">Today</div>
+    <div id="events"><div class="cal-empty">Loading calendar…</div></div>
+    <div class="cal-status" id="calStatus"></div>
+  </section>
 </div>
 
 <div class="task-bar" id="taskBar">Loading tasks…</div>
@@ -207,10 +229,11 @@
 <script>
 // ---------- Clock & date (always Eastern time) ----------
 const TZ = { timeZone: "America/New_York" };
+function tzOpts(o) { return Object.assign({}, TZ, o); } // avoids object spread for old iOS Safari
 function updateClock() {
   const now = new Date();
-  document.getElementById('time').textContent = now.toLocaleTimeString('en-US', { ...TZ, hour: 'numeric', minute: '2-digit' });
-  document.getElementById('date').textContent = now.toLocaleDateString('en-US', { ...TZ, weekday: 'long', month: 'long', day: 'numeric' });
+  document.getElementById('time').textContent = now.toLocaleTimeString('en-US', tzOpts({ hour: 'numeric', minute: '2-digit' }));
+  document.getElementById('date').textContent = now.toLocaleDateString('en-US', tzOpts({ weekday: 'long', month: 'long', day: 'numeric' }));
 }
 updateClock();
 setInterval(updateClock, 1000);
@@ -263,11 +286,16 @@ function renderWeather(data) {
   document.getElementById('wCond').textContent = info.label;
   document.getElementById('wMeta').textContent =
     `Feels like ${Math.round(c.apparent_temperature)}° · Humidity ${c.relative_humidity_2m}% · Wind ${Math.round(c.wind_speed_10m)} mph · High ${Math.round(d.temperature_2m_max[0])}° / Low ${Math.round(d.temperature_2m_min[0])}°`;
+  const pop = d.precipitation_probability_max && d.precipitation_probability_max[0];
+  if (pop !== null && pop !== undefined) {
+    document.getElementById('wMeta').textContent += ' · Chance of rain ' + pop + '%';
+  }
 
   setBackground(info.bg, c.is_day === 0);
 }
 
 let lastWeather = null;
+let weatherTimer = null;
 
 async function loadWeather() {
   const status = document.getElementById('wStatus');
@@ -283,8 +311,9 @@ async function loadWeather() {
 
     lastWeather = data;
     renderWeather(data);
-    status.textContent = `Updated ${new Date().toLocaleTimeString('en-US', { ...TZ, hour: 'numeric', minute: '2-digit' })}`;
-    setTimeout(loadWeather, 10 * 60 * 1000); // normal refresh: every 10 min
+    status.textContent = `Updated ${new Date().toLocaleTimeString('en-US', tzOpts({ hour: 'numeric', minute: '2-digit' }))}`;
+    clearTimeout(weatherTimer);
+    weatherTimer = setTimeout(loadWeather, 10 * 60 * 1000); // normal refresh: every 10 min
   } catch (err) {
     console.error(err);
     if (lastWeather) {
@@ -293,7 +322,8 @@ async function loadWeather() {
       document.getElementById('wCond').textContent = 'Weather unavailable';
       status.textContent = 'Service busy. Retrying…';
     }
-    setTimeout(loadWeather, 2 * 60 * 1000); // on failure: retry in 2 min
+    clearTimeout(weatherTimer);
+    weatherTimer = setTimeout(loadWeather, 2 * 60 * 1000); // on failure: retry in 2 min
   }
 }
 loadWeather();
@@ -409,16 +439,104 @@ const VERSES = [
   { text: "Walk by faith, not by sight.", ref: "2 Corinthians 5:7" },
   { text: "The joy of the Lord is your strength.", ref: "Nehemiah 8:10" }
 ];
-(function showVerse() {
-  const now = new Date();
-  const start = new Date(now.getFullYear(), 0, 0);
-  const dayOfYear = Math.floor((now - start) / 86400000);
-  const v = VERSES[dayOfYear % VERSES.length];
-  document.getElementById('verseText').textContent = `“${v.text}”`;
-  document.getElementById('verseRef').textContent = v.ref;
-})();
+async function loadVerse() {
+  const textEl = document.getElementById('verseText');
+  const refEl = document.getElementById('verseRef');
+  const day = new Date().toLocaleDateString('en-CA', TZ);
+  function show(text, ref) {
+    textEl.textContent = '\u201C' + text + '\u201D';
+    refEl.textContent = ref;
+  }
+  // Reuse today's verse so it stays the same all day
+  try {
+    const saved = JSON.parse(localStorage.getItem('verseOfDay') || 'null');
+    if (saved && saved.day === day) { show(saved.text, saved.ref); return; }
+  } catch (e) {}
+  try {
+    // OurManna: free verse-of-the-day API, no key required
+    const res = await fetch('https://beta.ourmanna.com/api/v1/get?format=json');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const d = (await res.json()).verse.details;
+    const text = d.text.replace(/\s+/g, ' ').trim();
+    const ref = d.reference + (d.version ? ' (' + d.version + ')' : '');
+    show(text, ref);
+    try { localStorage.setItem('verseOfDay', JSON.stringify({ day: day, text: text, ref: ref })); } catch (e) {}
+  } catch (err) {
+    console.error(err);
+    // Offline fallback: rotate the built-in list by day of year
+    const now = new Date();
+    const dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+    const v = VERSES[dayOfYear % VERSES.length];
+    show(v.text, v.ref + ' (KJV)');
+  }
+}
+loadVerse();
 
+// ---------- Google Calendar (reads events.json built by GitHub Actions) ----------
+let eventsTimer = null;
+function eventTime(e) {
+  if (e.allDay) return 'All day';
+  return new Date(e.start).toLocaleTimeString('en-US', tzOpts({ hour: 'numeric', minute: '2-digit' }));
+}
+async function loadEvents() {
+  const box = document.getElementById('events');
+  const status = document.getElementById('calStatus');
+  try {
+    const res = await fetch('events.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const d = await res.json();
+    const now = Date.now();
+    // Drop timed events that have already ended; keep all-day events
+    const upcoming = d.events.filter(function (e) {
+      return e.allDay || !e.end || new Date(e.end).getTime() > now;
+    }).slice(0, 5);
+
+    box.innerHTML = '';
+    if (upcoming.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'cal-empty';
+      empty.textContent = 'Nothing else on the calendar today';
+      box.appendChild(empty);
+    }
+    upcoming.forEach(function (e) {
+      const row = document.createElement('div');
+      row.className = 'event' + (!e.allDay && new Date(e.start).getTime() <= now ? ' now' : '');
+      const time = document.createElement('div');
+      time.className = 'event-time';
+      time.textContent = eventTime(e);
+      const title = document.createElement('div');
+      title.className = 'event-title';
+      title.textContent = e.title; // textContent: event titles are untrusted
+      if (e.location) {
+        const loc = document.createElement('span');
+        loc.className = 'event-loc';
+        loc.textContent = e.location;
+        title.appendChild(loc);
+      }
+      row.appendChild(time);
+      row.appendChild(title);
+      box.appendChild(row);
+    });
+
+    const ageMin = (now - new Date(d.generatedAt).getTime()) / 60000;
+    status.textContent = ageMin > 120
+      ? 'Calendar last synced ' + Math.round(ageMin / 60) + ' h ago'
+      : 'Synced ' + new Date(d.generatedAt).toLocaleTimeString('en-US', tzOpts({ hour: 'numeric', minute: '2-digit' }));
+  } catch (err) {
+    console.error(err);
+    box.innerHTML = '';
+    const msg = document.createElement('div');
+    msg.className = 'cal-empty';
+    msg.textContent = 'Calendar unavailable';
+    box.appendChild(msg);
+    status.textContent = '';
+  }
+  clearTimeout(eventsTimer);
+  eventsTimer = setTimeout(loadEvents, 5 * 60 * 1000);
+}
+loadEvents();
 // ---------- Notion tasks banner (reads tasks.json built by GitHub Actions) ----------
+let tasksTimer = null;
 async function loadTasks() {
   const bar = document.getElementById('taskBar');
   try {
@@ -433,9 +551,26 @@ async function loadTasks() {
     console.error(err);
     bar.textContent = 'Tasks unavailable';
   }
-  setTimeout(loadTasks, 15 * 60 * 1000);
+  clearTimeout(tasksTimer);
+  tasksTimer = setTimeout(loadTasks, 15 * 60 * 1000);
 }
 loadTasks();
+
+// ---------- Wake-up refresh ----------
+// iOS freezes timers while the screen is locked or the tab is hidden, so data goes stale.
+// Refresh as soon as the page becomes visible again, and reload fully if it has been open > 6 h.
+const pageLoadedAt = Date.now();
+function onWake() {
+  if (document.hidden) return;
+  updateClock();
+  if (Date.now() - pageLoadedAt > 6 * 3600 * 1000 && !timerId) { location.reload(); return; }
+  loadWeather();
+  loadTasks();
+  loadEvents();
+  loadVerse();
+}
+document.addEventListener('visibilitychange', onWake);
+window.addEventListener('pageshow', onWake);
 </script>
 </body>
 </html>
