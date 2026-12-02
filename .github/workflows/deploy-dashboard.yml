@@ -26,6 +26,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     env:
       TZ: America/New_York
+      GOOGLE_CALENDAR_CREDS: ${{ secrets.GOOGLE_CALENDAR_CREDS }}
       NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
       TASKS_DB_ID: ${{ secrets.TASKS_DB_ID }}
     steps:
@@ -33,8 +34,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npm install --no-save @notionhq/client
+      # v5 of the Notion SDK removed databases.query, so stay on v2
+      - run: npm install --no-save @notionhq/client@2 googleapis
+      # continue-on-error: one failing source should not block the whole deploy
       - run: node desk_widget/scripts/fetch-tasks.mjs
+        continue-on-error: true
+      - run: node desk_widget/scripts/fetch-today.mjs
+        continue-on-error: true
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
