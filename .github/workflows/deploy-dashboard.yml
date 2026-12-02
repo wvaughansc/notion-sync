@@ -26,7 +26,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     env:
       TZ: America/New_York
-      GOOGLE_CALENDAR_CREDS: ${{ secrets.GOOGLE_CALENDAR_CREDS }}
+      ICAL_URLS: ${{ secrets.ICAL_URLS }}
       NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
       TASKS_DB_ID: ${{ secrets.TASKS_DB_ID }}
     steps:
@@ -35,7 +35,7 @@ jobs:
         with:
           node-version: 20
       # v5 of the Notion SDK removed databases.query, so stay on v2
-      - run: npm install --no-save @notionhq/client@2 googleapis
+      - run: npm install --no-save @notionhq/client@2 node-ical
       # continue-on-error: one failing source should not block the whole deploy
       - run: node desk_widget/scripts/fetch-tasks.mjs
         continue-on-error: true
@@ -47,4 +47,3 @@ jobs:
           path: desk_widget
       - id: deployment
         uses: actions/deploy-pages@v4
-
