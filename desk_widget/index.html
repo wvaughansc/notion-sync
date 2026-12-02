@@ -138,41 +138,63 @@
   }
   .task-bar .overdue { color: #ffb4a8; }
 
-  /* Compact layout for phones in landscape (screen height is only ~375-430px) */
+  /* Manual redeploy button */
+  .refresh-wrap { position: fixed; z-index: 3; top: calc(6px + env(safe-area-inset-top, 0px)); right: 8px; display: flex; align-items: center; gap: 8px; }
+  #refreshBtn { width: 30px; height: 30px; padding: 0; border-radius: 50%; font-size: 16px; line-height: 1; opacity: 0.55; background: rgba(15,25,45,0.35); }
+  #refreshBtn.busy { animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #refreshMsg { font-size: 12px; opacity: 0.85; background: rgba(15,25,45,0.5); padding: 3px 8px; border-radius: 10px; display: none; }
+
+  /* Compact layout for phones in landscape: everything fits on one screen, no scrolling.
+     Left column: clock + calendar. Right column: weather, Pomodoro, verse. */
   @media (orientation: landscape) and (max-height: 500px) {
-    body { overflow-y: auto; }
+    html, body { height: 100%; overflow: hidden; }
+    body { overflow-y: hidden; }
     .wrap {
-      min-height: auto;
-      align-content: start;
-      gap: 10px;
-      padding: 10px 14px 50px;
+      height: 100%; min-height: 0;
+      align-content: stretch;
+      gap: 8px;
+      padding: 8px 12px 44px;
+      max-width: none;
       grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto minmax(0, 1fr);
     }
-    .card { padding: 12px 14px; border-radius: 18px; }
-    .label { font-size: 10px; margin-bottom: 4px; }
-    .time { font-size: 50px; }
-    .date { font-size: 15px; margin-top: 4px; }
-    .weather-main { gap: 10px; }
-    .weather-icon { font-size: 40px; }
-    .temp { font-size: 40px; }
-    .condition { font-size: 14px; margin-top: 2px; }
-    .weather-meta { font-size: 11px; margin-top: 6px; line-height: 1.4; }
+    .card { padding: 8px 12px; border-radius: 16px; min-height: 0; overflow: hidden; }
+    .clock-card    { grid-column: 1; grid-row: 1; }
+    .calendar-card { grid-column: 1; grid-row: 2 / 4; }
+    .weather-card  { grid-column: 2; grid-row: 1; }
+    .pomodoro-card { grid-column: 2; grid-row: 2; }
+    .verse-card    { grid-column: 2; grid-row: 3; }
+
+    .label { font-size: 9px; margin-bottom: 2px; letter-spacing: 0.12em; }
+    .time { font-size: 48px; }
+    .date { font-size: 14px; margin-top: 2px; }
+
+    .weather-main { gap: 8px; }
+    .weather-icon { font-size: 34px; }
+    .temp { font-size: 34px; }
+    .condition { font-size: 13px; margin-top: 0; }
+    .weather-meta { font-size: 10px; margin-top: 3px; line-height: 1.3; }
     .weather-status { display: none; }
-    .pomo-display { font-size: 48px; }
-    .pomo-mode { font-size: 12px; margin-bottom: 4px; }
-    .pomo-controls { margin-top: 8px; gap: 8px; }
-    .pomo-count { font-size: 11px; margin-top: 6px; }
-    button { padding: 6px 14px; font-size: 13px; }
-    .verse-text { font-size: 14px; line-height: 1.4; }
-    .verse-ref { font-size: 12px; margin-top: 6px; }
-    .calendar-card { grid-column: 1 / 3; }
+
+    /* Pomodoro: one row of time + buttons */
+    .pomo-mode { font-size: 11px; margin-bottom: 0; text-align: left; }
+    .pomo-display { font-size: 32px; text-align: left; display: inline-block; vertical-align: middle; }
+    .pomo-controls { display: inline-flex; margin: 0 0 0 10px; gap: 5px; vertical-align: middle; flex-wrap: nowrap; }
+    .pomo-count { font-size: 10px; margin-top: 0; text-align: left; }
+    button { padding: 4px 10px; font-size: 12px; }
+
+    .verse-text { font-size: 12px; line-height: 1.3; }
+    .verse-ref { font-size: 11px; margin-top: 3px; }
+
     .event { font-size: 13px; padding: 3px 0; }
-    .event-time { flex-basis: 76px; }
-    .event-loc { font-size: 11px; }
+    .event-time { flex-basis: 72px; }
+    .event-loc { font-size: 10px; }
+    .cal-empty { font-size: 13px; }
     .cal-status { display: none; }
-    .task-bar { padding: 8px 14px calc(8px + env(safe-area-inset-bottom, 0px)); font-size: 14px; }
-  }
-</style>
+
+    .task-bar { padding: 7px 14px calc(7px + env(safe-area-inset-bottom, 0px)); font-size: 14px; }
+  }</style>
 </head>
 <body>
 <div class="overlay" aria-hidden="true">
@@ -222,6 +244,11 @@
     <div id="events"><div class="cal-empty">Loading calendar…</div></div>
     <div class="cal-status" id="calStatus"></div>
   </section>
+</div>
+
+<div class="refresh-wrap">
+  <span id="refreshMsg"></span>
+  <button id="refreshBtn" title="Refresh from GitHub" aria-label="Refresh from GitHub">&#8635;</button>
 </div>
 
 <div class="task-bar" id="taskBar">Loading tasks…</div>
@@ -556,6 +583,90 @@ async function loadTasks() {
 }
 loadTasks();
 
+// ---------- Manual refresh: triggers the GitHub Actions deploy ----------
+// Needs a fine-grained personal access token limited to THIS repo with "Actions: Read and write".
+// It is typed in once on the device and kept in localStorage. Never put it in this file (the repo is public).
+const WORKFLOW_FILE = 'deploy-dashboard.yml';
+const WORKFLOW_REF = 'main';
+const refreshBtn = document.getElementById('refreshBtn');
+const refreshMsg = document.getElementById('refreshMsg');
+let refreshBusy = false;
+let msgTimer = null;
+
+function say(text, ms) {
+  refreshMsg.textContent = text;
+  refreshMsg.style.display = text ? 'block' : 'none';
+  clearTimeout(msgTimer);
+  if (ms) msgTimer = setTimeout(function () { refreshMsg.style.display = 'none'; }, ms);
+}
+function repoInfo() {
+  // https://OWNER.github.io/REPO/ -> OWNER/REPO
+  let saved = localStorage.getItem('ghRepo');
+  if (!saved) {
+    const owner = location.hostname.split('.')[0];
+    const repo = location.pathname.split('/')[1];
+    saved = (location.hostname.slice(-10) === '.github.io' && repo) ? owner + '/' + repo : '';
+  }
+  if (!saved) {
+    saved = (prompt('GitHub repo (owner/name):') || '').trim();
+    if (saved) localStorage.setItem('ghRepo', saved);
+  }
+  return saved;
+}
+async function stamp(file) {
+  try {
+    const r = await fetch(file + '?t=' + Date.now(), { cache: 'no-store' });
+    return r.ok ? (await r.json()).generatedAt : null;
+  } catch (e) { return null; }
+}
+async function manualRefresh() {
+  if (refreshBusy) return;
+  const repo = repoInfo();
+  if (!repo) return;
+  let token = localStorage.getItem('ghToken');
+  if (!token) {
+    token = (prompt('Paste GitHub token (Actions: read/write on this repo only):') || '').trim();
+    if (!token) return;
+    localStorage.setItem('ghToken', token);
+  }
+  refreshBusy = true;
+  refreshBtn.classList.add('busy');
+  say('Starting refresh…');
+  try {
+    const before = [await stamp('tasks.json'), await stamp('events.json')];
+    const res = await fetch('https://api.github.com/repos/' + repo + '/actions/workflows/' + WORKFLOW_FILE + '/dispatches', {
+      method: 'POST',
+      headers: { 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ref: WORKFLOW_REF })
+    });
+    if (res.status === 401 || res.status === 403 || res.status === 404) {
+      localStorage.removeItem('ghToken'); // bad or expired token: ask again next tap
+      throw new Error('Token rejected (' + res.status + ')');
+    }
+    if (res.status !== 204) throw new Error('GitHub error ' + res.status);
+
+    // Deploys take about 1-2 min. Poll until the data files change, up to 4 min.
+    say('Deploying…');
+    for (let i = 0; i < 16; i++) {
+      await new Promise(function (ok) { setTimeout(ok, 15000); });
+      const now = [await stamp('tasks.json'), await stamp('events.json')];
+      if (now[0] !== before[0] || now[1] !== before[1]) {
+        loadTasks(); loadEvents(); loadWeather();
+        say('Updated', 4000);
+        return;
+      }
+    }
+    loadTasks(); loadEvents(); loadWeather();
+    say('Still deploying, check later', 6000);
+  } catch (err) {
+    console.error(err);
+    say(err.message || 'Refresh failed', 6000);
+  } finally {
+    refreshBusy = false;
+    refreshBtn.classList.remove('busy');
+  }
+}
+refreshBtn.addEventListener('click', manualRefresh);
 // ---------- Wake-up refresh ----------
 // iOS freezes timers while the screen is locked or the tab is hidden, so data goes stale.
 // Refresh as soon as the page becomes visible again, and reload fully if it has been open > 6 h.
