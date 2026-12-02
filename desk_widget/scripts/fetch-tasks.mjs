@@ -50,3 +50,4 @@ fs.writeFileSync(
   JSON.stringify({ generatedAt: new Date().toISOString(), remaining: open.length, overdue }, null, 2)
 );
 console.log(`Remaining: ${open.length}, overdue: ${overdue}`);
+
