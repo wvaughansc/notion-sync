@@ -1,83 +1,52 @@
-import { google } from "googleapis";
+import { Client } from "@notionhq/client";
 import fs from "fs";
 
-// GOOGLE_CALENDAR_CREDS: one JSON object, or an array of them for several Google accounts:
-// { "client_id": "...", "client_secret": "...", "refresh_token": "..." }
-const rawEnv = process.env.GOOGLE_CALENDAR_CREDS;
-if (!rawEnv) {
-  console.error("GOOGLE_CALENDAR_CREDS is not set");
-  process.exit(1);
-}
-const raw = JSON.parse(rawEnv);
-const accounts = Array.isArray(raw) ? raw : [raw];
+const notion = new Client({ auth: process.env.NOTION_TOKEN });
+const DB_ID = process.env.TASKS_DB_ID;
+const DUE_PROP = process.env.TASKS_DUE_PROP || "Due Date";
+const DONE_PROP = process.env.TASKS_DONE_PROP || "Status";
 
-// Start and end of today in Eastern time (workflow sets TZ)
-const dayStart = new Date();
-dayStart.setHours(0, 0, 0, 0);
-const dayEnd = new Date(dayStart);
-dayEnd.setDate(dayEnd.getDate() + 1);
+// Today's date in Eastern time, as YYYY-MM-DD
+const today = new Intl.DateTimeFormat("en-CA", {
+  timeZone: "America/New_York",
+  year: "numeric", month: "2-digit", day: "2-digit",
+}).format(new Date());
 
-const events = [];
-const seen = new Set();
-let failures = 0;
-
-for (const creds of accounts) {
-  try {
-    const auth = new google.auth.OAuth2(creds.client_id, creds.client_secret);
-    auth.setCredentials({ refresh_token: creds.refresh_token });
-    const calendar = google.calendar({ version: "v3", auth });
-
-    const list = await calendar.calendarList.list();
-    for (const cal of list.data.items || []) {
-      try {
-        const res = await calendar.events.list({
-          calendarId: cal.id,
-          timeMin: dayStart.toISOString(),
-          timeMax: dayEnd.toISOString(),
-          singleEvents: true,
-          orderBy: "startTime",
-        });
-        for (const e of res.data.items || []) {
-          if (e.status === "cancelled" || !e.start) continue;
-          const me = (e.attendees || []).find((a) => a.self);
-          if (me && me.responseStatus === "declined") continue;
-
-          const start = e.start.dateTime || e.start.date;
-          const key = `${e.summary}|${start}`;
-          if (seen.has(key)) continue; // same event visible from two calendars/accounts
-          seen.add(key);
-
-          events.push({
-            title: e.summary || "Untitled",
-            start,
-            end: e.end?.dateTime || e.end?.date || null,
-            allDay: !e.start.dateTime,
-            location: e.location || null,
-            calendar: cal.summary || null,
-          });
-        }
-      } catch (err) {
-        failures++;
-        console.error(`Calendar "${cal.summary}" failed: ${err.message}`);
-      }
-    }
-  } catch (err) {
-    failures++;
-    console.error(`Account failed: ${err.message}`);
-  }
+function isDone(page) {
+  const p = page.properties[DONE_PROP];
+  if (!p) return false;
+  if (p.type === "checkbox") return p.checkbox === true;
+  if (p.type === "status") return p.status?.name === "Done";
+  if (p.type === "select") return p.select?.name === "Done";
+  return false;
 }
 
-// Nothing worked: fail the step so the previous good events.json is not replaced by an empty one
-if (failures > 0 && events.length === 0) {
-  console.error("All calendar requests failed");
-  process.exit(1);
+async function fetchAll() {
+  const results = [];
+  let cursor;
+  do {
+    const res = await notion.databases.query({
+      database_id: DB_ID,
+      start_cursor: cursor,
+      filter: { property: DUE_PROP, date: { on_or_before: today } },
+    });
+    results.push(...res.results);
+    cursor = res.has_more ? res.next_cursor : undefined;
+  } while (cursor);
+  return results;
 }
 
-events.sort((a, b) => new Date(a.start) - new Date(b.start));
+const pages = await fetchAll();
+const open = pages.filter((p) => !isDone(p));
+
+const overdue = open.filter((p) => {
+  const due = p.properties[DUE_PROP]?.date?.start;
+  return due && due.slice(0, 10) < today;
+}).length;
 
 fs.mkdirSync("desk_widget", { recursive: true });
 fs.writeFileSync(
-  "desk_widget/events.json",
-  JSON.stringify({ generatedAt: new Date().toISOString(), events }, null, 2)
+  "desk_widget/tasks.json",
+  JSON.stringify({ generatedAt: new Date().toISOString(), remaining: open.length, overdue }, null, 2)
 );
-console.log(`Wrote ${events.length} events`);
+console.log(`Remaining: ${open.length}, overdue: ${overdue}`);
