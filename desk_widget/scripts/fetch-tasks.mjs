@@ -5,12 +5,23 @@ const notion = new Client({ auth: process.env.NOTION_TOKEN });
 const DB_ID = process.env.TASKS_DB_ID;
 const DUE_PROP = process.env.TASKS_DUE_PROP || "Due Date";
 const DONE_PROP = process.env.TASKS_DONE_PROP || "Status";
+const PRIORITY_PROP = process.env.TASKS_PRIORITY_PROP || "Priority";
+const TITLE_PROP = process.env.TASKS_TITLE_PROP || ""; // optional: the title column is auto-detected when unset
+const MAX_TASKS = Number(process.env.TASKS_MAX || 8); // how many rows the widget shows
 
 // Today's date in Eastern time, as YYYY-MM-DD
 const today = new Intl.DateTimeFormat("en-CA", {
   timeZone: "America/New_York",
   year: "numeric", month: "2-digit", day: "2-digit",
 }).format(new Date());
+
+// Anything not listed sorts below low priority
+const PRIORITY_RANK = {
+  p0: 0, p1: 0, urgent: 0,
+  p2: 1, high: 1,
+  p3: 2, medium: 2, normal: 2,
+  p4: 3, low: 3,
+};
 
 function isDone(page) {
   const p = page.properties[DONE_PROP];
@@ -19,6 +30,34 @@ function isDone(page) {
   if (p.type === "status") return p.status?.name === "Done";
   if (p.type === "select") return p.select?.name === "Done";
   return false;
+}
+
+function plain(richText) {
+  return (richText || []).map((t) => t.plain_text).join("").trim();
+}
+
+function titleOf(page) {
+  const named = TITLE_PROP ? page.properties[TITLE_PROP] : null;
+  const prop = named || Object.values(page.properties).find((p) => p.type === "title");
+  return (prop?.title && plain(prop.title)) || "Untitled";
+}
+
+function priorityOf(page) {
+  const p = page.properties[PRIORITY_PROP];
+  if (!p) return null;
+  if (p.type === "select") return p.select?.name || null;
+  if (p.type === "status") return p.status?.name || null;
+  if (p.type === "rich_text") return plain(p.rich_text) || null;
+  return null;
+}
+
+function dueOf(page) {
+  return page.properties[DUE_PROP]?.date?.start?.slice(0, 10) || null;
+}
+
+function rank(priority) {
+  const key = (priority || "").toLowerCase().trim();
+  return key in PRIORITY_RANK ? PRIORITY_RANK[key] : 4;
 }
 
 async function fetchAll() {
@@ -39,14 +78,46 @@ async function fetchAll() {
 const pages = await fetchAll();
 const open = pages.filter((p) => !isDone(p));
 
-const overdue = open.filter((p) => {
-  const due = p.properties[DUE_PROP]?.date?.start;
-  return due && due.slice(0, 10) < today;
-}).length;
+// Overdue first, then by priority, then alphabetically — the widget renders this order
+const items = open
+  .map((p) => {
+    const due = dueOf(p);
+    return {
+      title: titleOf(p),
+      priority: priorityOf(p),
+      overdue: Boolean(due && due < today),
+      due,
+    };
+  })
+  .sort((a, b) => {
+    if (a.due !== b.due) {
+      if (!a.due) return 1;
+      if (!b.due) return -1;
+      return a.due < b.due ? -1 : 1;
+    }
+    if (rank(a.priority) !== rank(b.priority)) return rank(a.priority) - rank(b.priority);
+    return a.title.localeCompare(b.title);
+  });
+
+const overdue = items.filter((t) => t.overdue).length;
+const listed = items.slice(0, MAX_TASKS).map((t) => ({
+  title: t.title,
+  priority: t.priority,
+  overdue: t.overdue,
+}));
 
 fs.mkdirSync("desk_widget", { recursive: true });
 fs.writeFileSync(
   "desk_widget/tasks.json",
-  JSON.stringify({ generatedAt: new Date().toISOString(), remaining: open.length, overdue }, null, 2)
+  JSON.stringify(
+    {
+      generatedAt: new Date().toISOString(),
+      remaining: items.length,
+      overdue,
+      tasks: listed,
+    },
+    null,
+    2
+  )
 );
-console.log(`Remaining: ${open.length}, overdue: ${overdue}`);
+console.log(`Remaining: ${items.length}, overdue: ${overdue}, listed: ${listed.length}`);
