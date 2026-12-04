@@ -67,7 +67,7 @@
     overflow-y: auto; -webkit-overflow-scrolling: touch;
     overscroll-behavior-y: contain;
     touch-action: pan-y; /* vertical scrolling only: sideways swipes belong to the pager */
-    padding: calc(20px + env(safe-area-inset-top, 0px)) env(safe-area-inset-right, 0px) calc(86px + env(safe-area-inset-bottom, 0px)) env(safe-area-inset-left, 0px);
+    padding: calc(20px + env(safe-area-inset-top, 0px)) env(safe-area-inset-right, 0px) calc(44px + env(safe-area-inset-bottom, 0px)) env(safe-area-inset-left, 0px);
   }
   /* Auto margins centre the cards, and collapse to 0 when a page is too tall, so the
      top of a full page never gets clipped the way align-content: center would clip it */
@@ -96,7 +96,7 @@
   /* Page dots: how you can tell there is a second page, and tap straight to it */
   .dots {
     position: fixed; z-index: 3; left: 50%; transform: translateX(-50%);
-    bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
     display: flex; align-items: center; gap: 10px; padding: 6px 10px;
   }
   .dots button {
@@ -199,23 +199,6 @@
   .cal-empty { font-size: 16px; opacity: 0.85; }
   .task-more { font-size: 13px; opacity: 0.7; margin-top: 6px; }
 
-  /* Next-event banner (fixed to bottom of screen) */
-  .next-bar {
-    position: fixed; left: 0; right: 0; bottom: 0; z-index: 2;
-    padding: 14px 20px calc(14px + env(safe-area-inset-bottom, 0px));
-    background: rgba(15, 25, 45, 0.5);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-    border-top: 1px solid rgba(255,255,255,0.18);
-    text-align: center; font-size: 17px;
-    display: flex; align-items: baseline; justify-content: center; gap: 8px;
-  }
-  .next-bar .bar-label { flex: 0 0 auto; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; }
-  .next-bar .bar-title { flex: 0 1 auto; min-width: 0; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .next-bar .bar-when { flex: 0 0 auto; font-size: 15px; font-weight: 400; opacity: 0.85; font-variant-numeric: tabular-nums; }
-  .next-bar.live .bar-label { opacity: 1; color: #ffd27a; }
-  .next-bar.empty { font-weight: 400; opacity: 0.85; }
-
   /* Manual redeploy button */
   .refresh-wrap { position: fixed; z-index: 3; top: calc(6px + env(safe-area-inset-top, 0px)); right: 8px; display: flex; align-items: center; gap: 8px; }
   #refreshBtn { width: 30px; height: 30px; padding: 0; border-radius: 50%; font-size: 16px; line-height: 1; opacity: 0.55; background: rgba(15,25,45,0.35); }
@@ -237,11 +220,11 @@
 
   /* Compact layout for phones in landscape: each page fits on one screen, no scrolling.
      Page 1: clock over the calendar on the left, tasks down the right.
-     Page 2: serving on the left, the Planning Center set on the right. */
+     Page 2: serving over the times on the left, the Planning Center set on the right. */
   @media (orientation: landscape) and (max-height: 500px) {
     html, body { height: 100%; overflow: hidden; }
     .page {
-      padding: 8px 12px calc(36px + env(safe-area-inset-bottom, 0px));
+      padding: 8px 12px calc(28px + env(safe-area-inset-bottom, 0px));
       overflow: hidden;
     }
     .page-inner { flex: 1 1 auto; min-height: 0; gap: 8px; max-width: none; margin: 0; }
@@ -300,11 +283,7 @@
     .cal-empty { font-size: 13px; }
     .task-more { font-size: 10px; }
 
-    .next-bar { padding: 7px 14px calc(7px + env(safe-area-inset-bottom, 0px)); font-size: 14px; gap: 6px; }
-    .next-bar .bar-label { font-size: 9px; }
-    .next-bar .bar-when { font-size: 12px; }
-
-    .dots { bottom: calc(34px + env(safe-area-inset-bottom, 0px)); gap: 8px; padding: 2px 8px; }
+    .dots { bottom: calc(6px + env(safe-area-inset-bottom, 0px)); gap: 8px; padding: 2px 8px; }
     .dots button { width: 7px; height: 7px; }
   }</style>
 </head>
@@ -381,8 +360,6 @@
   <button id="toastUndo" hidden>Undo</button>
 </div>
 
-<div class="next-bar empty" id="nextBar">Loading calendar…</div>
-
 <script>
 // ---------- Clock & date (always Eastern time) ----------
 const TZ = { timeZone: "America/New_York" };
@@ -391,7 +368,6 @@ function updateClock() {
   const now = new Date();
   document.getElementById('time').textContent = now.toLocaleTimeString('en-US', tzOpts({ hour: 'numeric', minute: '2-digit' }));
   document.getElementById('date').textContent = now.toLocaleDateString('en-US', tzOpts({ weekday: 'long', month: 'long', day: 'numeric' }));
-  renderNextBar(); // keeps "in 42 min" live and rolls over when an event starts
 }
 
 // ---------- Weather (Open-Meteo, no API key) ----------
@@ -758,74 +734,17 @@ async function loadPlan() {
 }
 loadPlan();
 
-// ---------- Calendar banner: the next timed event (events.json from GitHub Actions) ----------
+// ---------- Calendar card: today's events (events.json from GitHub Actions) ----------
 let eventsTimer = null;
-let nextCache = null; // timed events still ahead, sorted; null when the calendar is unavailable
 let todayCache = null; // every event on the calendar today, all-day ones first
 const MAX_EVENT_ROWS = 6;
 
-function inWords(ms) {
-  const m = Math.round(ms / 60000);
-  if (m < 1) return 'in <1 min';
-  if (m < 60) return 'in ' + m + ' min';
-  const h = Math.floor(m / 60);
-  const rest = m % 60;
-  return 'in ' + h + ' h' + (rest ? ' ' + rest + ' min' : '');
-}
-function barSpan(text, cls) {
-  const span = document.createElement('span');
-  span.className = cls;
-  span.textContent = text;
-  return span;
-}
-function renderNextBar() {
-  const bar = document.getElementById('nextBar');
-  bar.textContent = '';
-  bar.className = 'next-bar';
-
-  if (!nextCache) {
-    bar.className = 'next-bar empty';
-    bar.textContent = 'Calendar unavailable';
-    return;
-  }
-
-  const now = Date.now();
-  const live = nextCache.find(function (e) {
-    return new Date(e.start).getTime() <= now && e.end && new Date(e.end).getTime() > now;
-  });
-  const next = nextCache.find(function (e) { return new Date(e.start).getTime() > now; });
-  const e = live || next;
-
-  if (!e) {
-    bar.className = 'next-bar empty';
-    bar.textContent = 'Nothing else on the calendar today';
-    return;
-  }
-
-  const time = tzOpts({ hour: 'numeric', minute: '2-digit' });
-  bar.appendChild(barSpan(live ? 'Now' : 'Next', 'bar-label'));
-  bar.appendChild(barSpan(e.title, 'bar-title')); // textContent: event titles are untrusted
-  if (live) {
-    bar.classList.add('live');
-    bar.appendChild(barSpan('until ' + new Date(e.end).toLocaleTimeString('en-US', time), 'bar-when'));
-  } else {
-    bar.appendChild(barSpan('at ' + new Date(e.start).toLocaleTimeString('en-US', time) + ' · ' + inWords(new Date(e.start).getTime() - now), 'bar-when'));
-  }
-}
 async function loadEvents() {
   try {
     const res = await fetch('events.json?t=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const d = await res.json();
-    const now = Date.now();
     const all = d.events || [];
-    // All-day events are ignored by the bar, and events that have already finished are dropped
-    nextCache = all.filter(function (e) {
-      if (e.allDay) return false;
-      const start = new Date(e.start).getTime();
-      if (e.end) return new Date(e.end).getTime() > now;
-      return start > now;
-    }).sort(function (a, b) { return new Date(a.start) - new Date(b.start); });
     // The calendar card shows the whole day, all-day events first
     todayCache = all.filter(function (e) { return e.allDay; }).concat(
       all.filter(function (e) { return !e.allDay; })
@@ -833,10 +752,8 @@ async function loadEvents() {
     );
   } catch (err) {
     console.error(err);
-    nextCache = null;
     todayCache = null;
   }
-  renderNextBar();
   renderCalendar();
   clearTimeout(eventsTimer);
   eventsTimer = setTimeout(loadEvents, 5 * 60 * 1000);
