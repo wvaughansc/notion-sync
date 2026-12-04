@@ -558,10 +558,19 @@ function timeTypeLabel(type) {
   return t ? t.charAt(0).toUpperCase() + t.slice(1) : 'Time';
 }
 
-function timeRange(t) {
+function dayKey(date) {
+  return date.toLocaleDateString('en-US', tzOpts({ year: 'numeric', month: '2-digit', day: '2-digit' }));
+}
+
+function timeRange(t, planDay) {
   const opts = tzOpts({ hour: 'numeric', minute: '2-digit' });
-  const start = new Date(t.startsAt).toLocaleTimeString('en-US', opts);
-  return t.endsAt ? start + ' – ' + new Date(t.endsAt).toLocaleTimeString('en-US', opts) : start;
+  const from = new Date(t.startsAt);
+  const start = from.toLocaleTimeString('en-US', opts);
+  const span = t.endsAt ? start + ' – ' + new Date(t.endsAt).toLocaleTimeString('en-US', opts) : start;
+  // A rehearsal is often on another day than the service, so say which day instead
+  // of showing a bare time under the plan's date
+  if (dayKey(from) === planDay) return span;
+  return from.toLocaleDateString('en-US', tzOpts({ weekday: 'short' })) + ' · ' + span;
 }
 
 function renderTimes(d) {
@@ -576,6 +585,7 @@ function renderTimes(d) {
   }
 
   const starts = new Date(d.startsAt);
+  const planDay = dayKey(starts);
   when.textContent = starts.toLocaleDateString('en-US', tzOpts({ weekday: 'short', month: 'short', day: 'numeric' }));
 
   const times = d.times || [];
@@ -589,7 +599,7 @@ function renderTimes(d) {
     row.className = 'item';
     const at = document.createElement('span');
     at.className = 'item-at';
-    at.textContent = timeRange(t);
+    at.textContent = timeRange(t, planDay);
     const kind = document.createElement('span');
     kind.className = 'item-title';
     kind.textContent = t.name || timeTypeLabel(t.timeType); // textContent: names are untrusted
