@@ -67,14 +67,17 @@
     margin: 0 auto;
   }
   @media (orientation: landscape) and (min-width: 600px) {
-    .wrap { grid-template-columns: 1.2fr 1fr; grid-template-rows: auto auto; }
+    /* Row 1 is only as tall as the clock card, so it has no dead space. The serving card takes
+       that height (size containment keeps its long team list from stretching the row) and its
+       list scrolls; the tasks and set cards get all the height that is left. */
+    .wrap { grid-template-columns: 1.2fr 1fr; grid-template-rows: auto minmax(0, 1fr); }
     .clock-card { grid-column: 1 / 2; grid-row: 1 / 2; }
-    .serving-card { grid-column: 2 / 3; grid-row: 1 / 2; }
-    .tasks-card { grid-column: 1 / 2; grid-row: 2 / 3; }
-    .pco-card { grid-column: 2 / 3; grid-row: 2 / 3; }
-    /* A full set or team is taller than the card; let it scroll instead of growing the page */
-    .pco-card #setList { max-height: 34vh; }
-    .serving-card #teamList { max-height: 34vh; }
+    .serving-card { grid-column: 2 / 3; grid-row: 1 / 2; contain: size; overflow: hidden; }
+    .tasks-card { grid-column: 1 / 2; grid-row: 2 / 3; min-height: 0; }
+    .pco-card { grid-column: 2 / 3; grid-row: 2 / 3; min-height: 0; }
+    /* A full set or team is taller than its card; let each list scroll instead of growing the page */
+    .pco-card #setList { max-height: none; }
+    .serving-card #teamList { max-height: none; }
   }
 
   .card {
@@ -199,7 +202,7 @@
     .card { padding: 8px 12px; border-radius: 16px; min-height: 0; overflow: hidden; }
     .clock-card   { grid-column: 1; grid-row: 1; }
     .tasks-card   { grid-column: 1; grid-row: 2; }
-    .serving-card { grid-column: 2; grid-row: 1; }
+    .serving-card { grid-column: 2; grid-row: 1; contain: size; }
     .pco-card     { grid-column: 2; grid-row: 2; }
 
     .label { font-size: 9px; margin-bottom: 2px; letter-spacing: 0.12em; }
