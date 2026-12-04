@@ -165,7 +165,7 @@
   #timesList { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; margin-top: 10px; }
   .item { display: flex; gap: 10px; align-items: baseline; padding: 5px 0; border-top: 1px solid rgba(255,255,255,0.12); font-size: 16px; }
   .item:first-child { border-top: 0; }
-  .item-at { flex: 0 0 58px; font-size: 12px; opacity: 0.8; font-variant-numeric: tabular-nums; }
+  .item-at { flex: 0 0 104px; font-size: 12px; opacity: 0.8; font-variant-numeric: tabular-nums; }
   .item-title { flex: 1; min-width: 0; }
   .times-more { font-size: 13px; opacity: 0.7; margin-top: 6px; }
   button {
@@ -280,7 +280,7 @@
     .times-when { font-size: 10px; margin-top: 1px; }
     #timesList { margin-top: 4px; }
     .item { font-size: 13px; padding: 3px 0; gap: 8px; }
-    .item-at { flex-basis: 40px; font-size: 10px; }
+    .item-at { flex-basis: 86px; font-size: 9px; }
     .times-more { font-size: 10px; margin-top: 2px; }
 
     .task { font-size: 13px; padding: 3px 0; gap: 8px; }
@@ -549,8 +549,21 @@ function renderTeam(d) {
   foot.textContent = parts.join(' · ');
 }
 
-// The plan's run sheet: every item with the time it starts, on its own card so the
-// set list stays just the songs a musician needs
+// The plan's own times (rehearsal, services, anything else it is scheduled for), on a
+// card of their own so the set list stays just the songs and nothing gets mixed in
+function timeTypeLabel(type) {
+  const t = String(type || '').toLowerCase();
+  if (t === 'rehearsal') return 'Rehearsal';
+  if (t === 'service') return 'Service';
+  return t ? t.charAt(0).toUpperCase() + t.slice(1) : 'Time';
+}
+
+function timeRange(t) {
+  const opts = tzOpts({ hour: 'numeric', minute: '2-digit' });
+  const start = new Date(t.startsAt).toLocaleTimeString('en-US', opts);
+  return t.endsAt ? start + ' – ' + new Date(t.endsAt).toLocaleTimeString('en-US', opts) : start;
+}
+
 function renderTimes(d) {
   const when = document.getElementById('timesWhen');
   const list = document.getElementById('timesList');
@@ -562,10 +575,8 @@ function renderTimes(d) {
     return;
   }
 
-  const timeOpts = tzOpts({ hour: 'numeric', minute: '2-digit' });
   const starts = new Date(d.startsAt);
-  when.textContent = starts.toLocaleTimeString('en-US', timeOpts) +
-    (d.endsAt ? ' – ' + new Date(d.endsAt).toLocaleTimeString('en-US', timeOpts) : '');
+  when.textContent = starts.toLocaleDateString('en-US', tzOpts({ weekday: 'short', month: 'short', day: 'numeric' }));
 
   const times = d.times || [];
   if (times.length === 0) {
@@ -578,14 +589,12 @@ function renderTimes(d) {
     row.className = 'item';
     const at = document.createElement('span');
     at.className = 'item-at';
-    at.textContent = t.startsAt
-      ? new Date(t.startsAt).toLocaleTimeString('en-US', timeOpts)
-      : '\u2013';
-    const title = document.createElement('span');
-    title.className = 'item-title';
-    title.textContent = t.title; // textContent: item titles are untrusted
+    at.textContent = timeRange(t);
+    const kind = document.createElement('span');
+    kind.className = 'item-title';
+    kind.textContent = t.name || timeTypeLabel(t.timeType); // textContent: names are untrusted
     row.appendChild(at);
-    row.appendChild(title);
+    row.appendChild(kind);
     list.appendChild(row);
   });
 
