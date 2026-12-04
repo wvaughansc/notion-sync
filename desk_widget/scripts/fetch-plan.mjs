@@ -91,6 +91,64 @@ function statusWord(status) {
   return "";
 }
 
+// Items plus the arrangements they point at, which carry the arrangement name and BPM.
+// The include is optional: if the API rejects it, the items still come back without it.
+async function planItems(serviceTypeId, planId) {
+  const paths = [
+    `/plans/${planId}/items`,
+    `/service_types/${serviceTypeId}/plans/${planId}/items`,
+  ];
+  let lastError = null;
+  for (const path of paths) {
+    for (const include of ["&include=arrangement", ""]) {
+      try {
+        const out = { data: [], included: [] };
+        for (let offset = 0; offset < 5000; offset += 100) {
+          const body = await get(`${path}?per_page=100&offset=${offset}${include}`);
+          out.data.push(...(body.data || []));
+          out.included.push(...(body.included || []));
+          if ((body.data || []).length < 100) break;
+        }
+        return out;
+      } catch (err) {
+        lastError = err;
+      }
+    }
+  }
+  throw lastError;
+}
+
+// Who Planning Center assigns to an item, which is where a song's leader lives. An
+// assignment points at a person or a team position, so both are looked up by name.
+async function itemAssignments(serviceTypeId, planId, itemId) {
+  const base = `/service_types/${serviceTypeId}/plans/${planId}/items/${itemId}/item_assignments`;
+  for (const query of ["?include=assignable&per_page=100", "?per_page=100"]) {
+    try {
+      const body = await get(base + query);
+      return { rows: body.data || [], included: body.included || [] };
+    } catch (err) {
+      // try again without the include; a missing leader is not worth failing the set
+    }
+  }
+  return null;
+}
+
+function assignmentName(found, peopleById) {
+  if (!found) return "";
+  const includedNames = new Map();
+  for (const inc of found.included) {
+    const name = (inc.attributes && inc.attributes.name) || "";
+    if (name) includedNames.set(String(inc.id), name);
+  }
+  for (const row of found.rows) {
+    const data = row.relationships && row.relationships.assignable && row.relationships.assignable.data;
+    if (!data) continue;
+    const name = includedNames.get(String(data.id)) || peopleById.get(String(data.id));
+    if (name) return name;
+  }
+  return "";
+}
+
 // Plan times and items are reachable under the plan and under the service type
 async function child(serviceTypeId, planId, name) {
   try {
@@ -166,16 +224,29 @@ async function main() {
   const doc = { generatedAt: new Date().toISOString(), hasPlan: Boolean(next) };
 
   if (next) {
-    const items = await child(next.entry.serviceTypeId, next.entry.plan.id, "items");
-    const songs = items
-      .map((item) => item.attributes || {})
-      .filter((a) => a.item_type === "song")
-      .sort((a, b) => (a.sequence || 0) - (b.sequence || 0))
-      .map((a) => ({
-        title: a.title || "Untitled",
-        key: a.key_name || null,
-        sequence: a.sequence || 0,
-      }));
+    const items = await planItems(next.entry.serviceTypeId, next.entry.plan.id);
+    const arrangements = new Map();
+    for (const inc of items.included) {
+      if (inc.type === "Arrangement") arrangements.set(String(inc.id), inc.attributes || {});
+    }
+    const songs = items.data
+      .filter((item) => (item.attributes && item.attributes.item_type) === "song")
+      .sort((a, b) => ((a.attributes && a.attributes.sequence) || 0) - ((b.attributes && b.attributes.sequence) || 0))
+      .map((item) => {
+        const a = item.attributes || {};
+        const rel = item.relationships && item.relationships.arrangement && item.relationships.arrangement.data;
+        const arrangement = (rel && arrangements.get(String(rel.id))) || {};
+        const bpm = Number(arrangement.bpm);
+        return {
+          itemId: item.id, // not written out: only used to read this item's assignments
+          title: a.title || "Untitled",
+          key: a.key_name || null,
+          sequence: a.sequence || 0,
+          arrangement: arrangement.name || "",
+          bpm: Number.isFinite(bpm) && bpm > 0 ? Math.round(bpm) : null,
+          leader: "",
+        };
+      });
 
     // The plan's own times: its rehearsals, services and anything else scheduled for it.
     // These are the times the service runs at, not the times of the items within it.
@@ -197,14 +268,22 @@ async function main() {
       console.error(`Times for plan ${next.entry.plan.id}: ${err.message}`);
     }
 
-    // Who is scheduled for this plan. A failure here should not lose the set list,
-    // so it is caught and the card reports the team as unavailable.
+    // Who is scheduled for this plan, with their person ids so an item assignment can be
+    // turned into a name without another lookup. A failure here should not lose the set
+    // list, so it is caught and the card reports the team as unavailable.
     let team = [];
     let teamError = null;
+    const peopleById = new Map();
     try {
       const members = await getAll(
         `/service_types/${next.entry.serviceTypeId}/plans/${next.entry.plan.id}/team_members`
       );
+      for (const m of members) {
+        const a = m.attributes || {};
+        const person = m.relationships && m.relationships.person && m.relationships.person.data;
+        const id = a.person_id || (person && person.id);
+        if (id && a.name) peopleById.set(String(id), a.name);
+      }
       team = members
         .map((m) => m.attributes || {})
         .filter((a) => statusWord(a.status) !== "declined")
@@ -218,6 +297,13 @@ async function main() {
       console.error(`Team for plan ${next.entry.plan.id}: ${err.message}`);
     }
 
+    // A song's leader is a per-item assignment in Planning Center. A failure here leaves
+    // the leader off that song rather than losing the set.
+    for (const song of songs) {
+      const found = await itemAssignments(next.entry.serviceTypeId, next.entry.plan.id, song.itemId);
+      song.leader = assignmentName(found, peopleById);
+    }
+
     Object.assign(doc, {
       title: (next.entry.plan.attributes && next.entry.plan.attributes.title) || next.entry.serviceTypeName,
       serviceType: next.entry.serviceTypeName,
@@ -225,7 +311,14 @@ async function main() {
       endsAt: new Date(next.end).toISOString(),
       timeType: next.type,
       songCount: songs.length,
-      songs: songs.slice(0, MAX_SONGS),
+      songs: songs.slice(0, MAX_SONGS).map((s) => ({
+        title: s.title,
+        key: s.key,
+        sequence: s.sequence,
+        arrangement: s.arrangement,
+        bpm: s.bpm,
+        leader: s.leader,
+      })),
       timeCount: planTimes.length,
       times: planTimes.slice(0, MAX_TIMES),
       teamCount: team.length,
