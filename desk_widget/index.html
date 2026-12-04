@@ -72,6 +72,8 @@
     .weather-card { grid-column: 2 / 3; grid-row: 1 / 2; }
     .tasks-card { grid-column: 1 / 2; grid-row: 2 / 3; }
     .pco-card { grid-column: 2 / 3; grid-row: 2 / 3; }
+    /* A full set is taller than the card; let it scroll instead of growing the page */
+    .pco-card #setList { max-height: 34vh; }
   }
 
   .card {
