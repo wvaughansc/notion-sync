@@ -740,9 +740,14 @@ function renderSet(d) {
     return;
   }
 
-  const starts = new Date(d.startsAt);
+  // The bubble and this card must name the same service, so both use the plan's first
+  // service time rather than a rehearsal that happens to come first
+  const at = d.labelAt || d.startsAt;
+  const starts = new Date(at);
+  const atTime = (d.times || []).filter(function (t) { return t.startsAt === at; })[0];
+  const type = atTime ? atTime.timeType : d.timeType;
   const dateOpts = tzOpts({ weekday: 'short', month: 'short', day: 'numeric' });
-  const kind = d.timeType === 'rehearsal' ? 'Rehearsal' : d.timeType === 'service' ? 'Service' : 'Event';
+  const kind = type === 'rehearsal' ? 'Rehearsal' : type === 'service' ? 'Service' : 'Event';
   title.textContent = d.title || d.serviceType || 'Next service';
   // The times have their own card, so this one only says which service it is
   when.textContent = starts.toLocaleDateString('en-US', dateOpts) + ' · ' + kind;
