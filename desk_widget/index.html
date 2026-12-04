@@ -392,10 +392,8 @@ async function loadPlan() {
       const timeOpts = tzOpts({ hour: 'numeric', minute: '2-digit' });
       const kind = d.timeType === 'rehearsal' ? 'Rehearsal' : d.timeType === 'service' ? 'Service' : 'Event';
       title.textContent = d.title || d.serviceType || 'Next service';
-      // PCO's short date is the day only, so pair it with the converted time
-      const whenText = (d.shortDates || starts.toLocaleDateString('en-US', dateOpts)) +
-        ' · ' + starts.toLocaleTimeString('en-US', timeOpts);
-      when.textContent = whenText + ' · ' + kind;
+      when.textContent = starts.toLocaleDateString('en-US', dateOpts) + ' · ' +
+        starts.toLocaleTimeString('en-US', timeOpts) + ' · ' + kind;
 
       const songs = d.songs || [];
       if (songs.length === 0) {

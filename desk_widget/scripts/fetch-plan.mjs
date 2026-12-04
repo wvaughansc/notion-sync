@@ -171,9 +171,6 @@ async function main() {
       serviceType: next.entry.serviceTypeName,
       startsAt: new Date(next.start).toISOString(),
       endsAt: new Date(next.end).toISOString(),
-      // PCO's own wording, so the card can show its times as PCO means them
-      dates: (next.entry.plan.attributes && next.entry.plan.attributes.dates) || null,
-      shortDates: (next.entry.plan.attributes && next.entry.plan.attributes.short_dates) || null,
       timeType: next.type,
       songCount: songs.length,
       songs: songs.slice(0, MAX_SONGS),
