@@ -648,11 +648,14 @@ async function loadPlan() {
   const title = document.getElementById('pcoTitle');
   const when = document.getElementById('pcoWhen');
   const list = document.getElementById('setList');
-  list.textContent = '';
   try {
     const res = await fetch('plan.json?t=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const d = await res.json();
+    // Empty the list only now, right before drawing it. Two refreshes overlap on load
+    // (pageshow and visibilitychange both fire), and clearing up front made each read
+    // of the plan draw every song twice into the same card.
+    list.textContent = '';
 
     if (!d.hasPlan) {
       title.textContent = 'No upcoming service';
