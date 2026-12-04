@@ -70,9 +70,8 @@
     .wrap { grid-template-columns: 1.2fr 1fr; grid-template-rows: auto auto; }
     .clock-card { grid-column: 1 / 2; grid-row: 1 / 2; }
     .weather-card { grid-column: 2 / 3; grid-row: 1 / 2; }
-    .pomodoro-card { grid-column: 1 / 2; grid-row: 2 / 3; }
-    .verse-card { grid-column: 2 / 3; grid-row: 2 / 3; }
-    .tasks-card { grid-column: 1 / 3; grid-row: 3 / 4; }
+    .tasks-card { grid-column: 1 / 2; grid-row: 2 / 3; }
+    .pco-card { grid-column: 2 / 3; grid-row: 2 / 3; }
   }
 
   .card {
@@ -99,10 +98,17 @@
   .weather-meta { font-size: 14px; opacity: 0.85; margin-top: 12px; }
   .weather-status { font-size: 13px; opacity: 0.7; margin-top: 10px; min-height: 16px; }
 
-  /* Pomodoro */
-  .pomo-display { font-size: clamp(56px, 11vw, 96px); font-weight: 200; font-variant-numeric: tabular-nums; text-align: center; }
-  .pomo-mode { text-align: center; font-size: 15px; opacity: 0.85; margin-bottom: 10px; }
-  .pomo-controls { display: flex; gap: 10px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+  /* Planning Center set (from plan.json) */
+  .pco-card { display: flex; flex-direction: column; }
+  .pco-title { font-size: 20px; font-weight: 600; line-height: 1.25; }
+  .pco-when { font-size: 13px; opacity: 0.8; margin-top: 3px; }
+  #setList { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; margin-top: 10px; }
+  .song { display: flex; gap: 10px; align-items: baseline; padding: 5px 0; border-top: 1px solid rgba(255,255,255,0.12); font-size: 16px; }
+  .song:first-child { border-top: 0; }
+  .song-key { flex: 0 0 46px; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; padding: 2px 0; border-radius: 8px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.25); }
+  .song-key.none { opacity: 0.4; font-weight: 400; }
+  .song-title { flex: 1; min-width: 0; }
+  .song-more { font-size: 13px; opacity: 0.7; margin-top: 6px; }
   button {
     font: inherit; color: var(--text);
     background: rgba(255,255,255,0.22);
@@ -111,7 +117,6 @@
     -webkit-tap-highlight-color: transparent;
   }
   button:active { transform: scale(0.97); }
-  .pomo-count { text-align: center; font-size: 14px; opacity: 0.8; margin-top: 12px; }
 
   /* Tasks */
   .tasks-card { display: flex; flex-direction: column; }
@@ -126,10 +131,6 @@
   .task-late { flex: 0 0 auto; font-size: 12px; color: #ffb4a8; }
   .cal-empty { font-size: 16px; opacity: 0.85; }
   .task-more { font-size: 13px; opacity: 0.7; margin-top: 6px; }
-
-  /* Verse */
-  .verse-text { font-size: clamp(18px, 3vw, 22px); line-height: 1.5; font-style: italic; }
-  .verse-ref { margin-top: 12px; font-size: 15px; opacity: 0.85; font-weight: 600; }
 
   /* Next-event banner (fixed to bottom of screen) */
   .next-bar {
@@ -156,7 +157,7 @@
   #refreshMsg { font-size: 12px; opacity: 0.85; background: rgba(15,25,45,0.5); padding: 3px 8px; border-radius: 10px; display: none; }
 
   /* Compact layout for phones in landscape: everything fits on one screen, no scrolling.
-     Left column: clock + calendar. Right column: weather, Pomodoro, verse. */
+     Left column: clock over the tasks. Right column: weather over the Planning Center set. */
   @media (orientation: landscape) and (max-height: 500px) {
     html, body { height: 100%; overflow: hidden; }
     body { overflow-y: hidden; }
@@ -167,14 +168,13 @@
       padding: 8px 12px 44px;
       max-width: none;
       grid-template-columns: 1fr 1fr;
-      grid-template-rows: auto auto minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr);
     }
     .card { padding: 8px 12px; border-radius: 16px; min-height: 0; overflow: hidden; }
-    .clock-card    { grid-column: 1; grid-row: 1; }
-    .tasks-card { grid-column: 1; grid-row: 2 / 4; }
-    .weather-card  { grid-column: 2; grid-row: 1; }
-    .pomodoro-card { grid-column: 2; grid-row: 2; }
-    .verse-card    { grid-column: 2; grid-row: 3; }
+    .clock-card   { grid-column: 1; grid-row: 1; }
+    .tasks-card   { grid-column: 1; grid-row: 2; }
+    .weather-card { grid-column: 2; grid-row: 1; }
+    .pco-card     { grid-column: 2; grid-row: 2; }
 
     .label { font-size: 9px; margin-bottom: 2px; letter-spacing: 0.12em; }
     .time { font-size: 48px; }
@@ -187,15 +187,12 @@
     .weather-meta { font-size: 10px; margin-top: 3px; line-height: 1.3; }
     .weather-status { display: none; }
 
-    /* Pomodoro: one row of time + buttons */
-    .pomo-mode { font-size: 11px; margin-bottom: 0; text-align: left; }
-    .pomo-display { font-size: 32px; text-align: left; display: inline-block; vertical-align: middle; }
-    .pomo-controls { display: inline-flex; margin: 0 0 0 10px; gap: 5px; vertical-align: middle; flex-wrap: nowrap; }
-    .pomo-count { font-size: 10px; margin-top: 0; text-align: left; }
-    button { padding: 4px 10px; font-size: 12px; }
-
-    .verse-text { font-size: 12px; line-height: 1.3; }
-    .verse-ref { font-size: 11px; margin-top: 3px; }
+    .pco-title { font-size: 14px; line-height: 1.2; }
+    .pco-when { font-size: 10px; margin-top: 1px; }
+    #setList { margin-top: 4px; }
+    .song { font-size: 13px; padding: 3px 0; gap: 8px; }
+    .song-key { flex-basis: 32px; font-size: 10px; padding: 0; border-radius: 6px; }
+    .song-more { font-size: 10px; margin-top: 2px; }
 
     .task { font-size: 13px; padding: 3px 0; gap: 8px; }
     .task-pri { flex-basis: 54px; font-size: 9px; padding: 1px 4px; }
@@ -233,22 +230,11 @@
     <div class="weather-status" id="wStatus"></div>
   </section>
 
-  <section class="card pomodoro-card">
-    <div class="label">Pomodoro</div>
-    <div class="pomo-mode" id="pomoMode">Focus · 25 min</div>
-    <div class="pomo-display" id="pomoDisplay">25:00</div>
-    <div class="pomo-controls">
-      <button id="pomoStart">Start</button>
-      <button id="pomoReset">Reset</button>
-      <button id="pomoSkip">Skip</button>
-    </div>
-    <div class="pomo-count" id="pomoCount">Completed today: 0</div>
-  </section>
-
-  <section class="card verse-card">
-    <div class="label">Verse of the Day</div>
-    <div class="verse-text" id="verseText"></div>
-    <div class="verse-ref" id="verseRef"></div>
+  <section class="card pco-card">
+    <div class="label">Planning Center</div>
+    <div class="pco-title" id="pcoTitle">Loading set…</div>
+    <div class="pco-when" id="pcoWhen"></div>
+    <div id="setList"></div>
   </section>
 
   <section class="card tasks-card">
@@ -379,135 +365,73 @@ loadWeather();
   }
 })();
 
-// ---------- Pomodoro ----------
-const MODES = [
-  { name: 'Focus', minutes: 25 },
-  { name: 'Short break', minutes: 5 },
-  { name: 'Focus', minutes: 25 },
-  { name: 'Short break', minutes: 5 },
-  { name: 'Focus', minutes: 25 },
-  { name: 'Short break', minutes: 5 },
-  { name: 'Focus', minutes: 25 },
-  { name: 'Long break', minutes: 15 }
-];
-let modeIndex = 0;
-let remaining = MODES[0].minutes * 60;
-let timerId = null;
-let completedFocus = 0;
+// ---------- Planning Center: set for the next service or rehearsal ----------
+// plan.json is built by .github/workflows/deploy-dashboard.yml. The browser never
+// calls Planning Center itself: personal access tokens can't be used client-side.
+let planTimer = null;
+const MAX_SET_ROWS = 8;
 
-const pomoDisplay = document.getElementById('pomoDisplay');
-const pomoMode = document.getElementById('pomoMode');
-const pomoStart = document.getElementById('pomoStart');
-const pomoCount = document.getElementById('pomoCount');
-
-function fmt(s) {
-  const m = Math.floor(s / 60).toString().padStart(2, '0');
-  const sec = (s % 60).toString().padStart(2, '0');
-  return `${m}:${sec}`;
-}
-function renderPomo() {
-  const mode = MODES[modeIndex];
-  pomoDisplay.textContent = fmt(remaining);
-  pomoMode.textContent = `${mode.name} · ${mode.minutes} min`;
-  pomoCount.textContent = `Completed focus sessions: ${completedFocus}`;
-  pomoStart.textContent = timerId ? 'Pause' : 'Start';
-}
-function setMode(i) {
-  modeIndex = i % MODES.length;
-  remaining = MODES[modeIndex].minutes * 60;
-  renderPomo();
-}
-function beep() {
+async function loadPlan() {
+  const title = document.getElementById('pcoTitle');
+  const when = document.getElementById('pcoWhen');
+  const list = document.getElementById('setList');
+  list.textContent = '';
   try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const o = ctx.createOscillator();
-    const g = ctx.createGain();
-    o.connect(g); g.connect(ctx.destination);
-    o.frequency.value = 880; g.gain.value = 0.2;
-    o.start(); o.stop(ctx.currentTime + 0.6);
-  } catch (e) {}
-  if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
-}
-function tick() {
-  remaining--;
-  if (remaining <= 0) {
-    beep();
-    if (MODES[modeIndex].name === 'Focus') completedFocus++;
-    setMode(modeIndex + 1);
-    return; // stay paused on next mode; tap Start to begin
-  }
-  renderPomo();
-}
-pomoStart.addEventListener('click', () => {
-  if (timerId) {
-    clearInterval(timerId); timerId = null;
-  } else {
-    timerId = setInterval(tick, 1000);
-  }
-  renderPomo();
-});
-document.getElementById('pomoReset').addEventListener('click', () => {
-  clearInterval(timerId); timerId = null;
-  setMode(modeIndex);
-});
-document.getElementById('pomoSkip').addEventListener('click', () => {
-  clearInterval(timerId); timerId = null;
-  setMode(modeIndex + 1);
-});
-renderPomo();
-
-// ---------- Verse of the Day ----------
-// Public-domain KJV passages rotated by day of year.
-// To use exact YouVersion verses, replace this array with your own list.
-const VERSES = [
-  { text: "The Lord is my shepherd; I shall not want.", ref: "Psalm 23:1" },
-  { text: "Be still, and know that I am God.", ref: "Psalm 46:10" },
-  { text: "This is the day which the Lord hath made; we will rejoice and be glad in it.", ref: "Psalm 118:24" },
-  { text: "I can do all things through Christ which strengtheneth me.", ref: "Philippians 4:13" },
-  { text: "Trust in the Lord with all thine heart; and lean not unto thine own understanding.", ref: "Proverbs 3:5" },
-  { text: "Let all things be done decently and in order.", ref: "1 Corinthians 14:40" },
-  { text: "Whatsoever ye do, do it heartily, as to the Lord.", ref: "Colossians 3:23" },
-  { text: "Sing unto the Lord a new song; sing unto the Lord, all the earth.", ref: "Psalm 96:1" },
-  { text: "Every good gift and every perfect gift is from above.", ref: "James 1:17" },
-  { text: "The Lord is nigh unto them that are of a broken heart.", ref: "Psalm 34:18" },
-  { text: "Commit thy works unto the Lord, and thy thoughts shall be established.", ref: "Proverbs 16:3" },
-  { text: "Be strong and of a good courage; be not afraid, neither be thou dismayed.", ref: "Joshua 1:9" },
-  { text: "Let the peace of God rule in your hearts.", ref: "Colossians 3:15" },
-  { text: "Walk by faith, not by sight.", ref: "2 Corinthians 5:7" },
-  { text: "The joy of the Lord is your strength.", ref: "Nehemiah 8:10" }
-];
-async function loadVerse() {
-  const textEl = document.getElementById('verseText');
-  const refEl = document.getElementById('verseRef');
-  const day = new Date().toLocaleDateString('en-CA', TZ);
-  function show(text, ref) {
-    textEl.textContent = '\u201C' + text + '\u201D';
-    refEl.textContent = ref;
-  }
-  // Reuse today's verse so it stays the same all day
-  try {
-    const saved = JSON.parse(localStorage.getItem('verseOfDay') || 'null');
-    if (saved && saved.day === day) { show(saved.text, saved.ref); return; }
-  } catch (e) {}
-  try {
-    // OurManna: free verse-of-the-day API, no key required
-    const res = await fetch('https://beta.ourmanna.com/api/v1/get?format=json');
+    const res = await fetch('plan.json?t=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
-    const d = (await res.json()).verse.details;
-    const text = d.text.replace(/\s+/g, ' ').trim();
-    const ref = d.reference + (d.version ? ' (' + d.version + ')' : '');
-    show(text, ref);
-    try { localStorage.setItem('verseOfDay', JSON.stringify({ day: day, text: text, ref: ref })); } catch (e) {}
+    const d = await res.json();
+
+    if (!d.hasPlan) {
+      title.textContent = 'No upcoming service';
+      when.textContent = '';
+    } else {
+      const starts = new Date(d.startsAt);
+      const dateOpts = tzOpts({ weekday: 'short', month: 'short', day: 'numeric' });
+      const timeOpts = tzOpts({ hour: 'numeric', minute: '2-digit' });
+      const kind = d.timeType === 'rehearsal' ? 'Rehearsal' : d.timeType === 'service' ? 'Service' : 'Event';
+      title.textContent = d.title || d.serviceType || 'Next service';
+      when.textContent = starts.toLocaleDateString('en-US', dateOpts) + ' · ' +
+        starts.toLocaleTimeString('en-US', timeOpts) + ' · ' + kind;
+
+      const songs = d.songs || [];
+      if (songs.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'cal-empty';
+        empty.textContent = 'No songs in this plan';
+        list.appendChild(empty);
+      }
+      songs.slice(0, MAX_SET_ROWS).forEach(function (s) {
+        const row = document.createElement('div');
+        row.className = 'song';
+        const key = document.createElement('span');
+        const name = (s.key || '').trim();
+        key.className = name ? 'song-key' : 'song-key none';
+        key.textContent = name || '\u2013';
+        const song = document.createElement('span');
+        song.className = 'song-title';
+        song.textContent = s.title; // textContent: song titles are untrusted
+        row.appendChild(key);
+        row.appendChild(song);
+        list.appendChild(row);
+      });
+      const extra = (d.songCount || 0) - MAX_SET_ROWS;
+      if (extra > 0) {
+        const more = document.createElement('div');
+        more.className = 'song-more';
+        more.textContent = '+' + extra + ' more songs';
+        list.appendChild(more);
+      }
+    }
   } catch (err) {
     console.error(err);
-    // Offline fallback: rotate the built-in list by day of year
-    const now = new Date();
-    const dayOfYear = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
-    const v = VERSES[dayOfYear % VERSES.length];
-    show(v.text, v.ref + ' (KJV)');
+    title.textContent = 'Set unavailable';
+    when.textContent = '';
+    list.textContent = '';
   }
+  clearTimeout(planTimer);
+  planTimer = setTimeout(loadPlan, 15 * 60 * 1000);
 }
-loadVerse();
+loadPlan();
 
 // ---------- Calendar banner: the next timed event (events.json from GitHub Actions) ----------
 let eventsTimer = null;
@@ -698,7 +622,7 @@ async function manualRefresh() {
   refreshBtn.classList.add('busy');
   say('Starting refresh…');
   try {
-    const before = [await stamp('tasks.json'), await stamp('events.json')];
+    const before = [await stamp('tasks.json'), await stamp('events.json'), await stamp('plan.json')];
     const res = await fetch('https://api.github.com/repos/' + repo + '/actions/workflows/' + WORKFLOW_FILE + '/dispatches', {
       method: 'POST',
       headers: { 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
@@ -714,14 +638,14 @@ async function manualRefresh() {
     say('Deploying…');
     for (let i = 0; i < 16; i++) {
       await new Promise(function (ok) { setTimeout(ok, 15000); });
-      const now = [await stamp('tasks.json'), await stamp('events.json')];
-      if (now[0] !== before[0] || now[1] !== before[1]) {
-        loadTasks(); loadEvents(); loadWeather();
+      const now = [await stamp('tasks.json'), await stamp('events.json'), await stamp('plan.json')];
+      if (now[0] !== before[0] || now[1] !== before[1] || now[2] !== before[2]) {
+        loadTasks(); loadEvents(); loadWeather(); loadPlan();
         say('Updated', 4000);
         return;
       }
     }
-    loadTasks(); loadEvents(); loadWeather();
+    loadTasks(); loadEvents(); loadWeather(); loadPlan();
     say('Still deploying, check later', 6000);
   } catch (err) {
     console.error(err);
@@ -743,7 +667,7 @@ function onWake() {
   loadWeather();
   loadTasks();
   loadEvents();
-  loadVerse();
+  loadPlan();
 }
 document.addEventListener('visibilitychange', onWake);
 window.addEventListener('pageshow', onWake);

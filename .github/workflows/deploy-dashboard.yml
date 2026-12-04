@@ -41,6 +41,14 @@ jobs:
         continue-on-error: true
       - run: node desk_widget/scripts/fetch-today.mjs
         continue-on-error: true
+      # Both are needed: Planning Center uses HTTP basic auth with the client id
+      # as the username and the secret as the password. Without them this step
+      # writes no plan.json and the card shows "Set unavailable".
+      - run: node desk_widget/scripts/fetch-plan.mjs
+        continue-on-error: true
+        env:
+          PCO_CLIENT_ID: ${{ secrets.PCO_CLIENT_ID }}
+          PCO_CLIENT_SECRET: ${{ secrets.PCO_CLIENT_SECRET }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
