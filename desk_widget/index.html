@@ -429,6 +429,14 @@ async function loadPlan() {
     title.textContent = 'Set unavailable';
     when.textContent = '';
     list.textContent = '';
+    // plan-error.json says why, when the workflow could not get the data
+    try {
+      const why = await fetch('plan-error.json?t=' + Date.now(), { cache: 'no-store' });
+      if (why.ok) {
+        const e = await why.json();
+        if (e.status) when.textContent = 'Planning Center ' + e.status + (e.endpoint ? ' on ' + e.endpoint : '');
+      }
+    } catch (e2) {}
   }
   clearTimeout(planTimer);
   planTimer = setTimeout(loadPlan, 15 * 60 * 1000);
