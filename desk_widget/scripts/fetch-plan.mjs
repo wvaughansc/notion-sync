@@ -4,17 +4,25 @@ import fs from "fs";
 // basic auth, with the client id as the username and the secret as the password.
 // This has to run in Actions rather than the browser — PCO does not allow personal
 // access tokens from client-side requests, and the API has no CORS support.
-const CLIENT_ID = process.env.PCO_CLIENT_ID;
-const CLIENT_SECRET = process.env.PCO_CLIENT_SECRET;
+// A value pasted into a secret box can pick up a trailing newline or space, which
+// makes the Basic header invalid and gets a 401 that a hardcoded script never sees
+const RAW_ID = process.env.PCO_CLIENT_ID || "";
+const RAW_SECRET = process.env.PCO_CLIENT_SECRET || "";
+const CLIENT_ID = RAW_ID.trim();
+const CLIENT_SECRET = RAW_SECRET.trim();
+const ACCESS_TOKEN = (process.env.PCO_ACCESS_TOKEN || "").trim();
+const TRIMMED = RAW_ID !== CLIENT_ID || RAW_SECRET !== CLIENT_SECRET;
 // Optional. When set, skip listing every service type and go straight to this one.
 const SERVICE_TYPE_ID = process.env.PCO_SERVICE_TYPE_ID;
-if (!CLIENT_ID || !CLIENT_SECRET) {
-  console.error("PCO_CLIENT_ID and PCO_CLIENT_SECRET are both required");
+if (!ACCESS_TOKEN && (!CLIENT_ID || !CLIENT_SECRET)) {
+  console.error("Set PCO_CLIENT_ID and PCO_CLIENT_SECRET, or PCO_ACCESS_TOKEN");
   process.exit(1);
 }
 
 const BASE = "https://api.planningcenteronline.com/services/v2";
-const AUTH = "Basic " + Buffer.from(`${CLIENT_ID}:${CLIENT_SECRET}`).toString("base64");
+const AUTH = ACCESS_TOKEN
+  ? `Bearer ${ACCESS_TOKEN}`
+  : "Basic " + Buffer.from(`${CLIENT_ID}:${CLIENT_SECRET}`).toString("base64");
 const MAX_SONGS = 12; // the widget shows 8 and adds "+N more"
 const MAX_PLANS = 8; // plans whose times we look at, soonest first
 const OUT = "desk_widget";
@@ -190,7 +198,18 @@ try {
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(
     `${OUT}/plan-error.json`,
-    JSON.stringify({ generatedAt: new Date().toISOString(), endpoint, status }, null, 2)
+    JSON.stringify(
+      {
+        generatedAt: new Date().toISOString(),
+        endpoint,
+        status,
+        // Neither of these is a secret: they say how the request was made
+        auth: ACCESS_TOKEN ? "bearer" : "basic",
+        trimmed: TRIMMED,
+      },
+      null,
+      2
+    )
   );
   console.error(err.message);
   process.exit(1);
