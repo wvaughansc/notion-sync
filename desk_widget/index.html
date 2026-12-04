@@ -159,14 +159,17 @@
   .song-title { flex: 1; min-width: 0; }
   .song-more { font-size: 13px; opacity: 0.7; margin-top: 6px; }
 
-  /* Scheduled times: the plan's run sheet, on its own card rather than beside the set */
+  /* Scheduled times: grouped the way Planning Center lists them, with the day of each */
   .times-card { display: flex; flex-direction: column; }
   .times-when { font-size: 13px; opacity: 0.8; margin-top: 3px; }
   #timesList { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; margin-top: 10px; }
-  .item { display: flex; gap: 10px; align-items: baseline; padding: 5px 0; border-top: 1px solid rgba(255,255,255,0.12); font-size: 16px; }
-  .item:first-child { border-top: 0; }
-  .item-at { flex: 0 0 104px; font-size: 12px; opacity: 0.8; font-variant-numeric: tabular-nums; }
-  .item-title { flex: 1; min-width: 0; }
+  .slot-group { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.65; padding: 10px 0 4px; }
+  .slot-group:first-child { padding-top: 0; }
+  .slot { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-top: 1px solid rgba(255,255,255,0.12); }
+  .slot-main { flex: 1; min-width: 0; }
+  .slot-name { font-size: 16px; font-weight: 500; line-height: 1.25; }
+  .slot-when { font-size: 12px; opacity: 0.75; margin-top: 1px; font-variant-numeric: tabular-nums; }
+  .slot-day { flex: 0 0 auto; font-size: 10px; font-weight: 700; letter-spacing: 0.04em; padding: 4px 6px; border-radius: 6px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.22); }
   .times-more { font-size: 13px; opacity: 0.7; margin-top: 6px; }
   button {
     font: inherit; color: var(--text);
@@ -279,8 +282,11 @@
 
     .times-when { font-size: 10px; margin-top: 1px; }
     #timesList { margin-top: 4px; }
-    .item { font-size: 13px; padding: 3px 0; gap: 8px; }
-    .item-at { flex-basis: 86px; font-size: 9px; }
+    .slot-group { font-size: 9px; padding: 6px 0 3px; }
+    .slot { padding: 4px 0; gap: 8px; }
+    .slot-name { font-size: 13px; }
+    .slot-when { font-size: 10px; }
+    .slot-day { font-size: 8px; padding: 2px 4px; border-radius: 4px; }
     .times-more { font-size: 10px; margin-top: 2px; }
 
     .task { font-size: 13px; padding: 3px 0; gap: 8px; }
@@ -549,8 +555,8 @@ function renderTeam(d) {
   foot.textContent = parts.join(' · ');
 }
 
-// The plan's own times (rehearsal, services, anything else it is scheduled for), on a
-// card of their own so the set list stays just the songs and nothing gets mixed in
+// The plan's own times, grouped and labelled the way Planning Center lists them: service
+// times, rehearsal times, then anything else, each with its day and date.
 function timeTypeLabel(type) {
   const t = String(type || '').toLowerCase();
   if (t === 'rehearsal') return 'Rehearsal';
@@ -558,20 +564,32 @@ function timeTypeLabel(type) {
   return t ? t.charAt(0).toUpperCase() + t.slice(1) : 'Time';
 }
 
-function dayKey(date) {
-  return date.toLocaleDateString('en-US', tzOpts({ year: 'numeric', month: '2-digit', day: '2-digit' }));
+function timeGroup(type) {
+  const t = String(type || '').toLowerCase();
+  if (t === 'service') return 'service';
+  if (t === 'rehearsal') return 'rehearsal';
+  return 'other';
 }
 
-function timeRange(t, planDay) {
+function slotTime(t) {
   const opts = tzOpts({ hour: 'numeric', minute: '2-digit' });
-  const from = new Date(t.startsAt);
-  const start = from.toLocaleTimeString('en-US', opts);
-  const span = t.endsAt ? start + ' – ' + new Date(t.endsAt).toLocaleTimeString('en-US', opts) : start;
-  // A rehearsal is often on another day than the service, so say which day instead
-  // of showing a bare time under the plan's date
-  if (dayKey(from) === planDay) return span;
-  return from.toLocaleDateString('en-US', tzOpts({ weekday: 'short' })) + ' · ' + span;
+  const start = new Date(t.startsAt).toLocaleTimeString('en-US', opts);
+  return t.endsAt ? start + ' – ' + new Date(t.endsAt).toLocaleTimeString('en-US', opts) : start;
 }
+
+function slotDate(t) {
+  return new Date(t.startsAt).toLocaleDateString('en-US', tzOpts({ month: 'numeric', day: '2-digit' }));
+}
+
+function slotDay(t) {
+  return new Date(t.startsAt).toLocaleDateString('en-US', tzOpts({ weekday: 'short' })).toUpperCase();
+}
+
+const TIME_GROUPS = [
+  { key: 'service', label: 'Service Times' },
+  { key: 'rehearsal', label: 'Rehearsal Times' },
+  { key: 'other', label: 'Other Times' }
+];
 
 function renderTimes(d) {
   const when = document.getElementById('timesWhen');
@@ -584,9 +602,7 @@ function renderTimes(d) {
     return;
   }
 
-  const starts = new Date(d.startsAt);
-  const planDay = dayKey(starts);
-  when.textContent = starts.toLocaleDateString('en-US', tzOpts({ weekday: 'short', month: 'short', day: 'numeric' }));
+  when.textContent = d.serviceType || new Date(d.startsAt).toLocaleDateString('en-US', tzOpts({ weekday: 'short', month: 'short', day: 'numeric' }));
 
   const times = d.times || [];
   if (times.length === 0) {
@@ -594,21 +610,51 @@ function renderTimes(d) {
     return;
   }
 
-  times.slice(0, MAX_TIMES_ROWS).forEach(function (t) {
-    const row = document.createElement('div');
-    row.className = 'item';
-    const at = document.createElement('span');
-    at.className = 'item-at';
-    at.textContent = timeRange(t, planDay);
-    const kind = document.createElement('span');
-    kind.className = 'item-title';
-    kind.textContent = t.name || timeTypeLabel(t.timeType); // textContent: names are untrusted
-    row.appendChild(at);
-    row.appendChild(kind);
-    list.appendChild(row);
+  let shown = 0;
+  TIME_GROUPS.forEach(function (group) {
+    const rows = times.filter(function (t) { return timeGroup(t.timeType) === group.key; });
+    if (rows.length === 0) return;
+
+    const head = document.createElement('div');
+    head.className = 'slot-group';
+    head.textContent = group.label;
+    list.appendChild(head);
+
+    rows.forEach(function (t) {
+      if (shown >= MAX_TIMES_ROWS) return;
+      shown++;
+
+      const row = document.createElement('div');
+      row.className = 'slot';
+
+      const main = document.createElement('div');
+      main.className = 'slot-main';
+
+      // A service time has no name in Planning Center, so the time itself is the headline
+      const name = document.createElement('div');
+      name.className = 'slot-name';
+      name.textContent = group.key === 'service'
+        ? slotTime(t)
+        : (t.name || timeTypeLabel(t.timeType)); // textContent: names are untrusted
+
+      const line = document.createElement('div');
+      line.className = 'slot-when';
+      line.textContent = group.key === 'service' ? slotDate(t) : slotTime(t) + ' ' + slotDate(t);
+
+      main.appendChild(name);
+      main.appendChild(line);
+
+      const day = document.createElement('span');
+      day.className = 'slot-day';
+      day.textContent = slotDay(t);
+
+      row.appendChild(main);
+      row.appendChild(day);
+      list.appendChild(row);
+    });
   });
 
-  const extra = (d.timeCount || times.length) - MAX_TIMES_ROWS;
+  const extra = times.length - shown;
   if (extra > 0) {
     const more = document.createElement('div');
     more.className = 'times-more';
