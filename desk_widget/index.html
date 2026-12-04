@@ -681,7 +681,12 @@ function planList() {
 
 function selectedPlan() {
   const list = planList();
-  return list.length ? list[Math.min(planIndex, list.length - 1)] : null;
+  if (!list.length) return null;
+  const plan = list[Math.min(planIndex, list.length - 1)];
+  // Entries in plans[] carry no hasPlan flag of their own: being in the list is the flag.
+  // Only the top-level copy can say that nothing is upcoming, and plan.json written
+  // before the bubbles existed has no plans[] at all.
+  return 'hasPlan' in plan ? plan : Object.assign({ hasPlan: true }, plan);
 }
 
 // A bubble only has room for the date, so it shows the plan's first service day

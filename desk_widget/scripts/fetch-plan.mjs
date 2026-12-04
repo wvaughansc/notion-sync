@@ -303,6 +303,7 @@ async function main() {
     }
 
     return {
+      hasPlan: true, // each entry of plans is a real plan; only the top-level copy varies
       id: next.entry.plan.id,
       title: (next.entry.plan.attributes && next.entry.plan.attributes.title) || next.entry.serviceTypeName,
       serviceType: next.entry.serviceTypeName,
