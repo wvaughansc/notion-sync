@@ -80,6 +80,16 @@ async function futurePlans(serviceTypeId) {
   }
 }
 
+// PlanPerson status comes back as C/U/D (or the words); the widget only needs to
+// know whether someone has confirmed yet
+function statusWord(status) {
+  const v = String(status || "").toUpperCase();
+  if (v.startsWith("C")) return "confirmed";
+  if (v.startsWith("U")) return "unconfirmed";
+  if (v.startsWith("D")) return "declined";
+  return "";
+}
+
 // Plan times and items are reachable under the plan and under the service type
 async function child(serviceTypeId, planId, name) {
   try {
@@ -166,6 +176,27 @@ async function main() {
         sequence: a.sequence || 0,
       }));
 
+    // Who is scheduled for this plan. A failure here should not lose the set list,
+    // so it is caught and the card reports the team as unavailable.
+    let team = [];
+    let teamError = null;
+    try {
+      const members = await getAll(
+        `/service_types/${next.entry.serviceTypeId}/plans/${next.entry.plan.id}/team_members`
+      );
+      team = members
+        .map((m) => m.attributes || {})
+        .filter((a) => statusWord(a.status) !== "declined")
+        .map((a) => ({
+          name: a.name || "Unnamed",
+          position: a.team_position_name || "",
+          status: statusWord(a.status),
+        }));
+    } catch (err) {
+      teamError = err.message;
+      console.error(`Team for plan ${next.entry.plan.id}: ${err.message}`);
+    }
+
     Object.assign(doc, {
       title: (next.entry.plan.attributes && next.entry.plan.attributes.title) || next.entry.serviceTypeName,
       serviceType: next.entry.serviceTypeName,
@@ -174,6 +205,10 @@ async function main() {
       timeType: next.type,
       songCount: songs.length,
       songs: songs.slice(0, MAX_SONGS),
+      teamCount: team.length,
+      unconfirmedCount: team.filter((m) => m.status === "unconfirmed").length,
+      team,
+      teamError,
     });
     console.log(`${next.type}: ${doc.title} (${doc.serviceType}) at ${doc.startsAt}, ${songs.length} song(s)`);
   } else {

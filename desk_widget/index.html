@@ -69,11 +69,12 @@
   @media (orientation: landscape) and (min-width: 600px) {
     .wrap { grid-template-columns: 1.2fr 1fr; grid-template-rows: auto auto; }
     .clock-card { grid-column: 1 / 2; grid-row: 1 / 2; }
-    .weather-card { grid-column: 2 / 3; grid-row: 1 / 2; }
+    .serving-card { grid-column: 2 / 3; grid-row: 1 / 2; }
     .tasks-card { grid-column: 1 / 2; grid-row: 2 / 3; }
     .pco-card { grid-column: 2 / 3; grid-row: 2 / 3; }
-    /* A full set is taller than the card; let it scroll instead of growing the page */
+    /* A full set or team is taller than the card; let it scroll instead of growing the page */
     .pco-card #setList { max-height: 34vh; }
+    .serving-card #teamList { max-height: 34vh; }
   }
 
   .card {
@@ -92,13 +93,22 @@
   .time { font-size: clamp(64px, 14vw, 120px); font-weight: 200; line-height: 1; font-variant-numeric: tabular-nums; }
   .date { font-size: clamp(18px, 3.5vw, 26px); margin-top: 8px; font-weight: 500; }
 
-  /* Weather */
-  .weather-main { display: flex; align-items: center; gap: 16px; }
-  .weather-icon { font-size: 72px; line-height: 1; }
-  .temp { font-size: 64px; font-weight: 300; line-height: 1; }
-  .condition { font-size: 18px; margin-top: 6px; }
-  .weather-meta { font-size: 14px; opacity: 0.85; margin-top: 12px; }
-  .weather-status { font-size: 13px; opacity: 0.7; margin-top: 10px; min-height: 16px; }
+  /* Weather, folded into the clock card: current temp and conditions only */
+  .now { display: flex; align-items: baseline; gap: 7px; margin-top: 12px; }
+  .now-icon { font-size: 20px; line-height: 1; }
+  .now-temp { font-size: 24px; font-weight: 400; line-height: 1; font-variant-numeric: tabular-nums; }
+  .now-cond { font-size: 14px; opacity: 0.85; }
+
+  /* Serving team for the next plan (from plan.json) */
+  .serving-card { display: flex; flex-direction: column; }
+  .serve-head { font-size: 14px; opacity: 0.8; }
+  #teamList { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; margin-top: 10px; }
+  .member { display: flex; gap: 10px; align-items: baseline; padding: 5px 0; border-top: 1px solid rgba(255,255,255,0.12); font-size: 16px; }
+  .member:first-child { border-top: 0; }
+  .member-name { flex: 1; min-width: 0; }
+  .member-pos { flex: 0 0 auto; font-size: 12px; opacity: 0.7; }
+  .member-state { flex: 0 0 auto; font-size: 11px; color: #ffcf8a; }
+  .serve-foot { font-size: 13px; opacity: 0.75; margin-top: 6px; }
 
   /* Planning Center set (from plan.json) */
   .pco-card { display: flex; flex-direction: column; }
@@ -173,7 +183,7 @@
   .toast button { flex: 0 0 auto; padding: 4px 12px; font-size: 13px; }
 
   /* Compact layout for phones in landscape: everything fits on one screen, no scrolling.
-     Left column: clock over the tasks. Right column: weather over the Planning Center set. */
+     Left column: clock (with weather) over the tasks. Right column: serving over the Planning Center set. */
   @media (orientation: landscape) and (max-height: 500px) {
     html, body { height: 100%; overflow: hidden; }
     body { overflow-y: hidden; }
@@ -189,19 +199,24 @@
     .card { padding: 8px 12px; border-radius: 16px; min-height: 0; overflow: hidden; }
     .clock-card   { grid-column: 1; grid-row: 1; }
     .tasks-card   { grid-column: 1; grid-row: 2; }
-    .weather-card { grid-column: 2; grid-row: 1; }
+    .serving-card { grid-column: 2; grid-row: 1; }
     .pco-card     { grid-column: 2; grid-row: 2; }
 
     .label { font-size: 9px; margin-bottom: 2px; letter-spacing: 0.12em; }
     .time { font-size: 48px; }
     .date { font-size: 14px; margin-top: 2px; }
 
-    .weather-main { gap: 8px; }
-    .weather-icon { font-size: 34px; }
-    .temp { font-size: 34px; }
-    .condition { font-size: 13px; margin-top: 0; }
-    .weather-meta { font-size: 10px; margin-top: 3px; line-height: 1.3; }
-    .weather-status { display: none; }
+    .now { gap: 4px; margin-top: 4px; }
+    .now-icon { font-size: 13px; }
+    .now-temp { font-size: 15px; }
+    .now-cond { font-size: 11px; }
+
+    .serve-head { font-size: 10px; }
+    #teamList { margin-top: 4px; }
+    .member { font-size: 12px; padding: 3px 0; gap: 6px; }
+    .member-pos { font-size: 9px; }
+    .member-state { font-size: 9px; }
+    .serve-foot { font-size: 10px; margin-top: 2px; }
 
     .pco-title { font-size: 14px; line-height: 1.2; }
     .pco-when { font-size: 10px; margin-top: 1px; }
@@ -231,19 +246,18 @@
   <section class="card clock-card">
     <div class="time" id="time">--:--</div>
     <div class="date" id="date">Loading date…</div>
+    <div class="now" title="Greer, SC">
+      <span class="now-icon" id="wIcon">⛅</span>
+      <span class="now-temp" id="wTemp">--°</span>
+      <span class="now-cond" id="wCond">Loading weather…</span>
+    </div>
   </section>
 
-  <section class="card weather-card">
-    <div class="label">Greer, SC</div>
-    <div class="weather-main">
-      <div class="weather-icon" id="wIcon">⛅</div>
-      <div>
-        <div class="temp" id="wTemp">--°</div>
-        <div class="condition" id="wCond">Loading weather…</div>
-      </div>
-    </div>
-    <div class="weather-meta" id="wMeta"></div>
-    <div class="weather-status" id="wStatus"></div>
+  <section class="card serving-card">
+    <div class="label">Serving</div>
+    <div class="serve-head" id="serveHead">Loading team…</div>
+    <div id="teamList"></div>
+    <div class="serve-foot" id="serveFoot"></div>
   </section>
 
   <section class="card pco-card">
@@ -322,18 +336,11 @@ function setBackground(key, isNight) {
 
 function renderWeather(data) {
   const c = data.current;
-  const d = data.daily;
   const info = WMO[c.weather_code] || { label: 'Unknown', icon: '🌡️', bg: 'cloudy' };
 
   document.getElementById('wIcon').textContent = info.icon;
   document.getElementById('wTemp').textContent = Math.round(c.temperature_2m) + '°';
   document.getElementById('wCond').textContent = info.label;
-  document.getElementById('wMeta').textContent =
-    `Feels like ${Math.round(c.apparent_temperature)}° · Humidity ${c.relative_humidity_2m}% · Wind ${Math.round(c.wind_speed_10m)} mph · High ${Math.round(d.temperature_2m_max[0])}° / Low ${Math.round(d.temperature_2m_min[0])}°`;
-  const pop = d.precipitation_probability_max && d.precipitation_probability_max[0];
-  if (pop !== null && pop !== undefined) {
-    document.getElementById('wMeta').textContent += ' · Chance of rain ' + pop + '%';
-  }
 
   setBackground(info.bg, c.is_day === 0);
 }
@@ -342,11 +349,9 @@ let lastWeather = null;
 let weatherTimer = null;
 
 async function loadWeather() {
-  const status = document.getElementById('wStatus');
   const url = `https://api.open-meteo.com/v1/forecast?latitude=${GREER.lat}&longitude=${GREER.lon}` +
-    `&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,is_day,relative_humidity_2m` +
-    `&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max` +
-    `&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FNew_York&forecast_days=1`;
+    `&current=temperature_2m,weather_code,is_day` +
+    `&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=1`;
   try {
     const res = await fetch(url);
     if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -355,17 +360,11 @@ async function loadWeather() {
 
     lastWeather = data;
     renderWeather(data);
-    status.textContent = `Updated ${new Date().toLocaleTimeString('en-US', tzOpts({ hour: 'numeric', minute: '2-digit' }))}`;
     clearTimeout(weatherTimer);
     weatherTimer = setTimeout(loadWeather, 10 * 60 * 1000); // normal refresh: every 10 min
   } catch (err) {
     console.error(err);
-    if (lastWeather) {
-      status.textContent = 'Service busy, showing last reading. Retrying…';
-    } else {
-      document.getElementById('wCond').textContent = 'Weather unavailable';
-      status.textContent = 'Service busy. Retrying…';
-    }
+    if (!lastWeather) document.getElementById('wCond').textContent = 'Weather unavailable';
     clearTimeout(weatherTimer);
     weatherTimer = setTimeout(loadWeather, 2 * 60 * 1000); // on failure: retry in 2 min
   }
@@ -391,6 +390,76 @@ loadWeather();
 // calls Planning Center itself: personal access tokens can't be used client-side.
 let planTimer = null;
 const MAX_SET_ROWS = 8;
+const MAX_TEAM_ROWS = 8;
+
+function teamEmpty(text) {
+  const empty = document.createElement('div');
+  empty.className = 'cal-empty';
+  empty.textContent = text;
+  return empty;
+}
+
+// Who is scheduled for the same plan, with unconfirmed slots called out
+function renderTeam(d) {
+  const head = document.getElementById('serveHead');
+  const list = document.getElementById('teamList');
+  const foot = document.getElementById('serveFoot');
+  head.textContent = '';
+  list.textContent = '';
+  foot.textContent = '';
+
+  if (!d) {
+    head.textContent = 'Team unavailable';
+    return;
+  }
+  if (!d.hasPlan) {
+    head.textContent = 'No upcoming service';
+    return;
+  }
+
+  const starts = new Date(d.startsAt);
+  const kind = d.timeType === 'rehearsal' ? 'Rehearsal' : d.timeType === 'service' ? 'Service' : 'Event';
+  head.textContent = starts.toLocaleDateString('en-US', tzOpts({ weekday: 'short', month: 'short', day: 'numeric' })) + ' · ' + kind;
+
+  if (d.teamError) {
+    list.appendChild(teamEmpty('Team unavailable'));
+    return;
+  }
+  const team = d.team || [];
+  if (team.length === 0) {
+    list.appendChild(teamEmpty('No one scheduled yet'));
+    return;
+  }
+
+  team.slice(0, MAX_TEAM_ROWS).forEach(function (m) {
+    const row = document.createElement('div');
+    row.className = 'member';
+    const name = document.createElement('span');
+    name.className = 'member-name';
+    name.textContent = m.name || 'Unnamed'; // textContent: names are untrusted
+    const pos = document.createElement('span');
+    pos.className = 'member-pos';
+    pos.textContent = m.position || '';
+    row.appendChild(name);
+    row.appendChild(pos);
+    if (m.status === 'unconfirmed') {
+      const state = document.createElement('span');
+      state.className = 'member-state';
+      state.textContent = 'not confirmed';
+      row.appendChild(state);
+    }
+    list.appendChild(row);
+  });
+
+  const parts = [];
+  const extra = (d.teamCount || team.length) - Math.min(team.length, MAX_TEAM_ROWS);
+  if (extra > 0) parts.push('+' + extra + ' more');
+  const unconfirmed = typeof d.unconfirmedCount === 'number'
+    ? d.unconfirmedCount
+    : team.filter(function (m) { return m.status === 'unconfirmed'; }).length;
+  if (unconfirmed > 0) parts.push(unconfirmed + ' not confirmed');
+  foot.textContent = parts.join(' · ');
+}
 
 async function loadPlan() {
   const title = document.getElementById('pcoTitle');
@@ -443,6 +512,7 @@ async function loadPlan() {
         list.appendChild(more);
       }
     }
+    renderTeam(d);
   } catch (err) {
     console.error(err);
     title.textContent = 'Set unavailable';
@@ -456,6 +526,7 @@ async function loadPlan() {
         if (e.status) when.textContent = 'Planning Center ' + e.status + (e.endpoint ? ' on ' + e.endpoint : '');
       }
     } catch (e2) {}
+    renderTeam(null);
   }
   clearTimeout(planTimer);
   planTimer = setTimeout(loadPlan, 15 * 60 * 1000);
