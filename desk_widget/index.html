@@ -22,10 +22,7 @@
     background: linear-gradient(180deg, var(--sky-top), var(--sky-bottom));
     transition: background 1.2s ease;
     min-height: 100vh;
-    padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
-    overflow-x: hidden;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
+    overflow: hidden; /* the pager owns scrolling, so the page itself never scrolls */
   }
 
   /* Weather-driven backgrounds */
@@ -55,30 +52,67 @@
   }
   body.clear .sun-glow { display: block; }
 
-  .wrap {
-    position: relative; z-index: 1;
-    height: 100%; min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-    padding: 20px 20px 80px;
-    align-content: center;
-    max-width: 900px;
-    margin: 0 auto;
+  /* Two pages: swipe left/right (or tap a dot) to switch. Each page scrolls on its
+     own; the next-event bar, the refresh button and the dots stay over both. */
+  .stage { position: relative; z-index: 1; height: 100%; overflow: hidden; }
+  .pager {
+    display: flex; height: 100%; width: 100%;
+    transition: transform 0.32s cubic-bezier(0.22, 0.61, 0.36, 1);
+    will-change: transform;
+  }
+  .pager.dragging { transition: none; }
+  .page {
+    flex: 0 0 100%; width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    touch-action: pan-y; /* vertical scrolling only: sideways swipes belong to the pager */
+    padding: calc(20px + env(safe-area-inset-top, 0px)) env(safe-area-inset-right, 0px) calc(86px + env(safe-area-inset-bottom, 0px)) env(safe-area-inset-left, 0px);
+  }
+  /* Auto margins centre the cards, and collapse to 0 when a page is too tall, so the
+     top of a full page never gets clipped the way align-content: center would clip it */
+  .page-inner {
+    display: grid; gap: 16px;
+    width: 100%; max-width: 900px;
+    margin: auto 0; align-self: center;
   }
   @media (orientation: landscape) and (min-width: 600px) {
-    /* Row 1 is only as tall as the clock card, so it has no dead space. The serving card takes
-       that height (size containment keeps its long team list from stretching the row) and its
-       list scrolls; the tasks and set cards get all the height that is left. */
-    .wrap { grid-template-columns: 1.2fr 1fr; grid-template-rows: auto minmax(0, 1fr); }
-    .clock-card { grid-column: 1 / 2; grid-row: 1 / 2; }
-    .serving-card { grid-column: 2 / 3; grid-row: 1 / 2; contain: size; overflow: hidden; }
-    .tasks-card { grid-column: 1 / 2; grid-row: 2 / 3; min-height: 0; }
-    .pco-card { grid-column: 2 / 3; grid-row: 2 / 3; min-height: 0; }
-    /* A full set or team is taller than its card; let each list scroll instead of growing the page */
+    /* Each page fills the screen, so every card gets the height that is left and its
+       own lists scroll instead of growing the page. */
+    .page-inner { flex: 1 1 auto; min-height: 0; margin: 0; }
+    #page1 .page-inner { grid-template-columns: 1fr 1fr; grid-template-rows: auto minmax(0, 1fr); }
+    #page1 .clock-card    { grid-column: 1 / 2; grid-row: 1 / 2; }
+    #page1 .calendar-card { grid-column: 1 / 2; grid-row: 2 / 3; min-height: 0; }
+    #page1 .tasks-card    { grid-column: 2 / 3; grid-row: 1 / 3; min-height: 0; }
+    #page2 .page-inner { grid-template-columns: 1fr 1fr 1fr; grid-template-rows: minmax(0, 1fr); }
+    #page2 .serving-card { grid-column: 1 / 2; grid-row: 1 / 2; min-height: 0; }
+    #page2 .pco-card     { grid-column: 2 / 3; grid-row: 1 / 2; min-height: 0; }
+    #page2 .times-card   { grid-column: 3 / 4; grid-row: 1 / 2; min-height: 0; }
     .pco-card #setList { max-height: none; }
     .serving-card #teamList { max-height: none; }
   }
+
+  /* Page dots: how you can tell there is a second page, and tap straight to it */
+  .dots {
+    position: fixed; z-index: 3; left: 50%; transform: translateX(-50%);
+    bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+    display: flex; align-items: center; gap: 10px; padding: 6px 10px;
+  }
+  .dots button {
+    width: 9px; height: 9px; padding: 0; border-radius: 50%;
+    background: rgba(255,255,255,0.35); border: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dots button.on { background: #fff; }
+  .dots button:active { transform: none; }
+
+  /* Calendar: every event today, from events.json */
+  .calendar-card { display: flex; flex-direction: column; }
+  #eventList { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .event { display: flex; gap: 10px; align-items: baseline; padding: 5px 0; border-top: 1px solid rgba(255,255,255,0.12); font-size: 16px; }
+  .event:first-child { border-top: 0; }
+  .event-time { flex: 0 0 68px; font-size: 12px; opacity: 0.8; font-variant-numeric: tabular-nums; }
+  .event-title { flex: 1; min-width: 0; }
 
   .card {
     background: var(--card);
@@ -124,6 +158,16 @@
   .song-key.none { opacity: 0.4; font-weight: 400; }
   .song-title { flex: 1; min-width: 0; }
   .song-more { font-size: 13px; opacity: 0.7; margin-top: 6px; }
+
+  /* Scheduled times: the plan's run sheet, on its own card rather than beside the set */
+  .times-card { display: flex; flex-direction: column; }
+  .times-when { font-size: 13px; opacity: 0.8; margin-top: 3px; }
+  #timesList { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; margin-top: 10px; }
+  .item { display: flex; gap: 10px; align-items: baseline; padding: 5px 0; border-top: 1px solid rgba(255,255,255,0.12); font-size: 16px; }
+  .item:first-child { border-top: 0; }
+  .item-at { flex: 0 0 58px; font-size: 12px; opacity: 0.8; font-variant-numeric: tabular-nums; }
+  .item-title { flex: 1; min-width: 0; }
+  .times-more { font-size: 13px; opacity: 0.7; margin-top: 6px; }
   button {
     font: inherit; color: var(--text);
     background: rgba(255,255,255,0.22);
@@ -185,25 +229,27 @@
   .toast span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .toast button { flex: 0 0 auto; padding: 4px 12px; font-size: 13px; }
 
-  /* Compact layout for phones in landscape: everything fits on one screen, no scrolling.
-     Left column: clock (with weather) over the tasks. Right column: serving over the Planning Center set. */
+  /* Compact layout for phones in landscape: each page fits on one screen, no scrolling.
+     Page 1: clock over the calendar on the left, tasks down the right.
+     Page 2: serving on the left, the Planning Center set on the right. */
   @media (orientation: landscape) and (max-height: 500px) {
     html, body { height: 100%; overflow: hidden; }
-    body { overflow-y: hidden; }
-    .wrap {
-      height: 100%; min-height: 0;
-      align-content: stretch;
-      gap: 8px;
-      padding: 8px 12px 44px;
-      max-width: none;
-      grid-template-columns: 1fr 1fr;
-      grid-template-rows: auto minmax(0, 1fr);
+    .page {
+      padding: 8px 12px calc(36px + env(safe-area-inset-bottom, 0px));
+      overflow: hidden;
     }
+    .page-inner { flex: 1 1 auto; min-height: 0; gap: 8px; max-width: none; margin: 0; }
+    #page1 .page-inner { grid-template-columns: 1fr 1fr; grid-template-rows: auto minmax(0, 1fr); }
+    #page1 .clock-card    { grid-column: 1 / 2; grid-row: 1 / 2; }
+    #page1 .calendar-card { grid-column: 1 / 2; grid-row: 2 / 3; min-height: 0; }
+    #page1 .tasks-card    { grid-column: 2 / 3; grid-row: 1 / 3; min-height: 0; }
+    /* Three cards on one screen: the team down the left, the set over the times on the right */
+    #page2 .page-inner { grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+    #page2 .serving-card { grid-column: 1 / 2; grid-row: 1 / 3; min-height: 0; }
+    #page2 .pco-card     { grid-column: 2 / 3; grid-row: 1 / 2; min-height: 0; }
+    #page2 .times-card   { grid-column: 2 / 3; grid-row: 2 / 3; min-height: 0; }
+
     .card { padding: 8px 12px; border-radius: 16px; min-height: 0; overflow: hidden; }
-    .clock-card   { grid-column: 1; grid-row: 1; }
-    .tasks-card   { grid-column: 1; grid-row: 2; }
-    .serving-card { grid-column: 2; grid-row: 1; contain: size; }
-    .pco-card     { grid-column: 2; grid-row: 2; }
 
     .label { font-size: 9px; margin-bottom: 2px; letter-spacing: 0.12em; }
     .time { font-size: 48px; }
@@ -213,6 +259,9 @@
     .now-icon { font-size: 13px; }
     .now-temp { font-size: 15px; }
     .now-cond { font-size: 11px; }
+
+    .event { font-size: 13px; padding: 3px 0; gap: 8px; }
+    .event-time { flex-basis: 54px; font-size: 10px; }
 
     .serve-head { font-size: 10px; }
     #teamList { margin-top: 4px; }
@@ -228,6 +277,12 @@
     .song-key { flex-basis: 32px; font-size: 10px; padding: 0; border-radius: 6px; }
     .song-more { font-size: 10px; margin-top: 2px; }
 
+    .times-when { font-size: 10px; margin-top: 1px; }
+    #timesList { margin-top: 4px; }
+    .item { font-size: 13px; padding: 3px 0; gap: 8px; }
+    .item-at { flex-basis: 40px; font-size: 10px; }
+    .times-more { font-size: 10px; margin-top: 2px; }
+
     .task { font-size: 13px; padding: 3px 0; gap: 8px; }
     .task-pri { flex-basis: 54px; font-size: 9px; padding: 1px 4px; }
     .task-late { font-size: 10px; }
@@ -237,6 +292,9 @@
     .next-bar { padding: 7px 14px calc(7px + env(safe-area-inset-bottom, 0px)); font-size: 14px; gap: 6px; }
     .next-bar .bar-label { font-size: 9px; }
     .next-bar .bar-when { font-size: 12px; }
+
+    .dots { bottom: calc(34px + env(safe-area-inset-bottom, 0px)); gap: 8px; padding: 2px 8px; }
+    .dots button { width: 7px; height: 7px; }
   }</style>
 </head>
 <body>
@@ -245,35 +303,61 @@
   <div id="drops"></div>
 </div>
 
-<div class="wrap">
-  <section class="card clock-card">
-    <div class="time" id="time">--:--</div>
-    <div class="date" id="date">Loading date…</div>
-    <div class="now" title="Greer, SC">
-      <span class="now-icon" id="wIcon">⛅</span>
-      <span class="now-temp" id="wTemp">--°</span>
-      <span class="now-cond" id="wCond">Loading weather…</span>
-    </div>
-  </section>
+<div class="stage">
+  <div class="pager" id="pager">
+    <section class="page" id="page1" aria-label="Time, calendar and tasks">
+      <div class="page-inner">
+        <section class="card clock-card">
+          <div class="time" id="time">--:--</div>
+          <div class="date" id="date">Loading date…</div>
+          <div class="now" title="Greer, SC">
+            <span class="now-icon" id="wIcon">⛅</span>
+            <span class="now-temp" id="wTemp">--°</span>
+            <span class="now-cond" id="wCond">Loading weather…</span>
+          </div>
+        </section>
 
-  <section class="card serving-card">
-    <div class="label">Serving</div>
-    <div class="serve-head" id="serveHead">Loading team…</div>
-    <div id="teamList"></div>
-    <div class="serve-foot" id="serveFoot"></div>
-  </section>
+        <section class="card calendar-card">
+          <div class="label">Calendar</div>
+          <div id="eventList"><div class="cal-empty">Loading calendar…</div></div>
+        </section>
 
-  <section class="card pco-card">
-    <div class="label">Planning Center</div>
-    <div class="pco-title" id="pcoTitle">Loading set…</div>
-    <div class="pco-when" id="pcoWhen"></div>
-    <div id="setList"></div>
-  </section>
+        <section class="card tasks-card">
+          <div class="label">Tasks</div>
+          <div id="taskList"><div class="cal-empty">Loading tasks…</div></div>
+        </section>
+      </div>
+    </section>
 
-  <section class="card tasks-card">
-    <div class="label">Tasks</div>
-    <div id="taskList"><div class="cal-empty">Loading tasks…</div></div>
-  </section>
+    <section class="page" id="page2" aria-label="Planning Center">
+      <div class="page-inner">
+        <section class="card serving-card">
+          <div class="label">Serving</div>
+          <div class="serve-head" id="serveHead">Loading team…</div>
+          <div id="teamList"></div>
+          <div class="serve-foot" id="serveFoot"></div>
+        </section>
+
+        <section class="card pco-card">
+          <div class="label">Planning Center</div>
+          <div class="pco-title" id="pcoTitle">Loading set…</div>
+          <div class="pco-when" id="pcoWhen"></div>
+          <div id="setList"></div>
+        </section>
+
+        <section class="card times-card">
+          <div class="label">Scheduled times</div>
+          <div class="times-when" id="timesWhen"></div>
+          <div id="timesList"><div class="cal-empty">Loading times…</div></div>
+        </section>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="dots" id="dots">
+  <button type="button" class="on" aria-label="Page 1: time, calendar, tasks" aria-current="true"></button>
+  <button type="button" aria-label="Page 2: Planning Center"></button>
 </div>
 
 <div class="refresh-wrap">
@@ -394,6 +478,7 @@ loadWeather();
 let planTimer = null;
 const MAX_SET_ROWS = 8;
 const MAX_TEAM_ROWS = 8;
+const MAX_TIMES_ROWS = 8;
 
 function teamEmpty(text) {
   const empty = document.createElement('div');
@@ -464,6 +549,55 @@ function renderTeam(d) {
   foot.textContent = parts.join(' · ');
 }
 
+// The plan's run sheet: every item with the time it starts, on its own card so the
+// set list stays just the songs a musician needs
+function renderTimes(d) {
+  const when = document.getElementById('timesWhen');
+  const list = document.getElementById('timesList');
+  when.textContent = '';
+  list.textContent = '';
+
+  if (!d || !d.hasPlan) {
+    list.appendChild(teamEmpty('No upcoming service'));
+    return;
+  }
+
+  const timeOpts = tzOpts({ hour: 'numeric', minute: '2-digit' });
+  const starts = new Date(d.startsAt);
+  when.textContent = starts.toLocaleTimeString('en-US', timeOpts) +
+    (d.endsAt ? ' – ' + new Date(d.endsAt).toLocaleTimeString('en-US', timeOpts) : '');
+
+  const times = d.times || [];
+  if (times.length === 0) {
+    list.appendChild(teamEmpty('No scheduled times'));
+    return;
+  }
+
+  times.slice(0, MAX_TIMES_ROWS).forEach(function (t) {
+    const row = document.createElement('div');
+    row.className = 'item';
+    const at = document.createElement('span');
+    at.className = 'item-at';
+    at.textContent = t.startsAt
+      ? new Date(t.startsAt).toLocaleTimeString('en-US', timeOpts)
+      : '\u2013';
+    const title = document.createElement('span');
+    title.className = 'item-title';
+    title.textContent = t.title; // textContent: item titles are untrusted
+    row.appendChild(at);
+    row.appendChild(title);
+    list.appendChild(row);
+  });
+
+  const extra = (d.timeCount || times.length) - MAX_TIMES_ROWS;
+  if (extra > 0) {
+    const more = document.createElement('div');
+    more.className = 'times-more';
+    more.textContent = '+' + extra + ' more';
+    list.appendChild(more);
+  }
+}
+
 async function loadPlan() {
   const title = document.getElementById('pcoTitle');
   const when = document.getElementById('pcoWhen');
@@ -480,11 +614,10 @@ async function loadPlan() {
     } else {
       const starts = new Date(d.startsAt);
       const dateOpts = tzOpts({ weekday: 'short', month: 'short', day: 'numeric' });
-      const timeOpts = tzOpts({ hour: 'numeric', minute: '2-digit' });
       const kind = d.timeType === 'rehearsal' ? 'Rehearsal' : d.timeType === 'service' ? 'Service' : 'Event';
       title.textContent = d.title || d.serviceType || 'Next service';
-      when.textContent = starts.toLocaleDateString('en-US', dateOpts) + ' · ' +
-        starts.toLocaleTimeString('en-US', timeOpts) + ' · ' + kind;
+      // The times have their own card, so this one only says which service it is
+      when.textContent = starts.toLocaleDateString('en-US', dateOpts) + ' · ' + kind;
 
       const songs = d.songs || [];
       if (songs.length === 0) {
@@ -516,6 +649,7 @@ async function loadPlan() {
       }
     }
     renderTeam(d);
+    renderTimes(d);
   } catch (err) {
     console.error(err);
     title.textContent = 'Set unavailable';
@@ -530,6 +664,7 @@ async function loadPlan() {
       }
     } catch (e2) {}
     renderTeam(null);
+    renderTimes(null);
   }
   clearTimeout(planTimer);
   planTimer = setTimeout(loadPlan, 15 * 60 * 1000);
@@ -539,6 +674,8 @@ loadPlan();
 // ---------- Calendar banner: the next timed event (events.json from GitHub Actions) ----------
 let eventsTimer = null;
 let nextCache = null; // timed events still ahead, sorted; null when the calendar is unavailable
+let todayCache = null; // every event on the calendar today, all-day ones first
+const MAX_EVENT_ROWS = 6;
 
 function inWords(ms) {
   const m = Math.round(ms / 60000);
@@ -594,22 +731,69 @@ async function loadEvents() {
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const d = await res.json();
     const now = Date.now();
-    // All-day events are ignored, and events that have already finished are dropped
-    nextCache = (d.events || []).filter(function (e) {
+    const all = d.events || [];
+    // All-day events are ignored by the bar, and events that have already finished are dropped
+    nextCache = all.filter(function (e) {
       if (e.allDay) return false;
       const start = new Date(e.start).getTime();
       if (e.end) return new Date(e.end).getTime() > now;
       return start > now;
     }).sort(function (a, b) { return new Date(a.start) - new Date(b.start); });
+    // The calendar card shows the whole day, all-day events first
+    todayCache = all.filter(function (e) { return e.allDay; }).concat(
+      all.filter(function (e) { return !e.allDay; })
+        .sort(function (a, b) { return new Date(a.start) - new Date(b.start); })
+    );
   } catch (err) {
     console.error(err);
     nextCache = null;
+    todayCache = null;
   }
   renderNextBar();
+  renderCalendar();
   clearTimeout(eventsTimer);
   eventsTimer = setTimeout(loadEvents, 5 * 60 * 1000);
 }
 loadEvents();
+
+// The calendar card: today's whole schedule, so page 1 reads at a glance
+function renderCalendar() {
+  const list = document.getElementById('eventList');
+  list.textContent = '';
+
+  if (!todayCache) {
+    list.appendChild(teamEmpty('Calendar unavailable'));
+    return;
+  }
+  if (todayCache.length === 0) {
+    list.appendChild(teamEmpty('Nothing on the calendar today'));
+    return;
+  }
+
+  todayCache.slice(0, MAX_EVENT_ROWS).forEach(function (e) {
+    const row = document.createElement('div');
+    row.className = 'event';
+    const when = document.createElement('span');
+    when.className = 'event-time';
+    when.textContent = e.allDay
+      ? 'All day'
+      : new Date(e.start).toLocaleTimeString('en-US', tzOpts({ hour: 'numeric', minute: '2-digit' }));
+    const title = document.createElement('span');
+    title.className = 'event-title';
+    title.textContent = e.title; // textContent: event titles are untrusted
+    row.appendChild(when);
+    row.appendChild(title);
+    list.appendChild(row);
+  });
+
+  const extra = todayCache.length - MAX_EVENT_ROWS;
+  if (extra > 0) {
+    const more = document.createElement('div');
+    more.className = 'task-more';
+    more.textContent = '+' + extra + ' more today';
+    list.appendChild(more);
+  }
+}
 
 // ---------- Tasks list (reads tasks.json built by GitHub Actions) ----------
 let tasksTimer = null;
@@ -811,6 +995,15 @@ function endPress(cancelled) {
   row.classList.remove('press');
   if (!cancelled && !pressHeld) applyTaskAction(row, 'complete');
 }
+// A swipe that starts on a row cancels its press, so changing pages never completes a task
+function cancelTaskPress() {
+  clearTimeout(pressTimer);
+  if (pressRow) {
+    pressRow.classList.remove('press');
+    pressRow = null;
+  }
+  pressHeld = true; // the pointerup that ends the swipe finds no row to complete
+}
 taskList.addEventListener('pointerup', function () { endPress(false); });
 // Scrolling the list cancels the press, so a swipe never completes a task
 taskList.addEventListener('pointercancel', function () { endPress(true); });
@@ -901,6 +1094,84 @@ function onWake() {
 }
 document.addEventListener('visibilitychange', onWake);
 window.addEventListener('pageshow', onWake);
+
+// ---------- Pages: swipe left/right to switch, or tap a dot ----------
+// Page 1 is time, calendar and tasks; page 2 is Planning Center. A sideways drag moves
+// the pager, a vertical one is left to the page so its lists still scroll, and a swipe
+// that starts on a task cancels that row's press before it can complete it.
+const pagerEl = document.getElementById('pager');
+const pageEls = [document.getElementById('page1'), document.getElementById('page2')];
+const dotEls = [];
+(function () {
+  const found = document.querySelectorAll('#dots button');
+  for (let i = 0; i < found.length; i++) dotEls.push(found[i]);
+})();
+let pageIndex = 0;
+let drag = null; // the pointer being tracked, while a gesture is in progress
+
+function showPage(index) {
+  pageIndex = Math.max(0, Math.min(pageEls.length - 1, index));
+  pagerEl.classList.remove('dragging');
+  void pagerEl.offsetWidth; // commit where the drag left it, so the move animates from there
+  pagerEl.style.transform = 'translateX(' + (-pageIndex * 100) + '%)';
+  dotEls.forEach(function (dot, i) {
+    dot.classList.toggle('on', i === pageIndex);
+    if (i === pageIndex) dot.setAttribute('aria-current', 'true');
+    else dot.removeAttribute('aria-current');
+  });
+}
+
+pagerEl.addEventListener('pointerdown', function (ev) {
+  if (drag) return;
+  if (ev.pointerType === 'mouse' && ev.button !== 0) return;
+  drag = {
+    id: ev.pointerId,
+    x: ev.clientX,
+    y: ev.clientY,
+    dx: 0,
+    moved: false, // true once the gesture is a sideways swipe
+    width: pageEls[pageIndex].offsetWidth || window.innerWidth,
+    at: Date.now(),
+  };
+});
+
+window.addEventListener('pointermove', function (ev) {
+  if (!drag || ev.pointerId !== drag.id) return;
+  const dx = ev.clientX - drag.x;
+  const dy = ev.clientY - drag.y;
+  if (!drag.moved) {
+    if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return; // too small to tell yet
+    if (Math.abs(dy) >= Math.abs(dx)) { drag = null; return; } // vertical: the page scrolls
+    drag.moved = true;
+    cancelTaskPress();
+    pagerEl.classList.add('dragging');
+  }
+  drag.dx = dx;
+  // At the first and last page a drag still follows the finger, but only a third as far
+  const last = pageEls.length - 1;
+  const offset = (pageIndex === 0 && dx > 0) || (pageIndex === last && dx < 0) ? dx * 0.3 : dx;
+  pagerEl.style.transform = 'translateX(calc(' + (-pageIndex * 100) + '% + ' + offset + 'px))';
+}, { passive: true });
+
+function endDrag(ev, cancelled) {
+  if (!drag || ev.pointerId !== drag.id) return;
+  const d = drag;
+  drag = null;
+  if (!d.moved) return; // a tap, or a press that never became a swipe
+  const width = d.width || window.innerWidth;
+  const elapsed = Math.max(1, Date.now() - d.at);
+  const far = Math.abs(d.dx) > width * 0.2; // far enough on its own
+  const fast = Math.abs(d.dx) > 24 && Math.abs(d.dx) / elapsed > 0.4; // or a quick flick
+  let next = pageIndex;
+  if (!cancelled && (far || fast)) next = d.dx < 0 ? pageIndex + 1 : pageIndex - 1;
+  showPage(next);
+}
+window.addEventListener('pointerup', function (ev) { endDrag(ev, false); });
+window.addEventListener('pointercancel', function (ev) { endDrag(ev, true); });
+
+dotEls.forEach(function (dot, i) {
+  dot.addEventListener('click', function () { showPage(i); });
+});
 
 // ---------- Start the clock last ----------
 // The clock re-renders the banner, which uses the cached events created above.

@@ -24,6 +24,7 @@ const AUTH = ACCESS_TOKEN
   ? `Bearer ${ACCESS_TOKEN}`
   : "Basic " + Buffer.from(`${CLIENT_ID}:${CLIENT_SECRET}`).toString("base64");
 const MAX_SONGS = 12; // the widget shows 8 and adds "+N more"
+const MAX_TIMES = 30; // every item in the run sheet, capped so plan.json stays small
 const MAX_PLANS = 8; // plans whose times we look at, soonest first
 const OUT = "desk_widget";
 
@@ -166,15 +167,34 @@ async function main() {
 
   if (next) {
     const items = await child(next.entry.serviceTypeId, next.entry.plan.id, "items");
-    const songs = items
+    // Items run in plan order and their lengths are seconds, so an item starts at the plan
+    // start plus everything before it. One item with no length makes every time after it a
+    // guess, so those are left out rather than shown wrong. The set is only the songs; the
+    // run sheet is every item with the time it starts, which the widget shows on its own card.
+    const ordered = items
       .map((item) => item.attributes || {})
-      .filter((a) => a.item_type === "song")
-      .sort((a, b) => (a.sequence || 0) - (b.sequence || 0))
-      .map((a) => ({
-        title: a.title || "Untitled",
-        key: a.key_name || null,
-        sequence: a.sequence || 0,
-      }));
+      .sort((a, b) => (a.sequence || 0) - (b.sequence || 0));
+    const songs = [];
+    const times = [];
+    let cursor = next.start;
+    let timed = true;
+    for (const a of ordered) {
+      const startsAt = timed ? new Date(cursor).toISOString() : null;
+      if (a.item_type === "song") {
+        songs.push({
+          title: a.title || "Untitled",
+          key: a.key_name || null,
+          sequence: a.sequence || 0,
+        });
+      }
+      times.push({ title: a.title || "Untitled", type: a.item_type || "", startsAt });
+      const seconds = Number(a.length);
+      if (a.length === null || a.length === undefined || a.length === "" || !Number.isFinite(seconds) || seconds < 0) {
+        timed = false;
+      } else {
+        cursor += seconds * 1000;
+      }
+    }
 
     // Who is scheduled for this plan. A failure here should not lose the set list,
     // so it is caught and the card reports the team as unavailable.
@@ -205,6 +225,8 @@ async function main() {
       timeType: next.type,
       songCount: songs.length,
       songs: songs.slice(0, MAX_SONGS),
+      timeCount: times.length,
+      times: times.slice(0, MAX_TIMES),
       teamCount: team.length,
       unconfirmedCount: team.filter((m) => m.status === "unconfirmed").length,
       team,
