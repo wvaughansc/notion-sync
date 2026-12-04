@@ -67,7 +67,7 @@
     overflow-y: auto; -webkit-overflow-scrolling: touch;
     overscroll-behavior-y: contain;
     touch-action: pan-y; /* vertical scrolling only: sideways swipes belong to the pager */
-    padding: calc(20px + env(safe-area-inset-top, 0px)) env(safe-area-inset-right, 0px) calc(44px + env(safe-area-inset-bottom, 0px)) env(safe-area-inset-left, 0px);
+    padding: calc(20px + env(safe-area-inset-top, 0px)) env(safe-area-inset-right, 0px) calc(78px + env(safe-area-inset-bottom, 0px)) env(safe-area-inset-left, 0px);
   }
   /* Auto margins centre the cards, and collapse to 0 when a page is too tall, so the
      top of a full page never gets clipped the way align-content: center would clip it */
@@ -93,12 +93,15 @@
     .serving-card #teamList { max-height: none; }
   }
 
-  /* Page dots: how you can tell there is a second page, and tap straight to it */
-  .dots {
-    position: fixed; z-index: 3; left: 50%; transform: translateX(-50%);
-    bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-    display: flex; align-items: center; gap: 10px; padding: 6px 10px;
+  /* Bottom bar: the page dots, with the plan bubbles beneath them on page 2 */
+  .bottom-bar {
+    position: fixed; z-index: 3; left: 0; right: 0;
+    bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    pointer-events: none; /* only the dots and the bubbles themselves take a tap */
   }
+  .bottom-bar > * { pointer-events: auto; }
+  .dots { display: flex; align-items: center; gap: 10px; padding: 2px 10px; }
   .dots button {
     width: 9px; height: 9px; padding: 0; border-radius: 50%;
     background: rgba(255,255,255,0.35); border: 0;
@@ -106,6 +109,22 @@
   }
   .dots button.on { background: #fff; }
   .dots button:active { transform: none; }
+
+  /* Plan bubbles: the next few services on the Planning Center page, one tap apart */
+  .plan-bubbles {
+    display: none; gap: 6px; max-width: 100%;
+    padding: 2px 12px; overflow-x: auto; overflow-y: hidden;
+    -webkit-overflow-scrolling: touch; touch-action: pan-x;
+    scrollbar-width: none;
+  }
+  .plan-bubbles::-webkit-scrollbar { display: none; }
+  body.page2 .plan-bubbles { display: flex; }
+  .plan-bubble {
+    flex: 0 0 auto; padding: 6px 12px; border-radius: 999px;
+    font-size: 12px; font-weight: 600; white-space: nowrap;
+    background: rgba(15, 25, 45, 0.5); border: 1px solid rgba(255,255,255,0.22);
+  }
+  .plan-bubble.on { background: rgba(255,255,255,0.88); border-color: rgba(255,255,255,0.9); color: #16213a; }
 
   /* Calendar: every event today, from events.json */
   .calendar-card { display: flex; flex-direction: column; }
@@ -224,7 +243,7 @@
   @media (orientation: landscape) and (max-height: 500px) {
     html, body { height: 100%; overflow: hidden; }
     .page {
-      padding: 8px 12px calc(28px + env(safe-area-inset-bottom, 0px));
+      padding: 8px 12px calc(56px + env(safe-area-inset-bottom, 0px));
       overflow: hidden;
     }
     .page-inner { flex: 1 1 auto; min-height: 0; gap: 8px; max-width: none; margin: 0; }
@@ -283,7 +302,10 @@
     .cal-empty { font-size: 13px; }
     .task-more { font-size: 10px; }
 
-    .dots { bottom: calc(6px + env(safe-area-inset-bottom, 0px)); gap: 8px; padding: 2px 8px; }
+    .bottom-bar { bottom: calc(4px + env(safe-area-inset-bottom, 0px)); gap: 4px; }
+    .dots { gap: 8px; padding: 1px 8px; }
+    .plan-bubbles { gap: 5px; padding: 0 8px; }
+    .plan-bubble { padding: 4px 9px; font-size: 10px; }
     .dots button { width: 7px; height: 7px; }
   }</style>
 </head>
@@ -345,9 +367,12 @@
   </div>
 </div>
 
-<div class="dots" id="dots">
-  <button type="button" class="on" aria-label="Page 1: time, calendar, tasks" aria-current="true"></button>
-  <button type="button" aria-label="Page 2: Planning Center"></button>
+<div class="bottom-bar">
+  <div class="dots" id="dots">
+    <button type="button" class="on" aria-label="Page 1: time, calendar, tasks" aria-current="true"></button>
+    <button type="button" aria-label="Page 2: Planning Center"></button>
+  </div>
+  <div class="plan-bubbles" id="planBubbles"></div>
 </div>
 
 <div class="refresh-wrap">
@@ -644,93 +669,169 @@ function renderTimes(d) {
   }
 }
 
-async function loadPlan() {
+let planData = null; // the last plan.json
+let planIndex = 0;   // which plan the bubbles have selected
+let planKey = null;  // that plan's startsAt, so a refresh keeps the same one selected
+
+function planList() {
+  if (!planData) return [];
+  const list = planData.plans;
+  return list && list.length ? list : [planData];
+}
+
+function selectedPlan() {
+  const list = planList();
+  return list.length ? list[Math.min(planIndex, list.length - 1)] : null;
+}
+
+// A bubble only has room for the date, so it shows the plan's first service day
+function planBubbleLabel(p) {
+  const at = p.labelAt || p.startsAt;
+  if (!at) return 'Plan';
+  return new Date(at).toLocaleDateString('en-US', tzOpts({ weekday: 'short', month: 'numeric', day: 'numeric' }));
+}
+
+function renderPlanBubbles() {
+  const box = document.getElementById('planBubbles');
+  box.textContent = '';
+  const list = planList();
+  if (list.length < 2) return; // one plan needs no picker
+
+  list.forEach(function (p, i) {
+    const bubble = document.createElement('button');
+    bubble.type = 'button';
+    bubble.className = 'plan-bubble' + (i === planIndex ? ' on' : '');
+    bubble.textContent = planBubbleLabel(p);
+    bubble.title = (p.title || 'Plan') + (p.serviceType ? ' · ' + p.serviceType : '');
+    if (i === planIndex) bubble.setAttribute('aria-current', 'true');
+    bubble.addEventListener('click', function () { selectPlan(i); });
+    box.appendChild(bubble);
+  });
+}
+
+function selectPlan(index) {
+  const list = planList();
+  if (index < 0 || index >= list.length || index === planIndex) return;
+  planIndex = index;
+  planKey = list[index].startsAt || null;
+  renderPlan();
+  // Bring the chosen bubble into view without moving the page itself
+  const box = document.getElementById('planBubbles');
+  const on = box.querySelector('.plan-bubble.on');
+  if (on) box.scrollLeft = Math.max(0, on.offsetLeft - (box.clientWidth - on.offsetWidth) / 2);
+}
+
+// The set card for one plan. The list is emptied here, right before it is drawn, so two
+// overlapping refresh reads can never both append their songs into the same card.
+function renderSet(d) {
   const title = document.getElementById('pcoTitle');
   const when = document.getElementById('pcoWhen');
   const list = document.getElementById('setList');
+  list.textContent = '';
+
+  if (!d) {
+    title.textContent = 'Set unavailable';
+    when.textContent = '';
+    return;
+  }
+  if (!d.hasPlan) {
+    title.textContent = 'No upcoming service';
+    when.textContent = '';
+    return;
+  }
+
+  const starts = new Date(d.startsAt);
+  const dateOpts = tzOpts({ weekday: 'short', month: 'short', day: 'numeric' });
+  const kind = d.timeType === 'rehearsal' ? 'Rehearsal' : d.timeType === 'service' ? 'Service' : 'Event';
+  title.textContent = d.title || d.serviceType || 'Next service';
+  // The times have their own card, so this one only says which service it is
+  when.textContent = starts.toLocaleDateString('en-US', dateOpts) + ' · ' + kind;
+
+  const songs = d.songs || [];
+  if (songs.length === 0) {
+    const empty = document.createElement('div');
+    empty.className = 'cal-empty';
+    empty.textContent = 'No songs in this plan';
+    list.appendChild(empty);
+  }
+  songs.slice(0, MAX_SET_ROWS).forEach(function (s) {
+    const row = document.createElement('div');
+    row.className = 'song';
+
+    const key = document.createElement('span');
+    const name = (s.key || '').trim();
+    key.className = name ? 'song-key' : 'song-key none';
+    key.textContent = name || '–';
+
+    const text = document.createElement('div');
+    text.className = 'song-text';
+
+    const songTitle = document.createElement('div');
+    songTitle.className = 'song-title';
+    songTitle.textContent = s.title; // textContent: song titles are untrusted
+    text.appendChild(songTitle);
+
+    // What Planning Center knows about the item: arrangement, tempo, and who leads it
+    const bits = [];
+    if (s.arrangement) bits.push(s.arrangement);
+    if (s.bpm) bits.push(s.bpm + ' bpm');
+    if (s.leader) bits.push(s.leader);
+    if (bits.length) {
+      const meta = document.createElement('div');
+      meta.className = 'song-meta';
+      meta.textContent = bits.join(' · '); // textContent: names are untrusted
+      text.appendChild(meta);
+    }
+
+    row.appendChild(key);
+    row.appendChild(text);
+    list.appendChild(row);
+  });
+
+  const extra = (d.songCount || 0) - MAX_SET_ROWS;
+  if (extra > 0) {
+    const more = document.createElement('div');
+    more.className = 'song-more';
+    more.textContent = '+' + extra + ' more songs';
+    list.appendChild(more);
+  }
+}
+
+function renderPlan() {
+  const d = selectedPlan();
+  renderSet(d);
+  renderTeam(d);
+  renderTimes(d);
+  renderPlanBubbles();
+}
+
+async function loadPlan() {
   try {
     const res = await fetch('plan.json?t=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
-    const d = await res.json();
-    // Empty the list only now, right before drawing it. Two refreshes overlap on load
-    // (pageshow and visibilitychange both fire), and clearing up front made each read
-    // of the plan draw every song twice into the same card.
-    list.textContent = '';
+    planData = await res.json();
 
-    if (!d.hasPlan) {
-      title.textContent = 'No upcoming service';
-      when.textContent = '';
-    } else {
-      const starts = new Date(d.startsAt);
-      const dateOpts = tzOpts({ weekday: 'short', month: 'short', day: 'numeric' });
-      const kind = d.timeType === 'rehearsal' ? 'Rehearsal' : d.timeType === 'service' ? 'Service' : 'Event';
-      title.textContent = d.title || d.serviceType || 'Next service';
-      // The times have their own card, so this one only says which service it is
-      when.textContent = starts.toLocaleDateString('en-US', dateOpts) + ' · ' + kind;
+    // Keep the same plan selected across refreshes while it is still offered
+    const list = planList();
+    const found = planKey ? list.findIndex(function (p) { return p.startsAt === planKey; }) : -1;
+    if (found !== -1) planIndex = found;
+    if (planIndex > list.length - 1) planIndex = Math.max(0, list.length - 1);
 
-      const songs = d.songs || [];
-      if (songs.length === 0) {
-        const empty = document.createElement('div');
-        empty.className = 'cal-empty';
-        empty.textContent = 'No songs in this plan';
-        list.appendChild(empty);
-      }
-      songs.slice(0, MAX_SET_ROWS).forEach(function (s) {
-        const row = document.createElement('div');
-        row.className = 'song';
-        const key = document.createElement('span');
-        const name = (s.key || '').trim();
-        key.className = name ? 'song-key' : 'song-key none';
-        key.textContent = name || '\u2013';
-        const text = document.createElement('div');
-        text.className = 'song-text';
-
-        const title = document.createElement('div');
-        title.className = 'song-title';
-        title.textContent = s.title; // textContent: song titles are untrusted
-        text.appendChild(title);
-
-        // What Planning Center knows about the item: arrangement, tempo, and who leads it
-        const bits = [];
-        if (s.arrangement) bits.push(s.arrangement);
-        if (s.bpm) bits.push(s.bpm + ' bpm');
-        if (s.leader) bits.push(s.leader);
-        if (bits.length) {
-          const meta = document.createElement('div');
-          meta.className = 'song-meta';
-          meta.textContent = bits.join(' · '); // textContent: names are untrusted
-          text.appendChild(meta);
-        }
-
-        row.appendChild(key);
-        row.appendChild(text);
-        list.appendChild(row);
-      });
-      const extra = (d.songCount || 0) - MAX_SET_ROWS;
-      if (extra > 0) {
-        const more = document.createElement('div');
-        more.className = 'song-more';
-        more.textContent = '+' + extra + ' more songs';
-        list.appendChild(more);
-      }
-    }
-    renderTeam(d);
-    renderTimes(d);
+    renderPlan();
   } catch (err) {
     console.error(err);
-    title.textContent = 'Set unavailable';
-    when.textContent = '';
-    list.textContent = '';
+    planData = null;
+    renderPlan();
     // plan-error.json says why, when the workflow could not get the data
     try {
       const why = await fetch('plan-error.json?t=' + Date.now(), { cache: 'no-store' });
       if (why.ok) {
         const e = await why.json();
-        if (e.status) when.textContent = 'Planning Center ' + e.status + (e.endpoint ? ' on ' + e.endpoint : '');
+        if (e.status) {
+          document.getElementById('pcoWhen').textContent = 'Planning Center ' + e.status + (e.endpoint ? ' on ' + e.endpoint : '');
+        }
       }
     } catch (e2) {}
-    renderTeam(null);
-    renderTimes(null);
   }
   clearTimeout(planTimer);
   planTimer = setTimeout(loadPlan, 15 * 60 * 1000);
@@ -1118,6 +1219,8 @@ let drag = null; // the pointer being tracked, while a gesture is in progress
 
 function showPage(index) {
   pageIndex = Math.max(0, Math.min(pageEls.length - 1, index));
+  // The plan bubbles belong to the Planning Center page only
+  document.body.classList.toggle('page2', pageIndex === 1);
   pagerEl.classList.remove('dragging');
   void pagerEl.offsetWidth; // commit where the drag left it, so the move animates from there
   pagerEl.style.transform = 'translateX(' + (-pageIndex * 100) + '%)';

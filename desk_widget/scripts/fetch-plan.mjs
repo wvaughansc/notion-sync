@@ -26,6 +26,7 @@ const AUTH = ACCESS_TOKEN
 const MAX_SONGS = 12; // the widget shows 8 and adds "+N more"
 const MAX_TIMES = 30; // a plan has only a few times; the cap just keeps plan.json small
 const MAX_PLANS = 8; // plans whose times we look at, soonest first
+const MAX_CHOICES = 4; // upcoming plans the page offers as bubbles
 const OUT = "desk_widget";
 
 // Carries the endpoint and status so a failure can be reported without a log
@@ -219,11 +220,8 @@ async function main() {
   }
 
   times.sort((a, b) => a.start - b.start);
-  const next = times[0];
-
-  const doc = { generatedAt: new Date().toISOString(), hasPlan: Boolean(next) };
-
-  if (next) {
+  // Everything the page shows for one plan: its set, its own times, and who is serving
+  const payloadFor = async function (next) {
     const items = await planItems(next.entry.serviceTypeId, next.entry.plan.id);
     const arrangements = new Map();
     for (const inc of items.included) {
@@ -304,9 +302,12 @@ async function main() {
       song.leader = assignmentName(found, peopleById);
     }
 
-    Object.assign(doc, {
+    return {
+      id: next.entry.plan.id,
       title: (next.entry.plan.attributes && next.entry.plan.attributes.title) || next.entry.serviceTypeName,
       serviceType: next.entry.serviceTypeName,
+      // The date a bubble shows: the plan's first service time, not a rehearsal
+      labelAt: (planTimes.find((t) => t.timeType === "service") || planTimes[0] || { startsAt: new Date(next.start).toISOString() }).startsAt,
       startsAt: new Date(next.start).toISOString(),
       endsAt: new Date(next.end).toISOString(),
       timeType: next.type,
@@ -325,13 +326,34 @@ async function main() {
       unconfirmedCount: team.filter((m) => m.status === "unconfirmed").length,
       team,
       teamError,
-    });
-    console.log(`${next.type}: ${doc.title} (${doc.serviceType}) at ${doc.startsAt}, ${songs.length} song(s)`);
-  } else {
+    };
+  };
+
+  // One entry per plan, at the earliest time it still has upcoming, soonest first, so the
+  // bubbles under the page can offer the next few services and not just the next one
+  const soonest = new Map();
+  for (const t of times) {
+    const seen = soonest.get(t.entry.plan.id);
+    if (!seen || t.start < seen.start) soonest.set(t.entry.plan.id, t);
+  }
+  const choices = Array.from(soonest.values())
+    .sort((a, b) => a.start - b.start)
+    .slice(0, MAX_CHOICES);
+
+  const doc = { generatedAt: new Date().toISOString(), hasPlan: choices.length > 0 };
+
+  if (choices.length === 0) {
     // Nothing upcoming is a real answer, but every lookup failing is not: report
     // the first failure instead of quietly showing an empty card
     if (plans.length && failures.length) throw failures[0];
     console.log("No upcoming service or rehearsal found");
+  } else {
+    doc.plans = [];
+    for (const choice of choices) doc.plans.push(await payloadFor(choice));
+    // The next plan also stays at the top level, so a page cached from before the
+    // bubbles existed still shows a plan
+    Object.assign(doc, doc.plans[0]);
+    console.log(doc.plans.map((p) => `${p.timeType}: ${p.title} at ${p.startsAt} (${p.songCount} songs)`).join(" | "));
   }
 
   fs.mkdirSync(OUT, { recursive: true });
