@@ -83,6 +83,7 @@ const items = open
   .map((p) => {
     const due = dueOf(p);
     return {
+      id: p.id, // the widget writes back to this page
       title: titleOf(p),
       priority: priorityOf(p),
       overdue: Boolean(due && due < today),
@@ -101,6 +102,7 @@ const items = open
 
 const overdue = items.filter((t) => t.overdue).length;
 const listed = items.slice(0, MAX_TASKS).map((t) => ({
+  id: t.id,
   title: t.title,
   priority: t.priority,
   overdue: t.overdue,

@@ -1,0 +1,37 @@
+name: Task action
+
+# Dispatched by desk_widget/index.html when a task row is tapped (complete)
+# or held (snooze to tomorrow). Writes go through the Actions API with the
+# same token the refresh button uses; the browser never calls Notion itself.
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: What to do with the task
+        required: true
+        type: choice
+        options: [complete, reopen, snooze]
+      page_id:
+        description: Notion task page id
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  act:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      # v5 of the Notion SDK removed databases.query, so stay on v2
+      - run: npm install --no-save @notionhq/client@2
+      - run: node desk_widget/scripts/task-action.mjs
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          TASKS_DB_ID: ${{ secrets.TASKS_DB_ID }}
+          TASK_ACTION: ${{ inputs.action }}
+          TASK_PAGE_ID: ${{ inputs.page_id }}

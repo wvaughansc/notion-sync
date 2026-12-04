@@ -123,8 +123,10 @@
   /* Tasks */
   .tasks-card { display: flex; flex-direction: column; }
   #taskList { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
-  .task { display: flex; gap: 10px; align-items: baseline; padding: 6px 0; border-top: 1px solid rgba(255,255,255,0.12); font-size: 16px; }
+  .task { display: flex; gap: 10px; align-items: baseline; padding: 6px 0; border-top: 1px solid rgba(255,255,255,0.12); font-size: 16px; cursor: pointer; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
   .task:first-of-type { border-top: 0; }
+  .task.press { background: rgba(255,255,255,0.1); border-radius: 10px; }
+  .task.busy { opacity: 0.45; }
   .task-pri { flex: 0 0 64px; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; text-align: center; padding: 2px 6px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.28); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .task-pri.p-high { background: rgba(220, 70, 60, 0.4); border-color: rgba(255, 150, 140, 0.6); }
   .task-pri.p-med { background: rgba(220, 160, 60, 0.35); border-color: rgba(255, 210, 150, 0.55); }
@@ -157,6 +159,18 @@
   #refreshBtn.busy { animation: spin 1s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
   #refreshMsg { font-size: 12px; opacity: 0.85; background: rgba(15,25,45,0.5); padding: 3px 8px; border-radius: 10px; display: none; }
+
+  /* Action toast: tap completes a task, hold snoozes it */
+  .toast {
+    position: fixed; z-index: 4; top: calc(8px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%);
+    display: none; align-items: center; gap: 12px; max-width: 92vw;
+    padding: 8px 14px; border-radius: 999px; font-size: 14px;
+    background: rgba(15, 25, 45, 0.75); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+  .toast.show { display: flex; }
+  .toast span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .toast button { flex: 0 0 auto; padding: 4px 12px; font-size: 13px; }
 
   /* Compact layout for phones in landscape: everything fits on one screen, no scrolling.
      Left column: clock over the tasks. Right column: weather over the Planning Center set. */
@@ -248,6 +262,11 @@
 <div class="refresh-wrap">
   <span id="refreshMsg"></span>
   <button id="refreshBtn" title="Refresh from GitHub" aria-label="Refresh from GitHub">&#8635;</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <span id="toastText"></span>
+  <button id="toastUndo" hidden>Undo</button>
 </div>
 
 <div class="next-bar empty" id="nextBar">Loading calendar…</div>
@@ -533,7 +552,8 @@ async function loadTasks() {
     const res = await fetch('tasks.json?t=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const d = await res.json();
-    const tasks = d.tasks || [];
+    // Rows acted on in the last hour stay hidden until the data catches up
+    const tasks = (d.tasks || []).filter(function (t) { return !t.id || !isRecentAction(t.id); });
     list.textContent = '';
 
     if (tasks.length === 0) {
@@ -545,6 +565,11 @@ async function loadTasks() {
     tasks.forEach(function (t) {
       const row = document.createElement('div');
       row.className = 'task';
+      if (t.id) {
+        row.dataset.id = t.id;
+        row.dataset.title = t.title;
+        row.title = 'Tap to complete · hold to snooze';
+      }
       const pri = document.createElement('span');
       pri.className = ('task-pri ' + priorityClass(t.priority)).trim();
       pri.textContent = t.priority || '\u2014';
@@ -581,6 +606,144 @@ async function loadTasks() {
   tasksTimer = setTimeout(loadTasks, 15 * 60 * 1000);
 }
 loadTasks();
+
+// ---------- Task actions: tap to complete, hold to snooze ----------
+// Both write through .github/workflows/task-action.yml, so the browser still
+// never talks to Notion. The token is the same one the refresh button uses.
+const ACTION_TTL = 60 * 60 * 1000; // keep a row hidden until the next data build
+
+function recentActions() {
+  try { return JSON.parse(localStorage.getItem('taskActions') || '{}'); } catch (e) { return {}; }
+}
+function rememberAction(id) {
+  const map = recentActions();
+  map[id] = Date.now() + ACTION_TTL;
+  localStorage.setItem('taskActions', JSON.stringify(map));
+}
+function forgetAction(id) {
+  const map = recentActions();
+  delete map[id];
+  localStorage.setItem('taskActions', JSON.stringify(map));
+}
+function isRecentAction(id) {
+  const until = recentActions()[id];
+  return Boolean(until && until > Date.now());
+}
+
+// Trigger any workflow in the repo (needs a token with "Actions: Read and write")
+async function dispatch(workflow, inputs) {
+  const repo = repoInfo();
+  if (!repo) throw new Error('No repo set');
+  let token = localStorage.getItem('ghToken');
+  if (!token) {
+    token = (prompt('Paste GitHub token (Actions: read/write on this repo only):') || '').trim();
+    if (!token) throw new Error('No token');
+    localStorage.setItem('ghToken', token);
+  }
+  const body = { ref: WORKFLOW_REF };
+  if (inputs) body.inputs = inputs;
+  const res = await fetch('https://api.github.com/repos/' + repo + '/actions/workflows/' + workflow + '/dispatches', {
+    method: 'POST',
+    headers: { 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  if (res.status === 401 || res.status === 403) {
+    localStorage.removeItem('ghToken'); // bad or expired token: ask again next tap
+    throw new Error('Token rejected (' + res.status + ')');
+  }
+  if (res.status === 404) throw new Error('Workflow not found (' + workflow + ')');
+  if (res.status !== 204) throw new Error('GitHub error ' + res.status);
+}
+
+// One action at a time, with Undo for completions
+const toastEl = document.getElementById('toast');
+const toastText = document.getElementById('toastText');
+const toastUndoBtn = document.getElementById('toastUndo');
+let toastTimer = null;
+let toastUndo = null;
+
+function toast(message, undo, ms) {
+  toastText.textContent = message; // textContent: task titles are untrusted
+  toastUndo = undo || null;
+  toastUndoBtn.hidden = !toastUndo;
+  toastEl.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () {
+    toastEl.classList.remove('show');
+    toastUndo = null;
+  }, ms || 7000);
+}
+toastUndoBtn.addEventListener('click', function () {
+  const undo = toastUndo;
+  toastEl.classList.remove('show');
+  toastUndo = null;
+  if (undo) undo();
+});
+
+async function applyTaskAction(row, action) {
+  const id = row.dataset.id;
+  if (!id || row.classList.contains('busy')) return;
+  row.classList.add('busy');
+  const title = row.dataset.title || 'task';
+  try {
+    await dispatch('task-action.yml', { action: action, page_id: id });
+    rememberAction(id); // hide it now; tasks.json catches up on the next build
+    row.remove();
+    if (action === 'snooze') {
+      toast('Snoozed a day: ' + title);
+    } else {
+      toast('Done: ' + title, function () {
+        forgetAction(id); // put the row back until the reopen has been applied
+        dispatch('task-action.yml', { action: 'reopen', page_id: id })
+          .then(loadTasks)
+          .catch(function (err) { say(err.message || 'Undo failed', 6000); });
+        loadTasks();
+      });
+    }
+  } catch (err) {
+    row.classList.remove('busy');
+    say(err.message || 'Action failed', 6000);
+  }
+}
+
+// Tap = complete, hold (550 ms) = snooze. Works with a finger and a mouse.
+const taskList = document.getElementById('taskList');
+let pressTimer = null;
+let pressRow = null;
+let pressHeld = false;
+
+function taskRowOf(target) {
+  const el = target && target.nodeType === 1 ? target : (target && target.parentElement);
+  return el && el.closest ? el.closest('.task') : null;
+}
+taskList.addEventListener('pointerdown', function (ev) {
+  const row = taskRowOf(ev.target);
+  if (!row || !row.dataset.id) return;
+  pressRow = row;
+  pressHeld = false;
+  row.classList.add('press');
+  clearTimeout(pressTimer);
+  pressTimer = setTimeout(function () {
+    pressHeld = true;
+    row.classList.remove('press');
+    applyTaskAction(row, 'snooze');
+  }, 550);
+});
+function endPress(cancelled) {
+  clearTimeout(pressTimer);
+  const row = pressRow;
+  pressRow = null;
+  if (!row) return;
+  row.classList.remove('press');
+  if (!cancelled && !pressHeld) applyTaskAction(row, 'complete');
+}
+taskList.addEventListener('pointerup', function () { endPress(false); });
+// Scrolling the list cancels the press, so a swipe never completes a task
+taskList.addEventListener('pointercancel', function () { endPress(true); });
+taskList.addEventListener('pointerleave', function () { endPress(true); });
+taskList.addEventListener('contextmenu', function (ev) {
+  if (taskRowOf(ev.target)) ev.preventDefault(); // a hold should not open the menu
+});
 
 // ---------- Manual refresh: triggers the GitHub Actions deploy ----------
 // Needs a fine-grained personal access token limited to THIS repo with "Actions: Read and write".
@@ -620,29 +783,12 @@ async function stamp(file) {
 }
 async function manualRefresh() {
   if (refreshBusy) return;
-  const repo = repoInfo();
-  if (!repo) return;
-  let token = localStorage.getItem('ghToken');
-  if (!token) {
-    token = (prompt('Paste GitHub token (Actions: read/write on this repo only):') || '').trim();
-    if (!token) return;
-    localStorage.setItem('ghToken', token);
-  }
   refreshBusy = true;
   refreshBtn.classList.add('busy');
   say('Starting refresh…');
   try {
     const before = [await stamp('tasks.json'), await stamp('events.json'), await stamp('plan.json')];
-    const res = await fetch('https://api.github.com/repos/' + repo + '/actions/workflows/' + WORKFLOW_FILE + '/dispatches', {
-      method: 'POST',
-      headers: { 'Accept': 'application/vnd.github+json', 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ ref: WORKFLOW_REF })
-    });
-    if (res.status === 401 || res.status === 403 || res.status === 404) {
-      localStorage.removeItem('ghToken'); // bad or expired token: ask again next tap
-      throw new Error('Token rejected (' + res.status + ')');
-    }
-    if (res.status !== 204) throw new Error('GitHub error ' + res.status);
+    await dispatch(WORKFLOW_FILE);
 
     // Deploys take about 1-2 min. Poll until the data files change, up to 4 min.
     say('Deploying…');
