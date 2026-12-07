@@ -12,6 +12,8 @@ const CLIENT_ID = RAW_ID.trim();
 const CLIENT_SECRET = RAW_SECRET.trim();
 const ACCESS_TOKEN = (process.env.PCO_ACCESS_TOKEN || "").trim();
 const TRIMMED = RAW_ID !== CLIENT_ID || RAW_SECRET !== CLIENT_SECRET;
+// Optional. When set, skip listing every service type and go straight to this one.
+const SERVICE_TYPE_ID = process.env.PCO_SERVICE_TYPE_ID;
 if (!ACCESS_TOKEN && (!CLIENT_ID || !CLIENT_SECRET)) {
   console.error("Set PCO_CLIENT_ID and PCO_CLIENT_SECRET, or PCO_ACCESS_TOKEN");
   process.exit(1);
@@ -36,7 +38,19 @@ class ApiError extends Error {
   }
 }
 
-async function get(path) {
+// Planning Center allows 100 requests per 20 seconds and says to pace by its headers
+// rather than a fixed number, so the window is read from every response. A 429 also
+// carries Retry-After; waiting for it is the documented way back in.
+let rateCount = 0;
+let rateLimit = 100;
+let ratePeriod = 20;
+
+async function request(path, attempt) {
+  if (rateCount >= rateLimit - 5) {
+    console.log(`  rate limit reached (${rateCount}/${rateLimit}), waiting ${ratePeriod}s`);
+    await new Promise((done) => setTimeout(done, ratePeriod * 1000));
+    rateCount = 0;
+  }
   const res = await fetch(BASE + path, {
     headers: {
       Authorization: AUTH,
@@ -44,6 +58,25 @@ async function get(path) {
       "User-Agent": "desk-widget",
     },
   });
+  const header = function (name, fallback) {
+    const v = Number(res.headers && res.headers.get && res.headers.get(name));
+    return Number.isFinite(v) && v > 0 ? v : fallback;
+  };
+  rateLimit = header("X-PCO-API-Request-Rate-Limit", rateLimit);
+  ratePeriod = header("X-PCO-API-Request-Rate-Period", ratePeriod);
+  rateCount = header("X-PCO-API-Request-Rate-Count", rateCount + 1);
+  if (res.status === 429 && attempt < 5) {
+    const wait = header("Retry-After", 5);
+    console.warn(`  throttled, waiting ${wait}s`);
+    await new Promise((done) => setTimeout(done, Math.min(wait, 60) * 1000));
+    rateCount = 0;
+    return request(path, attempt + 1);
+  }
+  return res;
+}
+
+async function get(path) {
+  const res = await request(path, 0);
   if (!res.ok) {
     const body = await res.text();
     throw new ApiError(path.split("?")[0], res.status, body.slice(0, 160));
@@ -157,11 +190,137 @@ async function child(serviceTypeId, planId, name) {
   }
 }
 
+// Who is serving on a plan. Cached: the same lookup says which person this widget
+// belongs to, and fills the serving card, so it is read once per plan.
+const teamCache = new Map();
+async function planTeam(entry) {
+  const planId = entry.plan.id;
+  if (teamCache.has(planId)) return teamCache.get(planId);
+  const found = { team: [], teamError: null, peopleById: new Map() };
+  try {
+    const members = await getAll(
+      `/service_types/${entry.serviceTypeId}/plans/${planId}/team_members`
+    );
+    for (const m of members) {
+      const a = m.attributes || {};
+      const person = m.relationships && m.relationships.person && m.relationships.person.data;
+      const id = a.person_id || (person && person.id);
+      if (id && a.name) found.peopleById.set(String(id), a.name);
+    }
+    found.team = members
+      .map((m) => m.attributes || {})
+      .filter((a) => statusWord(a.status) !== "declined")
+      .map((a) => ({
+        name: a.name || "Unnamed",
+        position: a.team_position_name || "",
+        status: statusWord(a.status),
+      }));
+  } catch (err) {
+    found.teamError = err.message;
+    console.error(`Team for plan ${planId}: ${err.message}`);
+  }
+  teamCache.set(planId, found);
+  return found;
+}
+
+// The person this widget belongs to: whoever is on the most of the plans in hand.
+// Serving the same service most weeks is enough to find them, and nothing about the
+// widget is per-person yet, so a wrong guess only widens the list.
+async function selfPersonId(entries) {
+  const set = (process.env.PCO_PERSON_ID || "").trim();
+  if (set) return set;
+  const counts = new Map();
+  for (const entry of entries) {
+    const found = await planTeam(entry);
+    for (const personId of found.peopleById.keys()) {
+      counts.set(personId, (counts.get(personId) || 0) + 1);
+    }
+  }
+  let best = null;
+  let bestCount = 0;
+  for (const [personId, count] of counts) {
+    // A band serves together, so several people are on every plan. The log says
+    // which id was taken and how many plans it was on, so the order is visible.
+    console.log(`  ${personId} is on ${count} of these plans`);
+    if (count > bestCount) {
+      best = personId;
+      bestCount = count;
+    }
+  }
+  return bestCount > 1 ? best : null;
+}
+
+// Every plan this person is scheduled for, from any service type — the API behind the
+// Plans app's own "your schedule" list. Returns entries shaped like the ones above,
+// so a special event or a student service can become a bubble like any other plan.
+async function personPlans(personId) {
+  const plans = new Map();
+  const types = new Map();
+  const batches = [];
+  try {
+    for (let offset = 0; offset < 500; offset += 100) {
+      const body = await get(
+        `/people/${personId}/schedules?filter=future&per_page=100&offset=${offset}&include=plan,service_type`
+      );
+      for (const inc of body.included || []) {
+        if (inc.type === "Plan") plans.set(String(inc.id), inc.attributes || {});
+        if (inc.type === "ServiceType") types.set(String(inc.id), inc.attributes || {});
+      }
+      batches.push(body.data || []);
+      if ((body.data || []).length < 100) break;
+    }
+  } catch (err) {
+    // No schedule endpoint means no extra plans, not no plan at all
+    console.warn(`Schedule for person ${personId} failed: ${err.message}`);
+    return [];
+  }
+
+  const out = [];
+  const seen = new Set();
+  for (const rows of batches) {
+    for (const row of rows) {
+      const planRef = row.relationships && row.relationships.plan && row.relationships.plan.data;
+      if (!planRef || seen.has(String(planRef.id))) continue;
+      const plan = plans.get(String(planRef.id));
+      if (!plan) continue;
+      seen.add(String(planRef.id));
+      const typeRef =
+        row.relationships && row.relationships.service_type && row.relationships.service_type.data;
+      const typeId = typeRef ? String(typeRef.id) : "";
+      out.push({
+        plan: { id: String(planRef.id), attributes: plan },
+        serviceTypeId: typeId,
+        serviceTypeName: (types.get(typeId) || {}).name || "",
+      });
+    }
+  }
+  return out;
+}
+
 async function main() {
-  // Every service type, not just the Sunday morning one: a special event, a mid-week
-  // service or a student service is usually a type of its own, and pinning one type
-  // hid everything scheduled outside it
-  const serviceTypes = await getAll("/service_types");
+  // The service types to read, in order: the Sunday one this widget was built around,
+  // then any others added beside it. Reading every type in a large organization is
+  // hundreds of calls, so the list is explicit rather than open ended.
+  const ids = (process.env.PCO_SERVICE_TYPE_IDS || SERVICE_TYPE_ID || "")
+    .split(",")
+    .map((id) => id.trim())
+    .filter(Boolean);
+  let serviceTypes;
+  if (ids.length) {
+    serviceTypes = [];
+    for (const id of ids) {
+      try {
+        const one = await get(`/service_types/${id}`);
+        if (one.data) serviceTypes.push(one.data);
+        else serviceTypes.push({ id, attributes: { name: "" } });
+      } catch (err) {
+        console.warn(`Reading service type ${id} failed: ${err.message}`);
+        serviceTypes.push({ id, attributes: { name: "" } });
+      }
+    }
+  } else {
+    serviceTypes = await getAll("/service_types");
+  }
   console.log(`Service types: ${serviceTypes.length}`);
 
   const plans = [];
@@ -178,6 +337,25 @@ async function main() {
       failures.push(err);
       console.error(`Plans for ${name}: ${err.message}`);
     }
+  }
+
+  // The service type this widget was built around, plus every other plan this person
+  // is scheduled for. Reading all 170 service types instead would be hundreds of calls
+  // and would put other campuses' services on the cards.
+  const selfId = await selfPersonId(plans.slice(0, MAX_CHOICES));
+  if (selfId) {
+    const mine = await personPlans(selfId);
+    const have = new Set(plans.map((entry) => entry.plan.id));
+    let added = 0;
+    for (const entry of mine) {
+      if (have.has(entry.plan.id)) continue;
+      plans.push(entry);
+      have.add(entry.plan.id);
+      added++;
+    }
+    console.log(`Person ${selfId}: ${mine.length} upcoming, ${added} outside the listed types`);
+  } else {
+    console.warn("No person found on these plans; reading only the listed service types");
   }
 
   plans.sort((a, b) => {
@@ -274,31 +452,10 @@ async function main() {
     // Who is scheduled for this plan, with their person ids so an item assignment can be
     // turned into a name without another lookup. A failure here should not lose the set
     // list, so it is caught and the card reports the team as unavailable.
-    let team = [];
-    let teamError = null;
-    const peopleById = new Map();
-    try {
-      const members = await getAll(
-        `/service_types/${next.entry.serviceTypeId}/plans/${next.entry.plan.id}/team_members`
-      );
-      for (const m of members) {
-        const a = m.attributes || {};
-        const person = m.relationships && m.relationships.person && m.relationships.person.data;
-        const id = a.person_id || (person && person.id);
-        if (id && a.name) peopleById.set(String(id), a.name);
-      }
-      team = members
-        .map((m) => m.attributes || {})
-        .filter((a) => statusWord(a.status) !== "declined")
-        .map((a) => ({
-          name: a.name || "Unnamed",
-          position: a.team_position_name || "",
-          status: statusWord(a.status),
-        }));
-    } catch (err) {
-      teamError = err.message;
-      console.error(`Team for plan ${next.entry.plan.id}: ${err.message}`);
-    }
+    const found = await planTeam(next.entry);
+    const team = found.team;
+    const teamError = found.teamError;
+    const peopleById = found.peopleById;
 
     // A song's leader is a per-item assignment in Planning Center. A failure here leaves
     // the leader off that song rather than losing the set.
