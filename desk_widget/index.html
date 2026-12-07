@@ -979,7 +979,10 @@ async function loadTasks() {
       list.appendChild(row);
     });
 
-    const extra = (d.remaining || 0) - tasks.length;
+    // "More due" means rows the build left out because it ran out of room, not rows this
+    // page is hiding because they were just tapped here: those were counted already.
+    const served = (d.tasks || []).length;
+    const extra = (d.remaining || 0) - served;
     if (extra > 0) {
       const more = document.createElement('div');
       more.className = 'task-more';

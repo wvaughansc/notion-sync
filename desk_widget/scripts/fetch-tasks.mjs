@@ -7,7 +7,7 @@ const DUE_PROP = process.env.TASKS_DUE_PROP || "Due Date";
 const DONE_PROP = process.env.TASKS_DONE_PROP || "Status";
 const PRIORITY_PROP = process.env.TASKS_PRIORITY_PROP || "Priority";
 const TITLE_PROP = process.env.TASKS_TITLE_PROP || ""; // optional: the title column is auto-detected when unset
-const MAX_TASKS = Number(process.env.TASKS_MAX || 8); // how many rows the widget shows
+const MAX_TASKS = Number(process.env.TASKS_MAX || 14); // how many rows the widget shows
 
 // Today's date in Eastern time, as YYYY-MM-DD
 const today = new Intl.DateTimeFormat("en-CA", {
