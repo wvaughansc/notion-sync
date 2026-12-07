@@ -254,19 +254,13 @@ async function selfPersonId(entries) {
 // Plans app's own "your schedule" list. Returns entries shaped like the ones above,
 // so a special event or a student service can become a bubble like any other plan.
 async function personPlans(personId) {
-  const plans = new Map();
-  const types = new Map();
-  const batches = [];
+  const rows = [];
   try {
     for (let offset = 0; offset < 500; offset += 100) {
       const body = await get(
-        `/people/${personId}/schedules?filter=future&per_page=100&offset=${offset}&include=plan,service_type`
+        `/people/${personId}/schedules?filter=future&per_page=100&offset=${offset}&order=starts_at`
       );
-      for (const inc of body.included || []) {
-        if (inc.type === "Plan") plans.set(String(inc.id), inc.attributes || {});
-        if (inc.type === "ServiceType") types.set(String(inc.id), inc.attributes || {});
-      }
-      batches.push(body.data || []);
+      rows.push(...(body.data || []));
       if ((body.data || []).length < 100) break;
     }
   } catch (err) {
@@ -274,25 +268,44 @@ async function personPlans(personId) {
     console.warn(`Schedule for person ${personId} failed: ${err.message}`);
     return [];
   }
+  if (!rows.length) return [];
+  console.log(`  schedule names ${rows[0].attributes && rows[0].attributes.person_name}`);
 
+  // A schedule row carries its own date and the service type's name, but not the
+  // plan's title, and /schedules only includes plan_times. The plan is one small
+  // read, so each is fetched for its title and date.
   const out = [];
   const seen = new Set();
-  for (const rows of batches) {
-    for (const row of rows) {
-      const planRef = row.relationships && row.relationships.plan && row.relationships.plan.data;
-      if (!planRef || seen.has(String(planRef.id))) continue;
-      const plan = plans.get(String(planRef.id));
-      if (!plan) continue;
-      seen.add(String(planRef.id));
-      const typeRef =
-        row.relationships && row.relationships.service_type && row.relationships.service_type.data;
-      const typeId = typeRef ? String(typeRef.id) : "";
-      out.push({
-        plan: { id: String(planRef.id), attributes: plan },
-        serviceTypeId: typeId,
-        serviceTypeName: (types.get(typeId) || {}).name || "",
-      });
+  for (const row of rows) {
+    const a = row.attributes || {};
+    const planRef = row.relationships && row.relationships.plan && row.relationships.plan.data;
+    if (!planRef || seen.has(String(planRef.id))) continue;
+    seen.add(String(planRef.id));
+    if (String(a.status || "").toUpperCase().startsWith("D")) continue; // declined
+
+    const typeRef =
+      row.relationships && row.relationships.service_type && row.relationships.service_type.data;
+    const typeId = typeRef ? String(typeRef.id) : "";
+
+    let plan = { sort_date: a.sort_date || "" };
+    for (const path of [`/plans/${planRef.id}`, `/service_types/${typeId}/plans/${planRef.id}`]) {
+      try {
+        const one = await get(path);
+        if (one.data && one.data.attributes) {
+          plan = one.data.attributes;
+          break;
+        }
+      } catch (err) {
+        // the plan still sorts by the schedule row's own date
+      }
     }
+
+    out.push({
+      plan: { id: String(planRef.id), attributes: plan },
+      serviceTypeId: typeId,
+      serviceTypeName: a.service_type_name || "",
+    });
+    if (out.length >= MAX_PLANS) break;
   }
   return out;
 }
