@@ -690,10 +690,13 @@ function selectedPlan() {
 }
 
 // A bubble only has room for the date, so it shows the plan's first service day
-function planBubbleLabel(p) {
+function planBubbleLabel(p, withTime) {
   const at = p.labelAt || p.startsAt;
   if (!at) return 'Plan';
-  return new Date(at).toLocaleDateString('en-US', tzOpts({ weekday: 'short', month: 'numeric', day: 'numeric' }));
+  const day = new Date(at).toLocaleDateString('en-US', tzOpts({ weekday: 'short', month: 'numeric', day: 'numeric' }));
+  if (!withTime) return day;
+  const time = new Date(at).toLocaleTimeString('en-US', tzOpts({ hour: 'numeric' })).replace(/\s/g, '');
+  return day + ' ' + time;
 }
 
 function renderPlanBubbles() {
@@ -702,11 +705,17 @@ function renderPlanBubbles() {
   const list = planList();
   if (list.length < 2) return; // one plan needs no picker
 
+  // Two plans can land on the same day (a Sunday service and an evening event, say),
+  // so a date that appears twice also carries its time to tell the bubbles apart
+  const labels = list.map(function (p) { return planBubbleLabel(p); });
+  const seen = {};
+  labels.forEach(function (l) { seen[l] = (seen[l] || 0) + 1; });
+
   list.forEach(function (p, i) {
     const bubble = document.createElement('button');
     bubble.type = 'button';
     bubble.className = 'plan-bubble' + (i === planIndex ? ' on' : '');
-    bubble.textContent = planBubbleLabel(p);
+    bubble.textContent = seen[labels[i]] > 1 ? planBubbleLabel(p, true) : labels[i];
     bubble.title = (p.title || 'Plan') + (p.serviceType ? ' · ' + p.serviceType : '');
     if (i === planIndex) bubble.setAttribute('aria-current', 'true');
     bubble.addEventListener('click', function () { selectPlan(i); });

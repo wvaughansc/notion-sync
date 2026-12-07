@@ -49,8 +49,6 @@ jobs:
         env:
           PCO_CLIENT_ID: ${{ secrets.PCO_CLIENT_ID }}
           PCO_CLIENT_SECRET: ${{ secrets.PCO_CLIENT_SECRET }}
-          # Optional: skips listing every service type when set
-          PCO_SERVICE_TYPE_ID: ${{ secrets.PCO_SERVICE_TYPE_ID }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

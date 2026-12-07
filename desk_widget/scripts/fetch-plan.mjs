@@ -12,8 +12,6 @@ const CLIENT_ID = RAW_ID.trim();
 const CLIENT_SECRET = RAW_SECRET.trim();
 const ACCESS_TOKEN = (process.env.PCO_ACCESS_TOKEN || "").trim();
 const TRIMMED = RAW_ID !== CLIENT_ID || RAW_SECRET !== CLIENT_SECRET;
-// Optional. When set, skip listing every service type and go straight to this one.
-const SERVICE_TYPE_ID = process.env.PCO_SERVICE_TYPE_ID;
 if (!ACCESS_TOKEN && (!CLIENT_ID || !CLIENT_SECRET)) {
   console.error("Set PCO_CLIENT_ID and PCO_CLIENT_SECRET, or PCO_ACCESS_TOKEN");
   process.exit(1);
@@ -25,8 +23,8 @@ const AUTH = ACCESS_TOKEN
   : "Basic " + Buffer.from(`${CLIENT_ID}:${CLIENT_SECRET}`).toString("base64");
 const MAX_SONGS = 12; // the widget shows 8 and adds "+N more"
 const MAX_TIMES = 30; // a plan has only a few times; the cap just keeps plan.json small
-const MAX_PLANS = 8; // plans whose times we look at, soonest first
-const MAX_CHOICES = 4; // upcoming plans the page offers as bubbles
+const MAX_PLANS = 12; // plans whose times we look at, soonest first
+const MAX_CHOICES = 6; // upcoming plans the page offers as bubbles
 const OUT = "desk_widget";
 
 // Carries the endpoint and status so a failure can be reported without a log
@@ -160,19 +158,10 @@ async function child(serviceTypeId, planId, name) {
 }
 
 async function main() {
-  let serviceTypes;
-  if (SERVICE_TYPE_ID) {
-    // Skip the discovery request: go straight to the service type you already use
-    serviceTypes = [{ id: SERVICE_TYPE_ID, attributes: { name: "" } }];
-    try {
-      const one = await get(`/service_types/${SERVICE_TYPE_ID}`);
-      if (one.data) serviceTypes = [one.data];
-    } catch (err) {
-      console.warn(`Reading service type ${SERVICE_TYPE_ID} failed: ${err.message}`);
-    }
-  } else {
-    serviceTypes = await getAll("/service_types");
-  }
+  // Every service type, not just the Sunday morning one: a special event, a mid-week
+  // service or a student service is usually a type of its own, and pinning one type
+  // hid everything scheduled outside it
+  const serviceTypes = await getAll("/service_types");
   console.log(`Service types: ${serviceTypes.length}`);
 
   const plans = [];
@@ -180,9 +169,11 @@ async function main() {
   for (const st of serviceTypes) {
     const name = (st.attributes && st.attributes.name) || st.id;
     try {
-      for (const plan of await futurePlans(st.id)) {
+      const upcoming = await futurePlans(st.id);
+      for (const plan of upcoming) {
         plans.push({ plan, serviceTypeId: st.id, serviceTypeName: name });
       }
+      console.log(`  ${name}: ${upcoming.length} upcoming`);
     } catch (err) {
       failures.push(err);
       console.error(`Plans for ${name}: ${err.message}`);
@@ -217,6 +208,20 @@ async function main() {
       failures.push(err);
       console.error(`Times for plan ${entry.plan.id}: ${err.message}`);
     }
+  }
+
+  // A plan can be scheduled with only "other" times (a special event, a run-through),
+  // or have its times recorded after its date. Those plans are still coming up, so the
+  // plan's own sort_date stands in for them; otherwise they would never become a bubble.
+  const timed = new Set(times.map((t) => t.entry.plan.id));
+  for (const entry of plans.slice(0, MAX_PLANS)) {
+    if (timed.has(entry.plan.id)) continue;
+    const at = entry.plan.attributes && entry.plan.attributes.sort_date;
+    if (!at) continue;
+    const start = new Date(at).getTime();
+    if (!Number.isFinite(start) || start + 60 * 60 * 1000 <= now) continue;
+    times.push({ start, end: start + 60 * 60 * 1000, type: "other", entry });
+    console.log(`  ${entry.serviceTypeName}: ${(entry.plan.attributes || {}).title} has no service time, using its date`);
   }
 
   times.sort((a, b) => a.start - b.start);
