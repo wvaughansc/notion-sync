@@ -429,8 +429,15 @@ const WMO = {
   99: { label: 'Severe thunderstorm', icon: '⛈️', bg: 'storm' }
 };
 
+// The weather owns exactly one of these classes on <body>; everything else on the body
+// (page2, which shows the plan bubbles) must survive a weather refresh.
+const BG_CLASSES = ['clear', 'cloudy', 'fog', 'rain', 'snow', 'storm', 'night'];
 function setBackground(key, isNight) {
-  document.body.className = isNight && key !== 'storm' && key !== 'rain' ? 'night' : key;
+  const next = isNight && key !== 'storm' && key !== 'rain' ? 'night' : key;
+  BG_CLASSES.forEach(function (c) {
+    if (c !== next) document.body.classList.remove(c);
+  });
+  document.body.classList.add(next);
 }
 
 function renderWeather(data) {
