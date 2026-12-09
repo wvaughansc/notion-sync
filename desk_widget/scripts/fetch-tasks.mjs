@@ -67,7 +67,6 @@ async function fetchAll() {
     const res = await notion.databases.query({
       database_id: DB_ID,
       start_cursor: cursor,
-      filter: { property: DUE_PROP, date: { on_or_before: today } },
     });
     results.push(...res.results);
     cursor = res.has_more ? res.next_cursor : undefined;
@@ -76,7 +75,14 @@ async function fetchAll() {
 }
 
 const pages = await fetchAll();
-const open = pages.filter((p) => !isDone(p));
+// Notion compares a date filter in UTC, so a task due later today (say 7 PM Eastern)
+// is past the UTC end of today and the filter drops it. Keep today's tasks by matching
+// the date part of each due date in Eastern time instead. Tasks with no due date stay out.
+const open = pages.filter((p) => {
+  if (isDone(p)) return false;
+  const due = dueOf(p);
+  return Boolean(due && due <= today);
+});
 
 // Overdue first, then by priority, then alphabetically — the widget renders this order
 const items = open
