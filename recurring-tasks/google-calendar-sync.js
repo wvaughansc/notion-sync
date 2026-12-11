@@ -49,7 +49,9 @@ async function syncGoogleCalendarToNotion() {
 
     console.log("\nGoogle Calendar sync complete!");
   } catch (error) {
-    console.error("Google Calendar sync error:", error);
+    // Only the message: a full error object can carry the request headers, and
+    // those hold the OAuth access token.
+    console.error("Google Calendar sync error:", error.message);
     throw error;
   }
 }
@@ -126,7 +128,7 @@ async function syncCalendar(credentials, accountName) {
 
   try {
     // Get all calendars for this account
-    const calendarList = await calendar.calendarList.list();
+    const calendarList = await calendar.calendarList.list({ maxResults: 50 });
     const calendars = calendarList.data.items || [];
 
     console.log(`  Found ${calendars.length} calendar(s)`);
@@ -142,6 +144,7 @@ async function syncCalendar(credentials, accountName) {
           timeMax: weekFromNow.toISOString(),
           singleEvents: true,
           orderBy: "startTime",
+          maxResults: 250, // one week of events; a cap keeps a shared calendar bounded
         });
 
         if (events.data.items && events.data.items.length > 0) {
