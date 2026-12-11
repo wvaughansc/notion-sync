@@ -7,6 +7,10 @@ on:
   # Also allow manual trigger from Actions tab
   workflow_dispatch:
 
+# This job only reads the repo and calls the Jira and Notion APIs
+permissions:
+  contents: read
+
 jobs:
   sync:
     runs-on: ubuntu-latest
@@ -14,6 +18,9 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4.1.7
+        with:
+          # This job only reads the repo; keep the GITHUB_TOKEN out of .git/config
+          persist-credentials: false
       
       - name: Set up Python
         uses: actions/setup-python@v5.1.0

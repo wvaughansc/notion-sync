@@ -6,6 +6,10 @@ on:
     - cron: '0 10,15 * * *'
   workflow_dispatch:
 
+# This job only reads the repo and writes to Notion through the API
+permissions:
+  contents: read
+
 concurrency:
   group: recurring-tasks
   cancel-in-progress: false
@@ -19,6 +23,9 @@ jobs:
       TZ: America/New_York
     steps:
       - uses: actions/checkout@v4.1.7
+        with:
+          # This job only reads the repo; keep the GITHUB_TOKEN out of .git/config
+          persist-credentials: false
       - uses: actions/setup-node@v4.0.2
         with:
           node-version: 22

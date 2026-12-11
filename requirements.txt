@@ -1,3 +1,6 @@
-requests==2.31.0
-notion-client==2.2.1
-python-dotenv==1.0.0
+requests==2.34.2
+notion-client==2.7.0
+python-dotenv==1.2.4
+# Transitive dependency of httpx (via notion-client). Pinned here so the resolver
+# cannot fall back to a release affected by CVE-2025-43859 (request smuggling).
+h11>=0.16.0

@@ -26,21 +26,28 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     env:
       TZ: America/New_York
-      ICAL_URLS: ${{ secrets.ICAL_URLS }}
-      NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
-      TASKS_DB_ID: ${{ secrets.TASKS_DB_ID }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # This job only reads the repo; keep the GITHUB_TOKEN out of .git/config
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 20
       # v5 of the Notion SDK removed databases.query, so stay on v2
       - run: npm install --no-save @notionhq/client@2 node-ical
       # continue-on-error: one failing source should not block the whole deploy
+      # Each step gets only the secrets it reads, so no other step (or npm
+      # install script) can see them.
       - run: node desk_widget/scripts/fetch-tasks.mjs
         continue-on-error: true
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          TASKS_DB_ID: ${{ secrets.TASKS_DB_ID }}
       - run: node desk_widget/scripts/fetch-today.mjs
         continue-on-error: true
+        env:
+          ICAL_URLS: ${{ secrets.ICAL_URLS }}
       # Both are needed: Planning Center uses HTTP basic auth with the client id
       # as the username and the secret as the password. Without them this step
       # writes no plan.json and the card shows "Set unavailable".

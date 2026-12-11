@@ -24,6 +24,9 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          # This job only reads the repo; keep the GITHUB_TOKEN out of .git/config
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 20

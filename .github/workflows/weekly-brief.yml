@@ -4,30 +4,23 @@ on:
     - cron: "0 12 * * 0" # Every Sunday at 12 PM UTC (7 AM EST)
   workflow_dispatch:
 
+# This job only reads the repo and writes to Notion through the API
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
     
     steps:
-      - uses: actions/checkout@v3
-      - uses: actions/setup-node@v3
+      - uses: actions/checkout@v4
         with:
-          node-version: "18"
+          # This job only reads the repo; keep the GITHUB_TOKEN out of .git/config
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
       - run: npm install
-      - run: |
-          echo "CALENDAR_DB_ID: $CALENDAR_DB_ID"
-          echo "TASKS_DB_ID: $TASKS_DB_ID"
-          echo "SERVICES_EVENTS_DB_ID: $SERVICES_EVENTS_DB_ID"
-          echo "PROJECTS_DB_ID: $PROJECTS_DB_ID"
-          echo "HOUSE_PROJECTS_DB_ID: $HOUSE_PROJECTS_DB_ID"
-          echo "BRIEF_PAGE_ID: $BRIEF_PAGE_ID"
-        env:
-          CALENDAR_DB_ID: ${{ secrets.CALENDAR_DB_ID }}
-          TASKS_DB_ID: ${{ secrets.TASKS_DB_ID }}
-          SERVICES_EVENTS_DB_ID: ${{ secrets.SERVICES_EVENTS_DB_ID }}
-          PROJECTS_DB_ID: ${{ secrets.PROJECTS_DB_ID }}
-          HOUSE_PROJECTS_DB_ID: ${{ secrets.HOUSE_PROJECTS_DB_ID }}
-          BRIEF_PAGE_ID: ${{ secrets.BRIEF_PAGE_ID }}
       - run: node recurring-tasks/google-calendar-sync.js
         env:
           NOTION_TOKEN: ${{ secrets.BRIEF_NOTION_TOKEN }}
