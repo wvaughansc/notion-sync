@@ -705,16 +705,26 @@ function buildBriefBlocks(allItems, weekStart, weekEnd, houseProjectsByDay, proj
  * Clear all blocks from a page
  */
 async function clearPageBlocks(pageId) {
-  const page = await notion.blocks.retrieve({ block_id: pageId });
-  const blocks = await notion.blocks.children.list({ block_id: pageId });
+  // Notion returns at most 100 children per read, so page through them. Without
+  // this, a brief of more than 100 blocks would leave its oldest blocks behind.
+  let cursor = undefined;
+  do {
+    const blocks = await notion.blocks.children.list({
+      block_id: pageId,
+      page_size: 100,
+      start_cursor: cursor,
+    });
 
-  for (const block of blocks.results) {
-    try {
-      await notion.blocks.delete({ block_id: block.id });
-    } catch (error) {
-      console.error(`Failed to delete block ${block.id}:`, error.message);
+    for (const block of blocks.results) {
+      try {
+        await notion.blocks.delete({ block_id: block.id });
+      } catch (error) {
+        console.error(`Failed to delete block ${block.id}:`, error.message);
+      }
     }
-  }
+
+    cursor = blocks.has_more ? blocks.next_cursor : undefined;
+  } while (cursor);
 }
 
 /**
