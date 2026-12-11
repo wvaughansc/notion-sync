@@ -7,7 +7,7 @@ from notion_client import Client
 # -----------------------
 JIRA_EMAIL = os.getenv("JIRA_EMAIL")
 JIRA_TOKEN = os.getenv("JIRA_TOKEN")
-JIRA_BASE_URL = os.getenv("JIRA_BASE_URL")
+JIRA_BASE_URL = (os.getenv("JIRA_BASE_URL") or "").rstrip("/")
 JIRA_JQL = os.getenv("JIRA_JQL")
 
 NOTION_TOKEN = os.getenv("NOTION_TOKEN")
@@ -22,6 +22,20 @@ required_vars = [
 missing = [var for var in required_vars if not os.getenv(var)]
 if missing:
     raise ValueError(f"Missing environment variables: {', '.join(missing)}")
+
+# The Jira token rides on every request, so the base URL must be HTTPS. On plain
+# HTTP the token would go over the wire in clear text.
+if not JIRA_BASE_URL.startswith("https://"):
+    raise ValueError("JIRA_BASE_URL must start with https://")
+
+# The token is also sent to Notion, so that host is HTTPS too.
+NOTION_API = "https://api.notion.com/v1"
+
+# Seconds. A request that never answers must not hang the whole run.
+TIMEOUT = 30
+
+# Most pages one run will read. Stops a looping cursor from running forever.
+MAX_PAGES = 50
 
 notion = Client(auth=NOTION_TOKEN)
 
@@ -40,7 +54,7 @@ def fetch_jira_issues():
         "fields": "summary,status,priority,updated"
     }
 
-    r = requests.get(url, auth=auth, params=params)
+    r = requests.get(url, auth=auth, params=params, timeout=TIMEOUT)
 
     print("STATUS:", r.status_code)
     print("BODY:", r.text[:300])
@@ -72,14 +86,14 @@ def upsert_notion(issue):
         "Notion-Version": "2022-06-28",
         "Content-Type": "application/json"
     }
-    query_url = f"https://api.notion.com/v1/databases/{NOTION_DB}/query"
+    query_url = f"{NOTION_API}/databases/{NOTION_DB}/query"
     query_body = {
         "filter": {
             "property": "JIRA Key",
             "rich_text": {"equals": key}
         }
     }
-    resp = requests.post(query_url, headers=headers, json=query_body)
+    resp = requests.post(query_url, headers=headers, json=query_body, timeout=TIMEOUT)
     print(f"NOTION QUERY STATUS: {resp.status_code}")
     if resp.status_code != 200:
         print(f"NOTION QUERY ERROR: {resp.text[:300]}")
@@ -120,14 +134,14 @@ def ensure_notes_page(issue):
         "Notion-Version": "2022-06-28",
         "Content-Type": "application/json"
     }
-    query_url = f"https://api.notion.com/v1/databases/{NOTION_NOTES_DB}/query"
+    query_url = f"{NOTION_API}/databases/{NOTION_NOTES_DB}/query"
     query_body = {
         "filter": {
             "property": "Jira Key",
             "rich_text": {"equals": key}
         }
     }
-    resp = requests.post(query_url, headers=headers, json=query_body)
+    resp = requests.post(query_url, headers=headers, json=query_body, timeout=TIMEOUT)
     if resp.status_code != 200:
         print(f"NOTES QUERY ERROR: {resp.text[:300]}")
         resp.raise_for_status()
@@ -177,15 +191,18 @@ def remove_stale_pages(jira_keys):
     has_more = True
     start_cursor = None
 
-    while has_more:
+    pages_read = 0
+    while has_more and pages_read < MAX_PAGES:
+        pages_read += 1
         body = {}
         if start_cursor:
             body["start_cursor"] = start_cursor
 
         resp = requests.post(
-            f"https://api.notion.com/v1/databases/{NOTION_DB}/query",
+            f"{NOTION_API}/databases/{NOTION_DB}/query",
             headers=headers,
-            json=body
+            json=body,
+            timeout=TIMEOUT
         )
         if resp.status_code != 200:
             print(f"CLEANUP QUERY ERROR: {resp.text[:300]}")

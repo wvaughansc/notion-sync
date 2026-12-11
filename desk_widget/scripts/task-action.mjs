@@ -59,6 +59,8 @@ async function main() {
   if (!TASKS_DB_ID) fail("TASKS_DB_ID is not set");
   if (ACTIONS.indexOf(ACTION) === -1) fail(`TASK_ACTION must be one of ${ACTIONS.join(", ")}`);
   if (!PAGE_ID) fail("TASK_PAGE_ID is not set");
+  // A Notion page id is hex and dashes only. Reject anything else before the read.
+  if (!/^[0-9a-fA-F-]{32,36}$/.test(PAGE_ID)) fail("TASK_PAGE_ID is not a Notion page id");
 
   const page = await notion.pages.retrieve({ page_id: PAGE_ID });
 
