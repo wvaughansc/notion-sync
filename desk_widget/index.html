@@ -159,12 +159,23 @@
   /* Serving team for the next plan (from plan.json) */
   .serving-card { display: flex; flex-direction: column; }
   .serve-head { font-size: 14px; opacity: 0.8; }
-  #teamList { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; margin-top: 10px; }
-  .member { display: flex; gap: 10px; align-items: baseline; padding: 5px 0; border-top: 1px solid rgba(255,255,255,0.12); font-size: 16px; }
+  #teamList { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; margin-top: 10px; }
+  .member { display: flex; gap: 10px; align-items: center; padding: 5px 0; border-top: 1px solid rgba(255,255,255,0.12); font-size: 16px; }
   .member:first-child { border-top: 0; }
-  .member-name { flex: 1; min-width: 0; }
+  .member-dot { flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,0.35); }
+  .member.confirmed .member-dot { background: #5ee68a; }
+  .member.unconfirmed .member-dot { background: #ffd23f; }
+  .member-name { flex: 1; min-width: 0; font-weight: 500; }
+  /* Status colors match Planning Center (green confirmed, yellow unconfirmed); the
+     dark text shadow keeps them readable on the light weather backgrounds. */
+  .member.confirmed .member-name { color: #b9f8cb; text-shadow: 0 1px 2px rgba(0,0,0,0.65); }
+  .member.unconfirmed .member-name { color: #ffe27a; text-shadow: 0 1px 2px rgba(0,0,0,0.65); }
   .member-pos { flex: 0 0 auto; font-size: 12px; opacity: 0.7; }
-  .member-state { flex: 0 0 auto; font-size: 11px; color: #ffcf8a; }
+  .member-state {
+    flex: 0 0 auto; font-size: 11px; color: #ffe27a; text-shadow: 0 1px 2px rgba(0,0,0,0.65);
+    padding: 1px 6px; border-radius: 999px;
+    background: rgba(255, 210, 63, 0.18); border: 1px solid rgba(255, 224, 122, 0.55);
+  }
   .serve-foot { font-size: 13px; opacity: 0.75; margin-top: 6px; }
 
   /* Planning Center set (from plan.json) */
@@ -274,8 +285,9 @@
     .serve-head { font-size: 10px; }
     #teamList { margin-top: 4px; }
     .member { font-size: 12px; padding: 3px 0; gap: 6px; }
+    .member-dot { width: 6px; height: 6px; }
     .member-pos { font-size: 9px; }
-    .member-state { font-size: 9px; }
+    .member-state { font-size: 9px; padding: 1px 4px; }
     .serve-foot { font-size: 10px; margin-top: 2px; }
 
     .pco-title { font-size: 14px; line-height: 1.2; }
@@ -496,7 +508,6 @@ loadWeather();
 // calls Planning Center itself: personal access tokens can't be used client-side.
 let planTimer = null;
 const MAX_SET_ROWS = 8;
-const MAX_TEAM_ROWS = 8;
 const MAX_TIMES_ROWS = 8;
 
 function teamEmpty(text) {
@@ -538,9 +549,19 @@ function renderTeam(d) {
     return;
   }
 
-  team.slice(0, MAX_TEAM_ROWS).forEach(function (m) {
+  // Every scheduled person, with the color Planning Center uses for their status:
+  // green when confirmed, yellow when still unconfirmed.
+  team.forEach(function (m) {
+    const confirmed = m.status === 'confirmed';
+    const unconfirmed = m.status === 'unconfirmed';
     const row = document.createElement('div');
-    row.className = 'member';
+    row.className = 'member' + (confirmed ? ' confirmed' : unconfirmed ? ' unconfirmed' : '');
+    if (confirmed || unconfirmed) {
+      const dot = document.createElement('span');
+      dot.className = 'member-dot';
+      dot.setAttribute('aria-hidden', 'true');
+      row.appendChild(dot);
+    }
     const name = document.createElement('span');
     name.className = 'member-name';
     name.textContent = m.name || 'Unnamed'; // textContent: names are untrusted
@@ -549,7 +570,7 @@ function renderTeam(d) {
     pos.textContent = m.position || '';
     row.appendChild(name);
     row.appendChild(pos);
-    if (m.status === 'unconfirmed') {
+    if (unconfirmed) {
       const state = document.createElement('span');
       state.className = 'member-state';
       state.textContent = 'not confirmed';
@@ -558,14 +579,10 @@ function renderTeam(d) {
     list.appendChild(row);
   });
 
-  const parts = [];
-  const extra = (d.teamCount || team.length) - Math.min(team.length, MAX_TEAM_ROWS);
-  if (extra > 0) parts.push('+' + extra + ' more');
   const unconfirmed = typeof d.unconfirmedCount === 'number'
     ? d.unconfirmedCount
     : team.filter(function (m) { return m.status === 'unconfirmed'; }).length;
-  if (unconfirmed > 0) parts.push(unconfirmed + ' not confirmed');
-  foot.textContent = parts.join(' · ');
+  foot.textContent = unconfirmed > 0 ? unconfirmed + ' not confirmed' : '';
 }
 
 // The plan's own times, grouped and labelled the way Planning Center lists them: service
