@@ -6,6 +6,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Will's Dashboard</title>
+<!-- The deploy workflow replaces __BUILD_ID__ with this deploy's id, so the page can tell when a newer version is live. -->
+<meta name="widget-build" content="__BUILD_ID__">
 <!-- Published by .github/workflows/deploy-dashboard.yml, which regenerates tasks.json and events.json before uploading. Push a change under desk_widget/ to refresh them. -->
 <style>
   :root {
@@ -1320,6 +1322,52 @@ function onWake() {
 }
 document.addEventListener('visibilitychange', onWake);
 window.addEventListener('pageshow', onWake);
+
+// ---------- Auto-update: load a newly deployed page without remaking the app ----------
+// The deploy workflow bakes this deploy's id into the meta tag and writes the same id
+// to version.json. When the two differ, load the page under a new URL (?v=<id>): a new
+// query string skips the HTML that GitHub Pages caches for 10 minutes. One try per id
+// keeps a stale cache from causing a reload loop.
+const BUILD_ID = (function () {
+  const meta = document.querySelector('meta[name="widget-build"]');
+  const id = meta ? (meta.getAttribute('content') || '').trim() : '';
+  return id.indexOf('__') === 0 ? '' : id;
+})();
+let reloadedForId = '';
+let updateChecking = false;
+
+function triedUpdateId() {
+  try { return sessionStorage.getItem('widgetReloadId') || reloadedForId; } catch (e) { return reloadedForId; }
+}
+function rememberUpdateId(id) {
+  reloadedForId = id;
+  try { sessionStorage.setItem('widgetReloadId', id); } catch (e) {}
+}
+
+async function checkForUpdate() {
+  if (!BUILD_ID || updateChecking) return;
+  updateChecking = true;
+  try {
+    const res = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const d = await res.json();
+    const id = String((d && d.id) || '').trim();
+    if (!id || id === BUILD_ID || id === triedUpdateId()) return;
+    rememberUpdateId(id);
+    const url = new URL(location.href);
+    url.searchParams.set('v', id);
+    location.replace(url.toString());
+  } catch (err) {
+    // offline or no marker: keep showing the page we have
+  } finally {
+    updateChecking = false;
+  }
+}
+checkForUpdate();
+document.addEventListener('visibilitychange', function () {
+  if (!document.hidden) checkForUpdate();
+});
+window.addEventListener('pageshow', checkForUpdate);
 
 // ---------- Pages: swipe left/right to switch, or tap a dot ----------
 // Page 1 is time, calendar and tasks; page 2 is Planning Center. A sideways drag moves

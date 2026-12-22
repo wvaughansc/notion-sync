@@ -59,6 +59,21 @@ jobs:
           # The Sunday service type. Plans the person serves on in other service
           # types are added from their own schedule, so this stays one type.
           PCO_SERVICE_TYPE_ID: ${{ secrets.PCO_SERVICE_TYPE_ID }}
+      # The page checks version.json on open and on wake, and reloads itself when the
+      # id differs from the one baked into index.html; that is how a Home Screen app
+      # picks up a new deploy without remaking the bookmark.
+      - name: Stamp page version for auto-update
+        run: |
+          BUILD_ID="${GITHUB_SHA}-${GITHUB_RUN_NUMBER}"
+          node -e '
+            const fs = require("fs");
+            const id = process.argv[1];
+            const p = "desk_widget/index.html";
+            const html = fs.readFileSync(p, "utf8");
+            if (!html.includes("__BUILD_ID__")) throw new Error("build id placeholder missing");
+            fs.writeFileSync(p, html.split("__BUILD_ID__").join(id));
+            fs.writeFileSync("desk_widget/version.json", JSON.stringify({ id, builtAt: new Date().toISOString() }) + "\n");
+          ' "$BUILD_ID"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
