@@ -23,12 +23,14 @@ const PRIORITY_RANK = {
   p4: 3, low: 3,
 };
 
+const DONE_NAMES = new Set(["done", "complete", "completed"]);
+
 function isDone(page) {
   const p = page.properties[DONE_PROP];
   if (!p) return false;
   if (p.type === "checkbox") return p.checkbox === true;
-  if (p.type === "status") return p.status?.name === "Done";
-  if (p.type === "select") return p.select?.name === "Done";
+  if (p.type === "status") return DONE_NAMES.has((p.status?.name || "").trim().toLowerCase());
+  if (p.type === "select") return DONE_NAMES.has((p.select?.name || "").trim().toLowerCase());
   return false;
 }
 

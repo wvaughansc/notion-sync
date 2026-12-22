@@ -931,6 +931,8 @@ function renderCalendar() {
 
 // ---------- Tasks list (reads tasks.json built by GitHub Actions) ----------
 let tasksTimer = null;
+let tasksGeneratedAt = ''; // stamp of the build currently on screen
+let verifyTimers = [];
 function priorityClass(name) {
   const p = (name || '').toLowerCase();
   if (p === 'p0' || p === 'p1' || p.indexOf('urgent') !== -1 || p.indexOf('high') !== -1) return 'p-high';
@@ -944,8 +946,29 @@ async function loadTasks() {
     const res = await fetch('tasks.json?t=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const d = await res.json();
-    // Rows acted on in the last hour stay hidden until the data catches up
-    const tasks = (d.tasks || []).filter(function (t) { return !t.id || !isRecentAction(t.id); });
+    const all = d.tasks || [];
+    const buildAt = d.generatedAt || '';
+    const dataMs = Date.parse(buildAt) || 0;
+    // A tap stays hidden until a build made AFTER the tap says what happened.
+    // Dropped from that build: the write landed, forget the hide. Still listed:
+    // the write failed, show the row again so it can be retried.
+    const actions = recentActions();
+    let actionsChanged = false;
+    let failed = 0;
+    Object.keys(actions).forEach(function (id) {
+      const rec = actions[id];
+      const at = typeof rec === 'number' ? rec : (rec && rec.at) || 0;
+      const base = rec && typeof rec === 'object' ? rec.base : null;
+      if (!at || Date.now() - at >= ACTION_CAP) { delete actions[id]; actionsChanged = true; return; }
+      const rebuilt = base ? (buildAt && buildAt !== base) : (dataMs > at);
+      if (!rebuilt) return;
+      delete actions[id];
+      actionsChanged = true;
+      if (all.some(function (t) { return t.id === id; })) failed++;
+    });
+    if (actionsChanged) saveActions(actions);
+    const tasks = all.filter(function (t) { return !t.id || !isPendingAction(t.id); });
+    tasksGeneratedAt = buildAt;
     list.textContent = '';
 
     if (tasks.length === 0) {
@@ -981,13 +1004,16 @@ async function loadTasks() {
 
     // "More due" means rows the build left out because it ran out of room, not rows this
     // page is hiding because they were just tapped here: those were counted already.
-    const served = (d.tasks || []).length;
+    const served = all.length;
     const extra = (d.remaining || 0) - served;
     if (extra > 0) {
       const more = document.createElement('div');
       more.className = 'task-more';
       more.textContent = '+' + extra + ' more due';
       list.appendChild(more);
+    }
+    if (failed > 0) {
+      say('Could not complete ' + (failed === 1 ? 'a task' : failed + ' tasks') + ' — try again', 6000);
     }
   } catch (err) {
     console.error(err);
@@ -1005,24 +1031,44 @@ loadTasks();
 // ---------- Task actions: tap to complete, hold to snooze ----------
 // Both write through .github/workflows/task-action.yml, so the browser still
 // never talks to Notion. The token is the same one the refresh button uses.
-const ACTION_TTL = 60 * 60 * 1000; // keep a row hidden until the next data build
+// A tapped row stays hidden until tasks.json rebuilt AFTER the tap confirms it.
+// The task workflow triggers a new deploy, so a fresh build drops the task when
+// Notion has it done, and still lists it when the write failed. No timer can
+// bring a completed task back just because an old build is still on the server.
+const ACTION_CAP = 7 * 24 * 60 * 60 * 1000; // safety only, if builds never run
 
 function recentActions() {
   try { return JSON.parse(localStorage.getItem('taskActions') || '{}'); } catch (e) { return {}; }
 }
+function saveActions(map) {
+  localStorage.setItem('taskActions', JSON.stringify(map));
+}
 function rememberAction(id) {
   const map = recentActions();
-  map[id] = Date.now() + ACTION_TTL;
-  localStorage.setItem('taskActions', JSON.stringify(map));
+  // Keep the build stamp the row came from; any other stamp is a later build.
+  map[id] = { at: Date.now(), base: tasksGeneratedAt || null };
+  saveActions(map);
 }
 function forgetAction(id) {
   const map = recentActions();
   delete map[id];
-  localStorage.setItem('taskActions', JSON.stringify(map));
+  saveActions(map);
 }
-function isRecentAction(id) {
-  const until = recentActions()[id];
-  return Boolean(until && until > Date.now());
+function isPendingAction(id) {
+  const rec = recentActions()[id];
+  if (!rec) return false;
+  const at = typeof rec === 'number' ? rec : rec.at || 0;
+  if (!at) return false;
+  if (Date.now() - at >= ACTION_CAP) { forgetAction(id); return false; }
+  return true;
+}
+// The task workflow kicks off a rebuild; check a few times so the new build,
+// not a timer, decides when the hide ends.
+function scheduleVerify() {
+  verifyTimers.forEach(clearTimeout);
+  verifyTimers = [45000, 90000, 150000, 240000].map(function (ms) {
+    return setTimeout(loadTasks, ms);
+  });
 }
 
 // Trigger any workflow in the repo (needs a token with "Actions: Read and write")
@@ -1082,8 +1128,9 @@ async function applyTaskAction(row, action) {
   const title = row.dataset.title || 'task';
   try {
     await dispatch('task-action.yml', { action: action, page_id: id });
-    rememberAction(id); // hide it now; tasks.json catches up on the next build
+    rememberAction(id); // hide it now; the triggered rebuild confirms it
     row.remove();
+    scheduleVerify();
     if (action === 'snooze') {
       toast('Snoozed a day: ' + title);
     } else {

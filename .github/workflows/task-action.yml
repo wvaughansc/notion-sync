@@ -17,6 +17,12 @@ on:
 
 permissions:
   contents: read
+  actions: write   # dispatch the dashboard rebuild after the Notion write
+
+# One action per task at a time, so tap then Undo run in order
+concurrency:
+  group: task-action-${{ inputs.page_id }}
+  cancel-in-progress: false
 
 jobs:
   act:
@@ -38,3 +44,10 @@ jobs:
           TASKS_DB_ID: ${{ secrets.TASKS_DB_ID }}
           TASK_ACTION: ${{ inputs.action }}
           TASK_PAGE_ID: ${{ inputs.page_id }}
+      # Rebuild tasks.json right away, even when the write failed: the widget
+      # uses the fresh build to confirm the completion or to show the row again.
+      - name: Rebuild the dashboard data
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy-dashboard.yml --ref main
