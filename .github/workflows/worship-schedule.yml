@@ -10,10 +10,6 @@ on:
         description: "Month to plan (YYYY-MM). Leave blank for next month."
         required: false
         default: ""
-      availability_file:
-        description: "Optional prep report path in the repo (PDF, CSV, TXT or JSON). Blank checks scheduler/availability.*"
-        required: false
-        default: ""
   schedule:
     # 20th of each month at 14:00 UTC (9/10 AM Eastern): proposes the next month
     - cron: "0 14 20 * *"
@@ -52,9 +48,7 @@ jobs:
           PCO_SERVICE_TYPE_ID: ${{ secrets.PCO_SERVICE_TYPE_ID }}
           MONTH: ${{ inputs.month }}
       - name: Build proposed schedule
-        run: node scheduler/build.mjs --availability "${{ inputs.availability_file }}"
-        env:
-          AVAILABILITY_FILE: ${{ inputs.availability_file }}
+        run: node scheduler/build.mjs
       - name: Commit schedule data
         run: |
           git config user.name "github-actions[bot]"

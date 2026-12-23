@@ -166,7 +166,7 @@
 
     <section class="card" id="scheduleCard">
       <h2>A. Proposed Monthly Schedule</h2>
-      <p class="hint">Swap any person with the dropdowns. Rules and workload re-check live. Blank = unfilled. This tool never writes to Planning Center.</p>
+      <p class="hint">People swaps re-check the rules and workload live. Blank = unfilled. Data comes from Planning Center plans, blockouts, and other-service schedules. This tool never writes to Planning Center.</p>
       <div class="toolbar">
         <button type="button" id="copyBtn">Copy table</button>
         <button type="button" id="resetBtn" class="secondary">Reset to proposal</button>
@@ -199,19 +199,6 @@
       <div id="recommendation"></div>
     </section>
 
-    <section class="card" id="availabilityCard">
-      <h2>Availability &amp; Prep Report</h2>
-      <p class="hint" id="availSource">Loading availability…</p>
-      <div class="toolbar">
-        <label class="filebtn secondary" for="prepFile">Upload prep report (CSV or JSON)</label>
-        <input id="prepFile" type="file" accept=".csv,.json,text/csv,application/json" class="hidden">
-        <button type="button" id="rebuildBtn" class="secondary" disabled>Rebuild proposal with these blockouts</button>
-      </div>
-      <p class="hint">Planning Center blockouts come from the Services API. A Planning Center Monthly Scheduling Prep Report can be added here as CSV/JSON, or committed as <code>scheduler/availability.pdf</code> / <code>.csv</code> and picked up by the GitHub Action. Re-checking here changes nothing in Planning Center.</p>
-      <ul id="prepWarnings" class="warning-list"></ul>
-      <div id="prepStatus" class="status-line"></div>
-    </section>
-
     <section class="card">
       <h2>Copy-Ready Table</h2>
       <p class="hint">Tab-separated, one row per position, ready to paste. Updates when you swap people.</p>
@@ -227,10 +214,8 @@ import {
   ROSTER,
   ALL_PEOPLE,
   REQUIRED_POSITIONS,
-  solveSchedule,
   checkSchedule,
   shortDate,
-  parseAvailabilityInput,
 } from './scheduler-rules.js';
 
 // SHA-256 of the page password. Change both this hash and the password you share.
@@ -273,10 +258,9 @@ $('lockPass').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') tryU
 let appStarted = false;
 let output = null;          // parsed schedule.json
 let baseCtx = null;         // context built from schedule.json
-let activeCtx = null;       // base context plus any uploaded prep report
+let activeCtx = null;       // context used for live rule checks
 let proposal = {};          // solver's proposal
 let schedule = {};          // editable schedule
-let uploadedPrep = null;    // parsed CSV/JSON upload
 let edited = false;
 
 try { if (sessionStorage.getItem(UNLOCK_KEY) === '1') showApp(); } catch (e) {}
@@ -309,46 +293,6 @@ function buildCtxFromOutput(out, availability) {
   };
 }
 
-// Apply a parsed prep report on top of the Planning Center availability already in
-// the context. Confirmed blockouts block; unconfirmed ones warn; assignments warn.
-function applyPrepToCtx(ctx, prep) {
-  if (!prep) return ctx;
-  const prepClean = { person: true };
-  const counts = { blockouts: 0, assignments: 0, unconfirmedBlockouts: 0 };
-  for (const b of prep.blockouts || []) {
-    if (!ctx.sundays.includes(b.date)) continue;
-    const person = b.person;
-    if (!ctx.availability[person] || !ctx.availability[person][b.date]) continue;
-    const info = ctx.availability[person][b.date];
-    const rec = { source: 'prep report', reason: b.reason || '', start: b.start || null, end: b.end || null };
-    if (b.status === 'unconfirmed') { info.unconfirmedBlockouts.push(rec); counts.unconfirmedBlockouts++; }
-    else { info.confirmedBlockouts.push(rec); counts.blockouts++; }
-  }
-  for (const a of prep.assignments || []) {
-    if (!ctx.sundays.includes(a.date)) continue;
-    if (a.status === 'declined') continue;
-    const person = a.person;
-    if (!ctx.availability[person] || !ctx.availability[person][a.date]) continue;
-    if (person === 'Scott Lundin' && /cabin/i.test(`${a.serviceType || ''} ${a.position || ''}`)) continue;
-    const info = ctx.availability[person][a.date];
-    const rec = {
-      source: 'prep report',
-      status: a.status,
-      serviceTypeName: a.serviceType || 'Other commitment (prep report)',
-      position: a.position || '',
-      teamName: '',
-      overlaps: false,
-      noTimes: true,
-    };
-    counts.assignments++;
-    if (a.status === 'unconfirmed') info.unconfirmedCommitments.push(rec);
-    else info.potentialConflicts.push(rec);
-  }
-  ctx.prepWarnings = [...(ctx.prepWarnings || []), ...(prep.warnings || [])];
-  ctx.uploadCounts = counts;
-  return ctx;
-}
-
 function fmtGenerated(iso) {
   try {
     return new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
@@ -372,9 +316,8 @@ async function init() {
   schedule = clone(proposal);
   baseCtx = buildCtxFromOutput(output);
   activeCtx = baseCtx;
-  $('meta').textContent = `${output.church} · ${output.serviceType ? output.serviceType.name : 'Greer service'} · ${output.monthLabel} · built ${fmtGenerated(output.generatedAt)}${output.sourceFile ? ' · prep report: ' + output.sourceFile.split('/').pop() : ''}`;
+  $('meta').textContent = `${output.church} · ${output.serviceType ? output.serviceType.name : 'Greer service'} · ${output.monthLabel} · built ${fmtGenerated(output.generatedAt)}`;
   renderAll();
-  renderAvailabilityInfo();
 }
 
 // ---------- Schedule table ----------
@@ -633,7 +576,6 @@ function renderAll() {
   renderScheduleTable();
   renderChecks();
   renderExisting();
-  renderPrepWarnings();
 }
 
 function renderExisting() {
@@ -651,74 +593,6 @@ function renderExisting() {
     list.appendChild(li);
   }
 }
-
-function renderAvailabilityInfo() {
-  const c = (activeCtx || baseCtx || {}).sourceCounts || {};
-  const parts = [];
-  parts.push(`${c.planningCenterBlockouts || 0} Planning Center blockout occurrence${(c.planningCenterBlockouts || 0) === 1 ? '' : 's'}`);
-  if (c.prepBlockouts) parts.push(`${c.prepBlockouts} prep-report blockout${c.prepBlockouts === 1 ? '' : 's'}`);
-  if (c.prepAssignments) parts.push(`${c.prepAssignments} prep-report assignment${c.prepAssignments === 1 ? '' : 's'}`);
-  let text = 'Availability from Planning Center blockouts and other-service schedules: ' + parts.join(', ') + '.';
-  if (activeCtx && activeCtx.uploadCounts) {
-    const u = activeCtx.uploadCounts;
-    text += ` Uploaded prep report adds ${u.blockouts} confirmed blockout(s), ${u.unconfirmedBlockouts} unconfirmed blockout(s), ${u.assignments} assignment(s).`;
-  } else if (baseCtx && baseCtx.prepSource) {
-    text += ` Prep report source: ${baseCtx.prepSource}.`;
-  }
-  $('availSource').textContent = text;
-  renderPrepWarnings();
-}
-
-function renderPrepWarnings() {
-  const ul = $('prepWarnings');
-  ul.textContent = '';
-  const all = [...((baseCtx && baseCtx.prepWarnings) || []), ...((activeCtx && activeCtx.uploadCounts && uploadedPrep && uploadedPrep.warnings) || [])];
-  for (const w of all.slice(0, 12)) {
-    const li = document.createElement('li');
-    li.textContent = w;
-    ul.appendChild(li);
-  }
-  const notes = ((baseCtx && baseCtx.notes) || []);
-  for (const n of notes.slice(0, 6)) {
-    const li = document.createElement('li');
-    li.textContent = n;
-    li.style.color = '#6b7280';
-    ul.appendChild(li);
-  }
-}
-
-// ---------- Availability upload ----------
-
-$('prepFile').addEventListener('change', async (ev) => {
-  const file = ev.target.files && ev.target.files[0];
-  if (!file) return;
-  $('prepStatus').textContent = 'Reading ' + file.name + '…';
-  try {
-    const text = await file.text();
-    const ext = (file.name.split('.').pop() || '').toLowerCase();
-    let type = ext === 'json' ? 'json' : 'csv';
-    const parsed = parseAvailabilityInput(text, output.month, type);
-    uploadedPrep = parsed;
-    activeCtx = buildCtxFromOutput(output);
-    applyPrepToCtx(activeCtx, parsed);
-    $('prepStatus').textContent = `${file.name}: ${parsed.blockouts.length} blockout(s), ${parsed.assignments.length} assignment(s), ${parsed.warnings.length} warning(s). Schedule re-checked.`;
-    $('rebuildBtn').disabled = false;
-    renderAvailabilityInfo();
-    renderChecks();
-  } catch (err) {
-    $('prepStatus').textContent = 'Could not read ' + file.name + ': ' + (err.message || 'unknown error');
-  }
-});
-
-$('rebuildBtn').addEventListener('click', () => {
-  if (!activeCtx) return;
-  const solved = solveSchedule(activeCtx);
-  schedule = clone(solved.schedule);
-  proposal = clone(schedule);
-  edited = false;
-  $('prepStatus').textContent = 'Proposal rebuilt with the uploaded availability. Review it before entering anything in Planning Center.';
-  renderAll();
-});
 
 $('resetBtn').addEventListener('click', () => {
   schedule = clone(proposal);
