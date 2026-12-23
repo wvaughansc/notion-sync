@@ -54,7 +54,8 @@
     font: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid #c9c3b4;
     border-radius: 8px; background: #fff; color: var(--ink); min-width: 170px;
   }
-  #runStatus { margin: 0; }
+  #runStatus { margin: 0; font-variant-numeric: tabular-nums; }
+  .from-pco { font-size: 10px; color: #2f6b3a; margin-top: 3px; line-height: 1.2; }
   button, .filebtn {
     font: inherit;
     font-size: 13px;
@@ -303,6 +304,7 @@ function buildCtxFromOutput(out, availability) {
     nextFirstSundayPeople: clone(c.nextFirstSundayPeople || []),
     availability: clone(availability || c.availability || {}),
     existing: clone(c.existing || {}),
+    existingSlots: clone(c.existingSlots || {}),
     maxReturnDate: c.maxReturnDate,
     tonyParity: c.tonyParity,
     tonyExpectedDates: clone(c.tonyExpectedDates || []),
@@ -418,6 +420,7 @@ async function dispatchScheduleWorkflow(month) {
     if (!token) throw new Error('Run cancelled: no GitHub token entered.');
     try { localStorage.setItem('ghToken', token); } catch (e) {}
   }
+  const startedAt = Date.now();
   const res = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${WORKFLOW_FILE}/dispatches`, {
     method: 'POST',
     headers: {
@@ -436,37 +439,135 @@ async function dispatchScheduleWorkflow(month) {
     const detail = await res.text().catch(() => '');
     throw new Error('GitHub error ' + res.status + (detail ? ': ' + detail.slice(0, 120) : ''));
   }
+  return { repo, token, startedAt };
+}
+
+let runStartedAt = 0;
+let runStatusTimer = null;
+let runStatusBase = '';
+
+function elapsedClock() {
+  const total = Math.max(0, Math.floor((Date.now() - runStartedAt) / 1000));
+  return Math.floor(total / 60) + ':' + String(total % 60).padStart(2, '0');
+}
+
+function stopRunTimer() {
+  if (runStatusTimer) {
+    clearInterval(runStatusTimer);
+    runStatusTimer = null;
+  }
+}
+
+function setRunStatus(text, ticking) {
+  runStatusBase = text || '';
+  const el = $('runStatus');
+  if (!text) {
+    el.textContent = '';
+    stopRunTimer();
+    return;
+  }
+  el.textContent = ticking ? `${text} (${elapsedClock()})` : text;
+  if (ticking && !runStatusTimer) {
+    runStatusTimer = setInterval(() => {
+      if (runStatusBase) $('runStatus').textContent = `${runStatusBase} (${elapsedClock()})`;
+    }, 1000);
+  }
+  if (!ticking) stopRunTimer();
+}
+
+async function githubGet(repo, token, path) {
+  const res = await fetch(`https://api.github.com/repos/${repo}${path}`, {
+    headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token },
+  });
+  if (!res.ok) throw new Error('GitHub ' + res.status);
+  return res.json();
+}
+
+function stepLabel(stepName) {
+  const n = String(stepName || '');
+  if (/Fetch Planning Center/i.test(n)) return 'Reading Planning Center data';
+  if (/Build proposed schedule/i.test(n)) return 'Building the proposal and checking rules';
+  if (/Commit schedule data/i.test(n)) return 'Saving the proposal';
+  if (/Publish page/i.test(n)) return 'Publishing the updated page';
+  return 'Starting the workflow';
+}
+
+async function describeWorkflowRun(repo, token, sinceMs) {
+  try {
+    const data = await githubGet(repo, token, `/actions/workflows/${WORKFLOW_FILE}/runs?event=workflow_dispatch&per_page=8`);
+    const runs = (data.workflow_runs || [])
+      .filter((r) => Date.parse(r.created_at) >= sinceMs - 10000)
+      .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at));
+    const run = runs[0];
+    if (!run) return { text: 'Waiting for GitHub to start the workflow…', done: false };
+    if (run.status === 'queued' || run.status === 'waiting' || run.status === 'pending') {
+      return { text: `In the GitHub queue (run #${run.run_number})`, done: false };
+    }
+    if (run.status === 'in_progress') {
+      const jobsData = await githubGet(repo, token, `/actions/runs/${run.id}/jobs`);
+      const job = (jobsData.jobs || [])[0];
+      if (job && job.steps) {
+        const running = job.steps.find((s) => s.status === 'in_progress');
+        if (running) return { text: stepLabel(running.name) + '…', done: false };
+        const doneSteps = job.steps.filter((s) => s.status === 'completed');
+        const last = doneSteps[doneSteps.length - 1];
+        if (last) return { text: 'Finished ' + stepLabel(last.name).toLowerCase() + '. Next step starting…', done: false };
+      }
+      return { text: `Workflow running (run #${run.run_number})…`, done: false };
+    }
+    if (run.status === 'completed') {
+      if (run.conclusion === 'success') return { text: 'Workflow finished. Waiting for the page to update…', done: true, success: true };
+      if (run.conclusion === 'skipped') return { text: 'The workflow was skipped.', done: true, success: false, failed: true };
+      return { text: `The workflow failed (${run.conclusion || 'error'}). Open the Actions tab on GitHub for details.`, done: true, success: false, failed: true };
+    }
+    return { text: `Workflow status: ${run.status}…`, done: false };
+  } catch (err) {
+    return { text: 'Working on the proposal…', done: false };
+  }
 }
 
 $('runBtn').addEventListener('click', async () => {
   const month = $('monthSelect').value;
   if (!/^\d{4}-\d{2}$/.test(month)) return;
   const btn = $('runBtn');
-  const status = $('runStatus');
   if (btn.disabled) return;
   btn.disabled = true;
   btn.textContent = 'Generating…';
-  status.textContent = 'Starting the workflow…';
+  stopRunTimer();
+  runStartedAt = Date.now();
+  setRunStatus('Submitting to GitHub…', true);
   try {
     const before = output ? output.generatedAt : '';
-    await dispatchScheduleWorkflow(month);
-    status.textContent = `Building ${monthLabel(month)} from Planning Center. This takes about 1–2 minutes…`;
+    const job = await dispatchScheduleWorkflow(month);
+    setRunStatus('Waiting for GitHub to start the workflow…', true);
     let found = null;
-    for (let i = 0; i < 30; i++) {
-      await new Promise((done) => setTimeout(done, 10000));
+    let workflowDone = false;
+    for (let i = 0; i < 90; i++) {
+      await new Promise((done) => setTimeout(done, i === 0 ? 2000 : 4000));
       try {
         const d = await fetchScheduleJson();
         if (d.month === month && (!before || d.generatedAt !== before)) { found = d; break; }
       } catch (e) {}
+      if (!workflowDone) {
+        const info = await describeWorkflowRun(job.repo, job.token, job.startedAt);
+        if (info.failed) {
+          setRunStatus(info.text, false);
+          return;
+        }
+        if (info.done && info.success) workflowDone = true;
+        setRunStatus(workflowDone ? 'Workflow finished. Publishing the updated page…' : info.text, true);
+      } else {
+        setRunStatus('Workflow finished. Publishing the updated page…', true);
+      }
     }
     if (!found) {
-      status.textContent = 'Still building. Check the Actions tab, then reload this page in a minute.';
+      setRunStatus('Still building. Check the Actions tab on GitHub, then reload this page in a minute.', false);
       return;
     }
     applyOutput(found);
-    status.textContent = `Updated to ${found.monthLabel || monthLabel(month)}.`;
+    setRunStatus(`Updated to ${found.monthLabel || monthLabel(month)}.`, false);
   } catch (err) {
-    status.textContent = err.message || 'Run failed.';
+    setRunStatus(err.message || 'Run failed.', false);
   } finally {
     btn.disabled = false;
     btn.textContent = 'Run';
@@ -508,6 +609,12 @@ function makeSelect(position, date, index, current) {
     g2.appendChild(o);
   }
   sel.appendChild(g2);
+  if (current && ![...sel.options].some((o) => o.value === current)) {
+    const o = document.createElement('option');
+    o.value = current;
+    o.textContent = current + ' (current)';
+    sel.appendChild(o);
+  }
   sel.value = current || '';
   sel.addEventListener('change', onCellChange);
   return sel;
@@ -554,6 +661,7 @@ function renderScheduleTable() {
   thead.appendChild(hr);
   table.appendChild(thead);
   const tbody = document.createElement('tbody');
+  const exSlots = (output.context && output.context.existingSlots) || {};
   for (const position of POSITIONS) {
     const tr = document.createElement('tr');
     if (!REQUIRED_POSITIONS.includes(position)) tr.className = 'optional';
@@ -564,13 +672,24 @@ function renderScheduleTable() {
     for (const date of output.sundays) {
       const td = document.createElement('td');
       const slots = schedule[date] || {};
+      let currentVals;
       if (position === 'Vocals') {
         const vals = vocalsForDisplay(slots);
         td.appendChild(makeSelect(position, date, 0, vals[0]));
         td.appendChild(makeSelect(position, date, 1, vals[1]));
+        currentVals = vals;
       } else {
         const list = slots[position] || [];
         td.appendChild(makeSelect(position, date, 0, list[0] || ''));
+        currentVals = [list[0] || ''];
+      }
+      const existingHere = ((exSlots[date] || {})[position]) || [];
+      if (currentVals.some((v) => v && existingHere.includes(v))) {
+        const mark = document.createElement('div');
+        mark.className = 'from-pco';
+        mark.textContent = 'already in Planning Center';
+        mark.title = 'This person is already assigned here in Planning Center. The proposal keeps this assignment.';
+        td.appendChild(mark);
       }
       tr.appendChild(td);
     }

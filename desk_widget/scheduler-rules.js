@@ -738,6 +738,21 @@ export function buildContext(data, availability) {
       }));
   }
 
+  // Target-month assignments already in Planning Center are kept as-is. The
+  // solver fills the open slots around them, so it does not create back-to-back
+  // Sundays against people already on the plan.
+  const existingSlots = {};
+  for (const date of sundays) {
+    const slots = {};
+    for (const position of POSITIONS) slots[position] = [];
+    for (const m of existing[date] || []) {
+      if (m.shadow) continue;
+      if (!POSITIONS.includes(m.position)) continue;
+      if (m.name && !slots[m.position].includes(m.name)) slots[m.position].push(m.name);
+    }
+    existingSlots[date] = slots;
+  }
+
   // Availability per person per target Sunday
   const availabilityMap = {};
   for (const p of ALL_PEOPLE) availabilityMap[p] = {};
@@ -891,6 +906,7 @@ export function buildContext(data, availability) {
     nextFirstSundayPeople,
     availability: availabilityMap,
     existing,
+    existingSlots,
     maxReturnDate,
     tonyParity,
     tonyExpectedDates,
@@ -977,93 +993,159 @@ function candidateList(ctx, state, date, people, position, extraFilter) {
 }
 
 function buildSundayOptions(ctx, state, date, index) {
-  const leader = chooseLeader(ctx, date);
-  const leaderPenalty = personBasePenalty(ctx, state, date, leader, 'Worship Leader') + availabilityPenalty(ctx, leader, date);
-  const hostPenalty = personBasePenalty(ctx, state, date, HOST, 'Host') + availabilityPenalty(ctx, HOST, date);
-  const fixedPenalty = leaderPenalty + hostPenalty + 8;
-  const fixedPeople = [leader, HOST];
+  // Slots already filled in Planning Center for this Sunday are kept fixed.
+  const ex = (ctx.existingSlots && ctx.existingSlots[date]) || {};
+  const fixed = {};
+  for (const position of POSITIONS) fixed[position] = (ex[position] || []).slice();
+  const fixedNames = [];
+  for (const position of POSITIONS) {
+    for (const name of fixed[position]) {
+      if (!fixedNames.includes(name)) fixedNames.push(name);
+    }
+  }
+  const isFixed = (p) => fixedNames.includes(p);
+
+  let fixedPenalty = 8;
+  const fixedAssignments = [];
+  for (const position of POSITIONS) {
+    for (const name of fixed[position]) {
+      fixedPenalty += personBasePenalty(ctx, state, date, name, position) + availabilityPenalty(ctx, name, date);
+      fixedAssignments.push(name);
+    }
+  }
+
+  // Worship Leader (only when no one is already on the plan in that slot)
+  let leaderAdd = { names: [], penalty: 0 };
+  if (!fixed['Worship Leader'].length) {
+    const leader = chooseLeader(ctx, date);
+    leaderAdd = {
+      names: [leader],
+      penalty: personBasePenalty(ctx, state, date, leader, 'Worship Leader') + availabilityPenalty(ctx, leader, date),
+    };
+  }
+
+  // Host
+  let hostAdd = { names: [], penalty: 0 };
+  if (!fixed['Host'].length) {
+    hostAdd = {
+      names: [HOST],
+      penalty: personBasePenalty(ctx, state, date, HOST, 'Host') + availabilityPenalty(ctx, HOST, date),
+    };
+  }
 
   // Bass
-  const rotationSunday = index % 2 === ctx.tonyParity;
-  const bassSubs = ['Camden Cunningham', 'Scott Lundin', 'Garrett DuBose'];
   let bassOpts;
-  if (rotationSunday && !isHardBlocked(ctx, 'Tony White', date)) {
-    bassOpts = [{ names: ['Tony White'], penalty: personBasePenalty(ctx, state, date, 'Tony White', 'Bass Guitar') + availabilityPenalty(ctx, 'Tony White', date) }];
+  if (fixed['Bass Guitar'].length) {
+    bassOpts = [{ names: [], penalty: 0 }];
   } else {
-    bassOpts = candidateList(ctx, state, date, bassSubs, 'Bass Guitar').map((c) => ({ names: [c.name], penalty: c.penalty }));
-    if (!bassOpts.length) bassOpts = [{ names: [], penalty: 2000 }];
+    const rotationSunday = index % 2 === ctx.tonyParity;
+    const bassSubs = ['Camden Cunningham', 'Scott Lundin', 'Garrett DuBose'].filter((p) => !isFixed(p));
+    if (rotationSunday && !isFixed('Tony White') && !isHardBlocked(ctx, 'Tony White', date)) {
+      bassOpts = [{ names: ['Tony White'], penalty: personBasePenalty(ctx, state, date, 'Tony White', 'Bass Guitar') + availabilityPenalty(ctx, 'Tony White', date) }];
+    } else {
+      bassOpts = candidateList(ctx, state, date, bassSubs, 'Bass Guitar').map((c) => ({ names: [c.name], penalty: c.penalty }));
+      if (!bassOpts.length) bassOpts = [{ names: [], penalty: 2000 }];
+    }
+    bassOpts.sort((a, b) => a.penalty - b.penalty || a.names.join().localeCompare(b.names.join()));
+    bassOpts = bassOpts.slice(0, 3);
   }
-  bassOpts.sort((a, b) => a.penalty - b.penalty);
-  bassOpts = bassOpts.slice(0, 3);
 
   // Drums (Keegan max once is a hard rule)
-  const drumOpts = candidateList(ctx, state, date, ROSTER['Drums'], 'Drums', (p) => {
-    if (p === 'Keegan Davis' && (state.counts[p] || 0) >= 1) return false;
-    return true;
-  })
-    .slice(0, 4)
-    .map((c) => ({ names: [c.name], penalty: c.penalty }));
-  if (!drumOpts.length) drumOpts.push({ names: [], penalty: 2000 });
+  let drumOpts;
+  if (fixed['Drums'].length) {
+    drumOpts = [{ names: [], penalty: 0 }];
+  } else {
+    drumOpts = candidateList(ctx, state, date, ROSTER['Drums'], 'Drums', (p) => {
+      if (isFixed(p)) return false;
+      if (p === 'Keegan Davis' && (state.counts[p] || 0) >= 1) return false;
+      return true;
+    })
+      .slice(0, 4)
+      .map((c) => ({ names: [c.name], penalty: c.penalty }));
+    if (!drumOpts.length) drumOpts.push({ names: [], penalty: 2000 });
+  }
 
   // Keys
-  const keyOpts = candidateList(ctx, state, date, ROSTER['Keys'], 'Keys')
-    .slice(0, 4)
-    .map((c) => ({ names: [c.name], penalty: c.penalty }));
-  if (!keyOpts.length) keyOpts.push({ names: [], penalty: 2000 });
-
-  // Vocals: pairs first, singles only when fewer than two people are reachable
-  const vocalCandidates = candidateList(ctx, state, date, ROSTER['Vocals'], 'Vocals');
-  const vocalOpts = [];
-  if (vocalCandidates.length >= 2) {
-    for (let i = 0; i < vocalCandidates.length; i++) {
-      for (let j = i + 1; j < vocalCandidates.length; j++) {
-        const a = vocalCandidates[i];
-        const b = vocalCandidates[j];
-        vocalOpts.push({ names: [a.name, b.name], penalty: a.penalty + b.penalty + 2 });
-      }
-    }
-  } else if (vocalCandidates.length === 1) {
-    vocalOpts.push({ names: [vocalCandidates[0].name], penalty: vocalCandidates[0].penalty });
+  let keyOpts;
+  if (fixed['Keys'].length) {
+    keyOpts = [{ names: [], penalty: 0 }];
   } else {
-    vocalOpts.push({ names: [], penalty: 2000 });
+    keyOpts = candidateList(ctx, state, date, ROSTER['Keys'], 'Keys', (p) => !isFixed(p))
+      .slice(0, 4)
+      .map((c) => ({ names: [c.name], penalty: c.penalty }));
+    if (!keyOpts.length) keyOpts.push({ names: [], penalty: 2000 });
   }
-  vocalOpts.sort((a, b) => a.penalty - b.penalty);
+
+  // Vocals: fill up to two total, counting anyone already on the plan
+  const fixedVoc = fixed['Vocals'];
+  const vocalOpts = [];
+  if (fixedVoc.length >= 2) {
+    vocalOpts.push({ names: [], penalty: 0 });
+  } else if (fixedVoc.length === 1) {
+    const vocalCandidates = candidateList(ctx, state, date, ROSTER['Vocals'], 'Vocals', (p) => !isFixed(p));
+    for (const c of vocalCandidates.slice(0, 4)) vocalOpts.push({ names: [c.name], penalty: c.penalty });
+    if (!vocalOpts.length) vocalOpts.push({ names: [], penalty: 0 });
+  } else {
+    const vocalCandidates = candidateList(ctx, state, date, ROSTER['Vocals'], 'Vocals', (p) => !isFixed(p));
+    if (vocalCandidates.length >= 2) {
+      for (let i = 0; i < vocalCandidates.length; i++) {
+        for (let j = i + 1; j < vocalCandidates.length; j++) {
+          const a = vocalCandidates[i];
+          const b = vocalCandidates[j];
+          vocalOpts.push({ names: [a.name, b.name], penalty: a.penalty + b.penalty + 2 });
+        }
+      }
+    } else if (vocalCandidates.length === 1) {
+      vocalOpts.push({ names: [vocalCandidates[0].name], penalty: vocalCandidates[0].penalty });
+    } else {
+      vocalOpts.push({ names: [], penalty: 2000 });
+    }
+  }
+  vocalOpts.sort((a, b) => a.penalty - b.penalty || a.names.join().localeCompare(b.names.join()));
   const topVocals = vocalOpts.slice(0, 6);
 
   // Optional: electric guitar, strings, or nothing — never both on one Sunday
-  const optOpts = [{ names: [], penalty: 0, position: null }];
-  for (const c of candidateList(ctx, state, date, ROSTER['Electric Guitar'], 'Electric Guitar').slice(0, 3)) {
-    optOpts.push({ names: [c.name], penalty: c.penalty - 25, position: 'Electric Guitar' });
+  const fixedElec = fixed['Electric Guitar'];
+  const fixedStr = fixed['Strings'];
+  let optOpts;
+  if (fixedElec.length || fixedStr.length) {
+    optOpts = [{ names: [], penalty: 0, position: null }];
+  } else {
+    optOpts = [{ names: [], penalty: 0, position: null }];
+    for (const c of candidateList(ctx, state, date, ROSTER['Electric Guitar'], 'Electric Guitar', (p) => !isFixed(p)).slice(0, 3)) {
+      optOpts.push({ names: [c.name], penalty: c.penalty - 25, position: 'Electric Guitar' });
+    }
+    for (const c of candidateList(ctx, state, date, ROSTER['Strings'], 'Strings', (p) => !isFixed(p) && (state.counts[p] || 0) < 2).slice(0, 2)) {
+      optOpts.push({ names: [c.name], penalty: c.penalty - 25, position: 'Strings' });
+    }
+    optOpts.sort((a, b) => a.penalty - b.penalty);
+    optOpts = optOpts.slice(0, 4);
   }
-  for (const c of candidateList(ctx, state, date, ROSTER['Strings'], 'Strings', (p) => (state.counts[p] || 0) < 2).slice(0, 2)) {
-    optOpts.push({ names: [c.name], penalty: c.penalty - 25, position: 'Strings' });
-  }
-  optOpts.sort((a, b) => a.penalty - b.penalty);
-  const topOpts = optOpts.slice(0, 4);
 
   const combos = [];
   for (const bass of bassOpts) {
     for (const drums of drumOpts) {
       for (const keys of keyOpts) {
         for (const voc of topVocals) {
-          for (const opt of topOpts) {
-            const dayNames = [...bass.names, ...drums.names, ...keys.names, ...voc.names, ...opt.names];
-            if (new Set(dayNames).size !== dayNames.length) continue;
-            if (dayNames.some((n) => fixedPeople.includes(n))) continue;
+          for (const opt of optOpts) {
+            const added = [...bass.names, ...drums.names, ...keys.names, ...voc.names, ...opt.names];
+            if (new Set(added).size !== added.length) continue;
+            if (added.some((n) => isFixed(n))) continue;
+            const dayNames = [...fixedNames, ...added];
             if (dayNames.includes('Tyler King') && dayNames.includes('Laura Lynn King')) continue; // absolute
             let pen = fixedPenalty + bass.penalty + drums.penalty + keys.penalty + voc.penalty + opt.penalty;
             if (dayNames.includes('Chris Davis') && dayNames.includes('Jenn Davis')) pen += 3000; // strong restriction
             const slots = {
-              'Bass Guitar': bass.names,
-              'Drums': drums.names,
-              'Electric Guitar': opt.position === 'Electric Guitar' ? opt.names : [],
-              'Keys': keys.names,
-              'Strings': opt.position === 'Strings' ? opt.names : [],
-              'Vocals': voc.names,
-              'Worship Leader': [leader],
-              'Host': [HOST],
+              'Bass Guitar': fixed['Bass Guitar'].length ? fixed['Bass Guitar'] : bass.names,
+              'Drums': fixed['Drums'].length ? fixed['Drums'] : drums.names,
+              'Electric Guitar': fixedElec.length ? fixedElec : opt.position === 'Electric Guitar' ? opt.names : [],
+              'Keys': fixed['Keys'].length ? fixed['Keys'] : keys.names,
+              'Strings': fixedStr.length ? fixedStr : opt.position === 'Strings' ? opt.names : [],
+              'Vocals': [...fixedVoc, ...voc.names],
+              'Worship Leader': fixed['Worship Leader'].length ? fixed['Worship Leader'] : leaderAdd.names,
+              'Host': fixed['Host'].length ? fixed['Host'] : hostAdd.names,
             };
-            const people = [leader, HOST, ...dayNames];
+            const people = [...fixedAssignments, ...leaderAdd.names, ...hostAdd.names, ...added];
             combos.push({ slots, people, penalty: pen });
           }
         }
@@ -1075,16 +1157,16 @@ function buildSundayOptions(ctx, state, date, index) {
     // empty and let the checker flag the unfilled required positions.
     combos.push({
       slots: {
-        'Bass Guitar': [],
-        'Drums': [],
-        'Electric Guitar': [],
-        'Keys': [],
-        'Strings': [],
-        'Vocals': [],
-        'Worship Leader': [leader],
-        'Host': [HOST],
+        'Bass Guitar': fixed['Bass Guitar'],
+        'Drums': fixed['Drums'],
+        'Electric Guitar': fixedElec,
+        'Keys': fixed['Keys'],
+        'Strings': fixedStr,
+        'Vocals': fixedVoc,
+        'Worship Leader': fixed['Worship Leader'].length ? fixed['Worship Leader'] : leaderAdd.names,
+        'Host': fixed['Host'].length ? fixed['Host'] : hostAdd.names,
       },
-      people: [leader, HOST],
+      people: [...fixedAssignments, ...leaderAdd.names, ...hostAdd.names],
       penalty: 9000,
     });
   }
@@ -1510,6 +1592,24 @@ export function checkSchedule(schedule, ctx) {
   } else {
     points.push('No availability compromises: no confirmed blockout or actual commitment conflict is being ignored.');
   }
+  let keptCount = 0;
+  let keptUnconfirmed = 0;
+  for (const date of ctx.sundays || []) {
+    const slots = (ctx.existingSlots || {})[date] || {};
+    for (const position of POSITIONS) {
+      for (const name of slots[position] || []) {
+        keptCount++;
+        const entry = ((ctx.existing || {})[date] || []).find((m) => m.name === name && m.position === position && !m.shadow);
+        if (entry && entry.status === 'unconfirmed') keptUnconfirmed++;
+      }
+    }
+  }
+  if (keptCount) {
+    points.push(`Kept ${keptCount} assignment${keptCount === 1 ? '' : 's'} already in Planning Center and filled the open slots around ${keptCount === 1 ? 'it' : 'them'}.`);
+    if (keptUnconfirmed) {
+      points.push(`${keptUnconfirmed} of the kept Planning Center assignment${keptUnconfirmed === 1 ? ' is' : 's are'} still unconfirmed. Confirm with ${keptUnconfirmed === 1 ? 'that person' : 'those people'} as usual.`);
+    }
+  }
   if (critical.length || attention.length) {
     points.push(
       `Before entering the schedule, review the ${critical.length + attention.length} flagged item${critical.length + attention.length === 1 ? '' : 's'} above.${critical.length ? ' Critical items must be fixed first.' : ''}`
@@ -1570,6 +1670,7 @@ export function buildOutput(data, availability, opts) {
       nextFirstSundayPeople: ctx.nextFirstSundayPeople,
       availability: ctx.availability,
       existing: ctx.existing,
+      existingSlots: ctx.existingSlots,
       maxReturnDate: ctx.maxReturnDate,
       tonyParity: ctx.tonyParity,
       tonyExpectedDates: ctx.tonyExpectedDates,
