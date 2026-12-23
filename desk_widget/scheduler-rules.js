@@ -898,6 +898,7 @@ function availabilityPenalty(ctx, person, date) {
   if (a.unconfirmedBlockouts.length > 0) pen += 250;
   if ((a.unconfirmedCommitments || []).some((c) => c.overlaps)) pen += 250;
   else if ((a.unconfirmedCommitments || []).length > 0) pen += 40;
+  if ((a.otherCommitments || []).length > 0) pen += 60;
   if ((a.potentialConflicts || []).length > 0) pen += 120;
   return pen;
 }
@@ -1123,6 +1124,23 @@ function slotNames(slots, position) {
   return list.map((n) => canonicalName(n)).filter(Boolean);
 }
 
+function commitTimeText(c) {
+  const times = (c && c.times) || [];
+  let start = null;
+  let end = null;
+  for (const t of times) {
+    const s = Date.parse(t.startsAt || t.starts_at || '');
+    const e = Date.parse(t.endsAt || t.ends_at || t.startsAt || t.starts_at || '');
+    if (!Number.isFinite(s) || !Number.isFinite(e) || e <= s) continue;
+    if (start === null || s < start) start = s;
+    if (end === null || e > end) end = e;
+  }
+  if (start === null) return '';
+  const sText = localTime(new Date(start).toISOString());
+  const eText = end !== null ? localTime(new Date(end).toISOString()) : '';
+  return ` (${sText}${eText ? '–' + eText : ''})`;
+}
+
 export function checkSchedule(schedule, ctx) {
   const sundays = ctx.sundays || [];
   const violations = [];
@@ -1241,6 +1259,14 @@ export function checkSchedule(schedule, ctx) {
             { date, person, position: posText }
           );
         }
+      }
+      for (const c of a.otherCommitments || []) {
+        add(
+          'attention',
+          'Same-day commitment (review)',
+          `${person} is scheduled on ${date} (${posText}) and also has ${c.serviceTypeName}${c.position ? ` (${c.position})` : ''} that day${commitTimeText(c)}. It does not overlap the Greer morning service times, but it is a potential conflict to review before entering the schedule.`,
+          { date, person, position: posText }
+        );
       }
       for (const c of a.potentialConflicts || []) {
         add(
@@ -1382,26 +1408,9 @@ export function checkSchedule(schedule, ctx) {
     add('note', 'Max Borden availability', `Max Borden's blockout ends before ${ctx.maxReturnDate}; he should lead from ${ctx.maxReturnDate} onward.`, { person: 'Max Borden' });
   }
 
-  // Notes about other non-overlapping commitments on a scheduled day (informational)
-  for (const date of sundays) {
-    const slots = schedule[date] || {};
-    const seen = new Set();
-    for (const position of POSITIONS) {
-      for (const person of slotNames(slots, position)) {
-        if (seen.has(person)) continue;
-        seen.add(person);
-        const a = availFor(ctx, person, date);
-        for (const c of a.otherCommitments || []) {
-          add(
-            'note',
-            'Other commitment same day',
-            `${person} also has ${c.serviceTypeName}${c.position ? ` (${c.position})` : ''} on ${date} at a non-overlapping time.`,
-            { date, person }
-          );
-        }
-      }
-    }
-  }
+  // Notes about other non-overlapping commitments on a scheduled day (kept for
+  // backwards compatibility with older schedule.json files; the checker above now
+  // flags same-day commitments as review items instead).
 
   // Workload table in roster order
   const workload = ALL_PEOPLE.map((person) => {
@@ -1450,7 +1459,7 @@ export function checkSchedule(schedule, ctx) {
   if (room.length) points.push(`Room to serve more: ${room.join(', ')} ${room.length === 1 ? 'has' : 'have'} 0–1 assignment${room.length === 1 ? '' : 's'} this month.`);
   if (zero.some((w) => w.person === 'Max Borden')) points.push('Max Borden has 0 assignments; his blockout limits his availability this month.');
   const availIssues = attention.filter((v) =>
-    ['Confirmed blockout', 'Unconfirmed blockout', 'Existing commitment conflict', 'Unconfirmed commitment', 'Unconfirmed commitment conflict', 'Possible commitment conflict'].includes(v.category)
+    ['Confirmed blockout', 'Unconfirmed blockout', 'Existing commitment conflict', 'Unconfirmed commitment', 'Unconfirmed commitment conflict', 'Possible commitment conflict', 'Same-day commitment (review)'].includes(v.category)
   );
   if (availIssues.length) {
     points.push(`Availability compromises: ${availIssues.length} flagged item${availIssues.length === 1 ? '' : 's'} involve blockouts or other commitments. Review the exceptions above.`);
