@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T17:00:17.142Z",
+  "generatedAt": "2026-12-23T17:03:27.421Z",
   "church": "Greer Adult Worship",
   "month": "2027-02",
   "monthLabel": "February 2027",
@@ -26,10 +26,10 @@
         "Keegan Davis"
       ],
       "Electric Guitar": [
-        "Garrett DuBose"
+        "Tyler Poythress"
       ],
       "Keys": [
-        "Adam Satterfield"
+        "Francies Snoap"
       ],
       "Strings": [],
       "Vocals": [
@@ -52,14 +52,14 @@
       ],
       "Electric Guitar": [],
       "Keys": [
-        "Francies Snoap"
+        "Adam Satterfield"
       ],
       "Strings": [
         "Brittany Saunders"
       ],
       "Vocals": [
         "Lindsey Sunde",
-        "Catherine Peaden"
+        "Shelby Rice"
       ],
       "Worship Leader": [
         "Will Vaughan"
@@ -76,15 +76,15 @@
         "Chris Davis"
       ],
       "Electric Guitar": [
-        "Tyler Poythress"
+        "Garrett DuBose"
       ],
       "Keys": [
         "Rachel Asire"
       ],
       "Strings": [],
       "Vocals": [
-        "Heather Nichols",
-        "Shelby Rice"
+        "Catherine Peaden",
+        "Heather Nichols"
       ],
       "Worship Leader": [
         "Will Vaughan"
@@ -95,7 +95,7 @@
     },
     "2027-02-28": {
       "Bass Guitar": [
-        "Camden Cunningham"
+        "Scott Lundin"
       ],
       "Drums": [
         "Brandon Barrieau"
@@ -133,10 +133,10 @@
     {
       "person": "Scott Lundin",
       "previous": 1,
-      "proposed": 1,
-      "positions": "Bass Guitar",
+      "proposed": 2,
+      "positions": "Bass Guitar ×2",
       "positionsMap": {
-        "Bass Guitar": 1
+        "Bass Guitar": 2
       },
       "previousPositions": {
         "Bass Guitar": 1
@@ -158,11 +158,9 @@
     {
       "person": "Camden Cunningham",
       "previous": 2,
-      "proposed": 1,
-      "positions": "Bass Guitar",
-      "positionsMap": {
-        "Bass Guitar": 1
-      },
+      "proposed": 0,
+      "positions": "—",
+      "positionsMap": {},
       "previousPositions": {
         "Resource Download": 1,
         "Bass Guitar": 1
@@ -396,6 +394,14 @@
   ],
   "violations": [
     {
+      "severity": "attention",
+      "category": "Same-day commitment (review)",
+      "message": "Will Vaughan is scheduled on 2027-02-07 (Worship Leader) and also has GR | Forge (Band Lead | Acoustic) that day (5:45 PM–8:00 PM). It does not overlap the Greer morning service times, but it is a potential conflict to review before entering the schedule.",
+      "date": "2027-02-07",
+      "person": "Will Vaughan",
+      "position": "Worship Leader"
+    },
+    {
       "severity": "note",
       "category": "Weekly role",
       "message": "Todd Singletary has 4 assignments in February 2027; this is expected for the Host role.",
@@ -406,34 +412,6 @@
       "category": "Weekly role",
       "message": "Will Vaughan has 4 assignments in February 2027; this is expected for the default Worship Leader role.",
       "person": "Will Vaughan"
-    },
-    {
-      "severity": "note",
-      "category": "Other commitment same day",
-      "message": "Adam Satterfield also has GR | Forge (Keys) on 2027-02-07 at a non-overlapping time.",
-      "date": "2027-02-07",
-      "person": "Adam Satterfield"
-    },
-    {
-      "severity": "note",
-      "category": "Other commitment same day",
-      "message": "Will Vaughan also has GR | Forge (Band Lead | Acoustic) on 2027-02-07 at a non-overlapping time.",
-      "date": "2027-02-07",
-      "person": "Will Vaughan"
-    },
-    {
-      "severity": "note",
-      "category": "Other commitment same day",
-      "message": "Shelby Rice also has GR | 24Seven (Female Vocals) on 2027-02-21 at a non-overlapping time.",
-      "date": "2027-02-21",
-      "person": "Shelby Rice"
-    },
-    {
-      "severity": "note",
-      "category": "Other commitment same day",
-      "message": "Camden Cunningham also has GR | Forge (Band Lead | Acoustic) on 2027-02-28 at a non-overlapping time.",
-      "date": "2027-02-28",
-      "person": "Camden Cunningham"
     }
   ],
   "recommendation": {
@@ -441,19 +419,19 @@
     "points": [
       "The schedule is reasonably balanced. Nobody outside Will Vaughan and Todd Singletary is above 2 assignments, and everyone on the team is used at most twice.",
       "Serving too frequently: Will Vaughan leads 4 Sundays and Todd Singletary hosts 4 Sundays; both are expected weekly roles.",
-      "Room to serve more: Scott Lundin, Garrett DuBose, Camden Cunningham, Chris Davis, Brandon Barrieau, Tyler King, Keegan Davis, Tyler Poythress, Laura Lynn King, Adam Satterfield, Francies Snoap, Rachel Asire, Brittany Saunders, Catherine Peaden, Heather Nichols, Lindsey Sunde, Shelby Rice have 0–1 assignments this month.",
+      "Room to serve more: Camden Cunningham, Garrett DuBose, Chris Davis, Brandon Barrieau, Tyler King, Keegan Davis, Tyler Poythress, Laura Lynn King, Adam Satterfield, Francies Snoap, Rachel Asire, Brittany Saunders, Catherine Peaden, Heather Nichols, Lindsey Sunde, Shelby Rice have 0–1 assignments this month.",
       "Max Borden has 0 assignments; his blockout limits his availability this month.",
-      "No availability compromises: no confirmed blockout or actual commitment conflict is being ignored.",
-      "No changes are recommended before entering the schedule in Planning Center.",
+      "Availability compromises: 1 flagged item involve blockouts or other commitments. Review the exceptions above.",
+      "Before entering the schedule, review the 1 flagged item above.",
       "Enter the final schedule in Planning Center by hand. This tool is read-only and never writes to Planning Center."
     ]
   },
   "summary": {
     "critical": 0,
-    "attention": 0,
-    "notes": 6
+    "attention": 1,
+    "notes": 2
   },
-  "solverPenalty": 759,
+  "solverPenalty": 830.5,
   "context": {
     "prevWorkload": {
       "Tony White": 2,
