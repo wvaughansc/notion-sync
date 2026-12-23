@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T17:09:34.426Z",
+  "generatedAt": "2026-12-23T17:17:05.515Z",
   "church": "Greer Adult Worship",
   "month": "2027-01",
   "monthLabel": "January 2027",
@@ -99,7 +99,7 @@
         "Tony White"
       ],
       "Drums": [
-        "Tyler King"
+        "Brandon Barrieau"
       ],
       "Electric Guitar": [
         "Garrett DuBose"
@@ -124,13 +124,13 @@
         "Camden Cunningham"
       ],
       "Drums": [
-        "Brandon Barrieau"
+        "Tyler King"
       ],
       "Electric Guitar": [
         "Tyler Poythress"
       ],
       "Keys": [
-        "Laura Lynn King"
+        "Francies Snoap"
       ],
       "Strings": [],
       "Vocals": [
@@ -255,10 +255,10 @@
     {
       "person": "Laura Lynn King",
       "previous": 0,
-      "proposed": 2,
-      "positions": "Keys ×2",
+      "proposed": 1,
+      "positions": "Keys",
       "positionsMap": {
-        "Keys": 2
+        "Keys": 1
       },
       "previousPositions": {}
     },
@@ -277,10 +277,10 @@
     {
       "person": "Francies Snoap",
       "previous": 1,
-      "proposed": 1,
-      "positions": "Keys",
+      "proposed": 2,
+      "positions": "Keys ×2",
       "positionsMap": {
-        "Keys": 1
+        "Keys": 2
       },
       "previousPositions": {
         "Keys": 1
@@ -417,10 +417,18 @@
   "violations": [
     {
       "severity": "attention",
+      "category": "Unconfirmed commitment",
+      "message": "Brandon Barrieau is scheduled on 2027-01-24 (Drums) and has an unconfirmed GR | Forge commitment (Cajon). Confirm their availability before entering the schedule.",
+      "date": "2027-01-24",
+      "person": "Brandon Barrieau",
+      "position": "Drums"
+    },
+    {
+      "severity": "attention",
       "category": "Consecutive Sundays",
-      "message": "Tyler King is scheduled on consecutive Sundays: 2027-01-17 and 2027-01-24.",
+      "message": "Tyler King is scheduled on consecutive Sundays: 2027-01-31 and 2027-02-07 (across the February 2027 boundary; the next date is already in Planning Center).",
       "person": "Tyler King",
-      "date": "2027-01-24"
+      "date": "2027-02-07"
     },
     {
       "severity": "note",
@@ -440,19 +448,19 @@
     "points": [
       "The schedule is reasonably balanced. Nobody outside Will Vaughan and Todd Singletary is above 2 assignments, and everyone on the team is used at most twice.",
       "Serving too frequently: Will Vaughan leads 5 Sundays and Todd Singletary hosts 5 Sundays; both are expected weekly roles.",
-      "Room to serve more: Chris Davis, Scott Lundin, Keegan Davis, Adam Satterfield, Francies Snoap, Rachel Asire, Brittany Saunders, Jenn Davis, Shelby Rice have 0–1 assignments this month.",
+      "Room to serve more: Chris Davis, Scott Lundin, Keegan Davis, Laura Lynn King, Adam Satterfield, Rachel Asire, Brittany Saunders, Jenn Davis, Shelby Rice have 0–1 assignments this month.",
       "Max Borden has 0 assignments; his blockout limits his availability this month.",
-      "No availability compromises: no confirmed blockout or actual commitment conflict is being ignored.",
-      "Before entering the schedule, review the 1 flagged item above.",
+      "Availability compromises: 1 flagged item involves blockouts or other commitments. Review the exceptions above.",
+      "Before entering the schedule, review the 2 flagged items above.",
       "Enter the final schedule in Planning Center by hand. This tool is read-only and never writes to Planning Center."
     ]
   },
   "summary": {
     "critical": 0,
-    "attention": 1,
+    "attention": 2,
     "notes": 2
   },
-  "solverPenalty": 1191.5,
+  "solverPenalty": 1234,
   "context": {
     "prevWorkload": {
       "Tony White": 2,
@@ -1113,47 +1121,7 @@
               "overlaps": false
             }
           ],
-          "otherCommitments": [
-            {
-              "source": "Planning Center",
-              "status": "unconfirmed",
-              "serviceTypeName": "GR | Forge",
-              "position": "Cajon",
-              "teamName": "Band",
-              "times": [
-                {
-                  "startsAt": "2027-01-24T22:45:00.000Z",
-                  "endsAt": "2027-01-24T22:45:00.000Z",
-                  "timeType": "other",
-                  "name": "A/V Arrival Time"
-                },
-                {
-                  "startsAt": "2027-01-24T22:45:00.000Z",
-                  "endsAt": "2027-01-24T23:30:00.000Z",
-                  "timeType": "rehearsal",
-                  "name": "Worship Rehearsal"
-                },
-                {
-                  "startsAt": "2027-01-24T22:45:00.000Z",
-                  "endsAt": "2027-01-24T22:45:00.000Z",
-                  "timeType": "other",
-                  "name": "Program Team Arrival Time"
-                },
-                {
-                  "startsAt": "2027-01-24T23:00:00.000Z",
-                  "endsAt": "2027-01-24T23:00:00.000Z",
-                  "timeType": "other",
-                  "name": "Connect Team Arrival Time"
-                },
-                {
-                  "startsAt": "2027-01-24T23:30:00.000Z",
-                  "endsAt": "2027-01-25T01:00:00.000Z",
-                  "timeType": "service",
-                  "name": ""
-                }
-              ]
-            }
-          ]
+          "otherCommitments": []
         },
         "2027-01-31": {
           "confirmedBlockouts": [],
@@ -1296,41 +1264,7 @@
               "overlaps": false
             }
           ],
-          "otherCommitments": [
-            {
-              "source": "Planning Center",
-              "status": "unconfirmed",
-              "serviceTypeName": "GR | Fusion",
-              "position": "Band Lead | Keys",
-              "teamName": "Vocals",
-              "times": [
-                {
-                  "startsAt": "2027-01-10T21:15:00.000Z",
-                  "endsAt": "2027-01-10T22:00:00.000Z",
-                  "timeType": "rehearsal",
-                  "name": "Worship Rehearsal"
-                },
-                {
-                  "startsAt": "2027-01-10T21:15:00.000Z",
-                  "endsAt": "2027-01-10T22:00:00.000Z",
-                  "timeType": "other",
-                  "name": "Program Team Arrival Time"
-                },
-                {
-                  "startsAt": "2027-01-10T21:25:00.000Z",
-                  "endsAt": "2027-01-10T21:25:00.000Z",
-                  "timeType": "other",
-                  "name": "Connect Team Arrival Time"
-                },
-                {
-                  "startsAt": "2027-01-10T22:00:00.000Z",
-                  "endsAt": "2027-01-10T23:15:00.000Z",
-                  "timeType": "service",
-                  "name": ""
-                }
-              ]
-            }
-          ]
+          "otherCommitments": []
         },
         "2027-01-17": {
           "confirmedBlockouts": [],
@@ -1373,41 +1307,7 @@
               "overlaps": false
             }
           ],
-          "otherCommitments": [
-            {
-              "source": "Planning Center",
-              "status": "unconfirmed",
-              "serviceTypeName": "GR | Fusion",
-              "position": "Band Lead | Keys",
-              "teamName": "Vocals",
-              "times": [
-                {
-                  "startsAt": "2027-01-17T21:15:00.000Z",
-                  "endsAt": "2027-01-17T22:00:00.000Z",
-                  "timeType": "rehearsal",
-                  "name": "Worship Rehearsal"
-                },
-                {
-                  "startsAt": "2027-01-17T21:15:00.000Z",
-                  "endsAt": "2027-01-17T22:00:00.000Z",
-                  "timeType": "other",
-                  "name": "Program Team Arrival Time"
-                },
-                {
-                  "startsAt": "2027-01-17T21:25:00.000Z",
-                  "endsAt": "2027-01-17T21:25:00.000Z",
-                  "timeType": "other",
-                  "name": "Connect Team Arrival Time"
-                },
-                {
-                  "startsAt": "2027-01-17T22:00:00.000Z",
-                  "endsAt": "2027-01-17T23:15:00.000Z",
-                  "timeType": "service",
-                  "name": ""
-                }
-              ]
-            }
-          ]
+          "otherCommitments": []
         },
         "2027-01-24": {
           "confirmedBlockouts": [],
@@ -1458,41 +1358,7 @@
               "overlaps": false
             }
           ],
-          "otherCommitments": [
-            {
-              "source": "Planning Center",
-              "status": "unconfirmed",
-              "serviceTypeName": "GR | Fusion",
-              "position": "Band Lead | Keys",
-              "teamName": "Vocals",
-              "times": [
-                {
-                  "startsAt": "2027-01-31T21:15:00.000Z",
-                  "endsAt": "2027-01-31T22:00:00.000Z",
-                  "timeType": "rehearsal",
-                  "name": "Worship Rehearsal"
-                },
-                {
-                  "startsAt": "2027-01-31T21:15:00.000Z",
-                  "endsAt": "2027-01-31T22:00:00.000Z",
-                  "timeType": "other",
-                  "name": "Program Team Arrival Time"
-                },
-                {
-                  "startsAt": "2027-01-31T21:25:00.000Z",
-                  "endsAt": "2027-01-31T21:25:00.000Z",
-                  "timeType": "other",
-                  "name": "Connect Team Arrival Time"
-                },
-                {
-                  "startsAt": "2027-01-31T22:00:00.000Z",
-                  "endsAt": "2027-01-31T23:15:00.000Z",
-                  "timeType": "service",
-                  "name": ""
-                }
-              ]
-            }
-          ]
+          "otherCommitments": []
         }
       },
       "Tyler Poythress": {
@@ -1905,47 +1771,7 @@
               "overlaps": false
             }
           ],
-          "otherCommitments": [
-            {
-              "source": "Planning Center",
-              "status": "unconfirmed",
-              "serviceTypeName": "GR | 24Seven",
-              "position": "Female Vocals",
-              "teamName": "Vocals",
-              "times": [
-                {
-                  "startsAt": "2027-01-10T20:55:00.000Z",
-                  "endsAt": "2027-01-10T20:55:00.000Z",
-                  "timeType": "other",
-                  "name": "A/V Arrival Time"
-                },
-                {
-                  "startsAt": "2027-01-10T21:15:00.000Z",
-                  "endsAt": "2027-01-10T21:40:00.000Z",
-                  "timeType": "rehearsal",
-                  "name": "Worship Rehearsal"
-                },
-                {
-                  "startsAt": "2027-01-10T21:15:00.000Z",
-                  "endsAt": "2027-01-10T21:15:00.000Z",
-                  "timeType": "other",
-                  "name": "Program Team Arrival Time"
-                },
-                {
-                  "startsAt": "2027-01-10T21:25:00.000Z",
-                  "endsAt": "2027-01-10T21:25:00.000Z",
-                  "timeType": "other",
-                  "name": "Connect Team Arrival"
-                },
-                {
-                  "startsAt": "2027-01-10T22:00:00.000Z",
-                  "endsAt": "2027-01-10T23:15:00.000Z",
-                  "timeType": "service",
-                  "name": ""
-                }
-              ]
-            }
-          ]
+          "otherCommitments": []
         },
         "2027-01-17": {
           "confirmedBlockouts": [],
