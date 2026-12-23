@@ -1,66 +1,40 @@
 {
-  "generatedAt": "2026-12-23T17:33:49.136Z",
+  "generatedAt": "2026-12-23T17:41:41.195Z",
   "church": "Greer Adult Worship",
-  "month": "2027-01",
-  "monthLabel": "January 2027",
-  "prevMonth": "2026-12",
-  "prevMonthLabel": "December 2026",
-  "nextMonth": "2027-02",
-  "nextMonthLabel": "February 2027",
+  "month": "2027-02",
+  "monthLabel": "February 2027",
+  "prevMonth": "2027-01",
+  "prevMonthLabel": "January 2027",
+  "nextMonth": "2027-03",
+  "nextMonthLabel": "March 2027",
   "serviceType": {
     "id": "1620967",
     "name": "Greer 9am & 11am Service"
   },
   "sundays": [
-    "2027-01-03",
-    "2027-01-10",
-    "2027-01-17",
-    "2027-01-24",
-    "2027-01-31"
+    "2027-02-07",
+    "2027-02-14",
+    "2027-02-21",
+    "2027-02-28"
   ],
   "schedule": {
-    "2027-01-03": {
+    "2027-02-07": {
       "Bass Guitar": [
-        "Scott Lundin"
+        "Tony White"
       ],
       "Drums": [
         "Keegan Davis"
       ],
       "Electric Guitar": [
-        "Tyler Poythress"
-      ],
-      "Keys": [
-        "Laura Lynn King"
-      ],
-      "Strings": [],
-      "Vocals": [
-        "Catherine Peaden",
-        "Hannah Williams"
-      ],
-      "Worship Leader": [
-        "Will Vaughan"
-      ],
-      "Host": [
-        "Todd Singletary"
-      ]
-    },
-    "2027-01-10": {
-      "Bass Guitar": [
-        "Tony White"
-      ],
-      "Drums": [
-        "Brandon Barrieau"
-      ],
-      "Electric Guitar": [
         "Garrett DuBose"
       ],
       "Keys": [
-        "Rachel Asire"
+        "Francies Snoap"
       ],
       "Strings": [],
       "Vocals": [
-        "Lindsey Sunde",
-        "Heather Nichols"
+        "Hannah Williams",
+        "Jenn Davis"
       ],
       "Worship Leader": [
         "Will Vaughan"
@@ -69,22 +43,22 @@
         "Todd Singletary"
       ]
     },
-    "2027-01-17": {
+    "2027-02-14": {
       "Bass Guitar": [
-        "Camden Cunningham"
+        "Scott Lundin"
       ],
       "Drums": [
         "Tyler King"
       ],
       "Electric Guitar": [],
       "Keys": [
-        "Francies Snoap"
+        "Adam Satterfield"
       ],
       "Strings": [
         "Brittany Saunders"
       ],
       "Vocals": [
-        "Jenn Davis",
+        "Lindsey Sunde",
         "Shelby Rice"
       ],
       "Worship Leader": [
@@ -94,23 +68,23 @@
         "Todd Singletary"
       ]
     },
-    "2027-01-24": {
+    "2027-02-21": {
       "Bass Guitar": [
         "Tony White"
       ],
       "Drums": [
-        "Brandon Barrieau"
+        "Chris Davis"
       ],
       "Electric Guitar": [
-        "Garrett DuBose"
+        "Tyler Poythress"
       ],
       "Keys": [
-        "Adam Satterfield"
+        "Rachel Asire"
       ],
       "Strings": [],
       "Vocals": [
-        "Lindsey Sunde",
-        "Catherine Peaden"
+        "Catherine Peaden",
+        "Heather Nichols"
       ],
       "Worship Leader": [
         "Will Vaughan"
@@ -119,23 +93,23 @@
         "Todd Singletary"
       ]
     },
-    "2027-01-31": {
+    "2027-02-28": {
       "Bass Guitar": [
-        "Camden Cunningham"
+        "Scott Lundin"
       ],
       "Drums": [
-        "Tyler King"
+        "Brandon Barrieau"
       ],
       "Electric Guitar": [
-        "Tyler Poythress"
+        "Garrett DuBose"
       ],
       "Keys": [
-        "Francies Snoap"
+        "Laura Lynn King"
       ],
       "Strings": [],
       "Vocals": [
         "Hannah Williams",
-        "Heather Nichols"
+        "Jenn Davis"
       ],
       "Worship Leader": [
         "Will Vaughan"
@@ -161,10 +135,10 @@
     {
       "person": "Scott Lundin",
       "previous": 1,
-      "proposed": 1,
-      "positions": "Bass Guitar",
+      "proposed": 2,
+      "positions": "Bass Guitar ×2",
       "positionsMap": {
-        "Bass Guitar": 1
+        "Bass Guitar": 2
       },
       "previousPositions": {
         "Bass Guitar": 1
@@ -179,52 +153,52 @@
         "Electric Guitar": 2
       },
       "previousPositions": {
-        "Bass Guitar": 1,
-        "Electric Guitar": 1
+        "Electric Guitar": 1,
+        "Bass Guitar": 1
       }
     },
     {
       "person": "Camden Cunningham",
-      "previous": 3,
-      "proposed": 2,
-      "positions": "Bass Guitar ×2",
-      "positionsMap": {
-        "Bass Guitar": 2
-      },
+      "previous": 2,
+      "proposed": 0,
+      "positions": "—",
+      "positionsMap": {},
       "previousPositions": {
-        "Resource Download": 2,
-        "Slides": 1
+        "Resource Download": 1,
+        "Bass Guitar": 1
       }
     },
     {
       "person": "Chris Davis",
+      "previous": 2,
+      "proposed": 1,
+      "positions": "Drums",
+      "positionsMap": {
+        "Drums": 1
+      },
+      "previousPositions": {
+        "Drums": 2
+      }
+    },
+    {
+      "person": "Brandon Barrieau",
       "previous": 1,
-      "proposed": 0,
-      "positions": "—",
-      "positionsMap": {},
+      "proposed": 1,
+      "positions": "Drums",
+      "positionsMap": {
+        "Drums": 1
+      },
       "previousPositions": {
         "Drums": 1
       }
     },
     {
-      "person": "Brandon Barrieau",
-      "previous": 2,
-      "proposed": 2,
-      "positions": "Drums ×2",
-      "positionsMap": {
-        "Drums": 2
-      },
-      "previousPositions": {
-        "Drums": 2
-      }
-    },
-    {
       "person": "Tyler King",
       "previous": 1,
-      "proposed": 2,
-      "positions": "Drums ×2",
+      "proposed": 1,
+      "positions": "Drums",
       "positionsMap": {
-        "Drums": 2
+        "Drums": 1
       },
       "previousPositions": {
         "Drums": 1
@@ -232,38 +206,30 @@
     },
     {
       "person": "Keegan Davis",
-      "previous": 0,
+      "previous": 1,
       "proposed": 1,
       "positions": "Drums",
       "positionsMap": {
         "Drums": 1
       },
-      "previousPositions": {}
+      "previousPositions": {
+        "Drums": 1
+      }
     },
     {
       "person": "Tyler Poythress",
-      "previous": 1,
-      "proposed": 2,
-      "positions": "Electric Guitar ×2",
+      "previous": 2,
+      "proposed": 1,
+      "positions": "Electric Guitar",
       "positionsMap": {
-        "Electric Guitar": 2
+        "Electric Guitar": 1
       },
       "previousPositions": {
-        "Electric Guitar": 1
+        "Electric Guitar": 2
       }
     },
     {
       "person": "Laura Lynn King",
-      "previous": 0,
-      "proposed": 1,
-      "positions": "Keys",
-      "positionsMap": {
-        "Keys": 1
-      },
-      "previousPositions": {}
-    },
-    {
-      "person": "Adam Satterfield",
       "previous": 2,
       "proposed": 1,
       "positions": "Keys",
@@ -275,12 +241,24 @@
       }
     },
     {
+      "person": "Adam Satterfield",
+      "previous": 1,
+      "proposed": 1,
+      "positions": "Keys",
+      "positionsMap": {
+        "Keys": 1
+      },
+      "previousPositions": {
+        "Keys": 1
+      }
+    },
+    {
       "person": "Francies Snoap",
       "previous": 1,
-      "proposed": 2,
-      "positions": "Keys ×2",
+      "proposed": 1,
+      "positions": "Keys",
       "positionsMap": {
-        "Keys": 2
+        "Keys": 1
       },
       "previousPositions": {
         "Keys": 1
@@ -300,26 +278,26 @@
     },
     {
       "person": "Brittany Saunders",
-      "previous": 1,
+      "previous": 2,
       "proposed": 1,
       "positions": "Strings",
       "positionsMap": {
         "Strings": 1
       },
       "previousPositions": {
-        "Strings": 1
+        "Strings": 2
       }
     },
     {
       "person": "Catherine Peaden",
-      "previous": 1,
-      "proposed": 2,
-      "positions": "Vocals ×2",
+      "previous": 2,
+      "proposed": 1,
+      "positions": "Vocals",
       "positionsMap": {
-        "Vocals": 2
+        "Vocals": 1
       },
       "previousPositions": {
-        "Vocals": 1
+        "Vocals": 2
       }
     },
     {
@@ -336,23 +314,23 @@
     },
     {
       "person": "Heather Nichols",
-      "previous": 1,
-      "proposed": 2,
-      "positions": "Vocals ×2",
+      "previous": 2,
+      "proposed": 1,
+      "positions": "Vocals",
       "positionsMap": {
-        "Vocals": 2
+        "Vocals": 1
       },
       "previousPositions": {
-        "Vocals": 1
+        "Vocals": 2
       }
     },
     {
       "person": "Jenn Davis",
       "previous": 1,
-      "proposed": 1,
-      "positions": "Vocals",
+      "proposed": 2,
+      "positions": "Vocals ×2",
       "positionsMap": {
-        "Vocals": 1
+        "Vocals": 2
       },
       "previousPositions": {
         "Vocals": 1
@@ -360,16 +338,6 @@
     },
     {
       "person": "Lindsey Sunde",
-      "previous": 0,
-      "proposed": 2,
-      "positions": "Vocals ×2",
-      "positionsMap": {
-        "Vocals": 2
-      },
-      "previousPositions": {}
-    },
-    {
-      "person": "Shelby Rice",
       "previous": 1,
       "proposed": 1,
       "positions": "Vocals",
@@ -381,15 +349,27 @@
       }
     },
     {
-      "person": "Will Vaughan",
-      "previous": 5,
-      "proposed": 5,
-      "positions": "Worship Leader ×5",
+      "person": "Shelby Rice",
+      "previous": 2,
+      "proposed": 1,
+      "positions": "Vocals",
       "positionsMap": {
-        "Worship Leader": 5
+        "Vocals": 1
       },
       "previousPositions": {
-        "Worship Leader": 4,
+        "Vocals": 2
+      }
+    },
+    {
+      "person": "Will Vaughan",
+      "previous": 6,
+      "proposed": 4,
+      "positions": "Worship Leader ×4",
+      "positionsMap": {
+        "Worship Leader": 4
+      },
+      "previousPositions": {
+        "Worship Leader": 5,
         "Resource Download": 1
       }
     },
@@ -403,43 +383,36 @@
     },
     {
       "person": "Todd Singletary",
-      "previous": 4,
-      "proposed": 5,
-      "positions": "Host ×5",
+      "previous": 5,
+      "proposed": 4,
+      "positions": "Host ×4",
       "positionsMap": {
-        "Host": 5
+        "Host": 4
       },
       "previousPositions": {
-        "Host": 4
+        "Host": 5
       }
     }
   ],
   "violations": [
     {
       "severity": "attention",
-      "category": "Unconfirmed commitment",
-      "message": "Brandon Barrieau is scheduled on 2027-01-24 (Drums) and has an unconfirmed GR | Forge commitment (Cajon). Confirm their availability before entering the schedule.",
-      "date": "2027-01-24",
-      "person": "Brandon Barrieau",
-      "position": "Drums"
-    },
-    {
-      "severity": "attention",
-      "category": "Consecutive Sundays",
-      "message": "Tyler King is scheduled on consecutive Sundays: 2027-01-31 and 2027-02-07 (across the February 2027 boundary; the next date is already in Planning Center).",
-      "person": "Tyler King",
-      "date": "2027-02-07"
+      "category": "Same-day commitment (review)",
+      "message": "Will Vaughan is scheduled on 2027-02-07 (Worship Leader) and also has GR | Forge (Band Lead | Acoustic) that day (5:45 PM–8:00 PM). It does not overlap the Greer morning service times, but it is a potential conflict to review before entering the schedule.",
+      "date": "2027-02-07",
+      "person": "Will Vaughan",
+      "position": "Worship Leader"
     },
     {
       "severity": "note",
       "category": "Weekly role",
-      "message": "Todd Singletary has 5 assignments in January 2027; this is expected for the Host role.",
+      "message": "Todd Singletary has 4 assignments in February 2027; this is expected for the Host role.",
       "person": "Todd Singletary"
     },
     {
       "severity": "note",
       "category": "Weekly role",
-      "message": "Will Vaughan has 5 assignments in January 2027; this is expected for the default Worship Leader role.",
+      "message": "Will Vaughan has 4 assignments in February 2027; this is expected for the default Worship Leader role.",
       "person": "Will Vaughan"
     }
   ],
@@ -447,45 +420,45 @@
     "balanced": true,
     "points": [
       "The schedule is reasonably balanced. Nobody outside Will Vaughan and Todd Singletary is above 2 assignments, and everyone on the team is used at most twice.",
-      "Serving too frequently: Will Vaughan leads 5 Sundays and Todd Singletary hosts 5 Sundays; both are expected weekly roles.",
-      "Room to serve more: Chris Davis, Scott Lundin, Keegan Davis, Laura Lynn King, Adam Satterfield, Rachel Asire, Brittany Saunders, Jenn Davis, Shelby Rice have 0–1 assignments this month.",
+      "Serving too frequently: Will Vaughan leads 4 Sundays and Todd Singletary hosts 4 Sundays; both are expected weekly roles.",
+      "Room to serve more: Camden Cunningham, Chris Davis, Brandon Barrieau, Tyler King, Keegan Davis, Tyler Poythress, Laura Lynn King, Adam Satterfield, Francies Snoap, Rachel Asire, Brittany Saunders, Catherine Peaden, Heather Nichols, Lindsey Sunde, Shelby Rice have 0–1 assignments this month.",
       "Max Borden has 0 assignments; his blockout limits his availability this month.",
       "Availability compromises: 1 flagged item involves blockouts or other commitments. Review the exceptions above.",
-      "Before entering the schedule, review the 2 flagged items above.",
+      "Before entering the schedule, review the 1 flagged item above.",
       "Enter the final schedule in Planning Center by hand. This tool is read-only and never writes to Planning Center."
     ]
   },
   "summary": {
     "critical": 0,
-    "attention": 2,
+    "attention": 1,
     "notes": 2
   },
-  "solverPenalty": 1234,
+  "solverPenalty": 787.5,
   "context": {
     "prevWorkload": {
       "Tony White": 2,
       "Scott Lundin": 1,
       "Garrett DuBose": 2,
-      "Camden Cunningham": 3,
-      "Chris Davis": 1,
-      "Brandon Barrieau": 2,
+      "Camden Cunningham": 2,
+      "Chris Davis": 2,
+      "Brandon Barrieau": 1,
       "Tyler King": 1,
-      "Keegan Davis": 0,
-      "Tyler Poythress": 1,
-      "Laura Lynn King": 0,
-      "Adam Satterfield": 2,
+      "Keegan Davis": 1,
+      "Tyler Poythress": 2,
+      "Laura Lynn King": 2,
+      "Adam Satterfield": 1,
       "Francies Snoap": 1,
       "Rachel Asire": 1,
-      "Brittany Saunders": 1,
-      "Catherine Peaden": 1,
+      "Brittany Saunders": 2,
+      "Catherine Peaden": 2,
       "Hannah Williams": 1,
-      "Heather Nichols": 1,
+      "Heather Nichols": 2,
       "Jenn Davis": 1,
-      "Lindsey Sunde": 0,
-      "Shelby Rice": 1,
-      "Will Vaughan": 5,
+      "Lindsey Sunde": 1,
+      "Shelby Rice": 2,
+      "Will Vaughan": 6,
       "Max Borden": 0,
-      "Todd Singletary": 4
+      "Todd Singletary": 5
     },
     "prevPositions": {
       "Tony White": {
@@ -495,29 +468,33 @@
         "Bass Guitar": 1
       },
       "Garrett DuBose": {
-        "Bass Guitar": 1,
-        "Electric Guitar": 1
+        "Electric Guitar": 1,
+        "Bass Guitar": 1
       },
       "Camden Cunningham": {
-        "Resource Download": 2,
-        "Slides": 1
+        "Resource Download": 1,
+        "Bass Guitar": 1
       },
       "Chris Davis": {
-        "Drums": 1
+        "Drums": 2
       },
       "Brandon Barrieau": {
-        "Drums": 2
+        "Drums": 1
       },
       "Tyler King": {
         "Drums": 1
       },
-      "Keegan Davis": {},
-      "Tyler Poythress": {
-        "Electric Guitar": 1
+      "Keegan Davis": {
+        "Drums": 1
       },
-      "Laura Lynn King": {},
-      "Adam Satterfield": {
+      "Tyler Poythress": {
+        "Electric Guitar": 2
+      },
+      "Laura Lynn King": {
         "Keys": 2
+      },
+      "Adam Satterfield": {
+        "Keys": 1
       },
       "Francies Snoap": {
         "Keys": 1
@@ -526,56 +503,50 @@
         "Keys": 1
       },
       "Brittany Saunders": {
-        "Strings": 1
+        "Strings": 2
       },
       "Catherine Peaden": {
-        "Vocals": 1
+        "Vocals": 2
       },
       "Hannah Williams": {
         "Vocals": 1
       },
       "Heather Nichols": {
-        "Vocals": 1
+        "Vocals": 2
       },
       "Jenn Davis": {
         "Vocals": 1
       },
-      "Lindsey Sunde": {},
-      "Shelby Rice": {
+      "Lindsey Sunde": {
         "Vocals": 1
       },
+      "Shelby Rice": {
+        "Vocals": 2
+      },
       "Will Vaughan": {
-        "Worship Leader": 4,
+        "Worship Leader": 5,
         "Resource Download": 1
       },
       "Max Borden": {},
       "Todd Singletary": {
-        "Host": 4
+        "Host": 5
       }
     },
-    "prevLastSunday": "2026-12-27",
+    "prevLastSunday": "2027-01-31",
     "prevLastSundayPeople": [
       "Will Vaughan",
-      "Todd Singletary",
-      "Brandon Barrieau",
-      "Tony White",
-      "Adam Satterfield",
-      "Shelby Rice"
+      "Camden Cunningham",
+      "Chris Davis",
+      "Laura Lynn King",
+      "Brittany Saunders",
+      "Shelby Rice",
+      "Todd Singletary"
     ],
-    "nextFirstSunday": "2027-02-07",
-    "nextFirstSundayPeople": [
-      "Will Vaughan",
-      "Todd Singletary",
-      "Tony White",
-      "Tyler King",
-      "Garrett DuBose",
-      "Rachel Asire",
-      "Jenn Davis",
-      "Lindsey Sunde"
-    ],
+    "nextFirstSunday": "2027-03-07",
+    "nextFirstSundayPeople": [],
     "availability": {
       "Tony White": {
-        "2027-01-03": {
+        "2027-02-07": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -583,7 +554,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-10": {
+        "2027-02-14": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -591,7 +562,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-17": {
+        "2027-02-21": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -599,15 +570,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-24": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-31": {
+        "2027-02-28": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -617,7 +580,7 @@
         }
       },
       "Scott Lundin": {
-        "2027-01-03": {
+        "2027-02-07": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -625,7 +588,15 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-10": {
+        "2027-02-14": {
+          "confirmedBlockouts": [],
+          "unconfirmedBlockouts": [],
+          "actualConflicts": [],
+          "potentialConflicts": [],
+          "unconfirmedCommitments": [],
+          "otherCommitments": []
+        },
+        "2027-02-21": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -640,32 +611,32 @@
               "teamName": "Vocals",
               "times": [
                 {
-                  "startsAt": "2027-01-10T22:45:00.000Z",
-                  "endsAt": "2027-01-10T22:45:00.000Z",
+                  "startsAt": "2027-02-21T22:45:00.000Z",
+                  "endsAt": "2027-02-21T22:45:00.000Z",
                   "timeType": "other",
                   "name": "A/V Arrival Time"
                 },
                 {
-                  "startsAt": "2027-01-10T22:45:00.000Z",
-                  "endsAt": "2027-01-10T23:30:00.000Z",
+                  "startsAt": "2027-02-21T22:45:00.000Z",
+                  "endsAt": "2027-02-21T23:30:00.000Z",
                   "timeType": "rehearsal",
                   "name": "Worship Rehearsal"
                 },
                 {
-                  "startsAt": "2027-01-10T22:45:00.000Z",
-                  "endsAt": "2027-01-10T22:45:00.000Z",
+                  "startsAt": "2027-02-21T22:45:00.000Z",
+                  "endsAt": "2027-02-21T22:45:00.000Z",
                   "timeType": "other",
                   "name": "Program Team Arrival Time"
                 },
                 {
-                  "startsAt": "2027-01-10T23:00:00.000Z",
-                  "endsAt": "2027-01-10T23:00:00.000Z",
+                  "startsAt": "2027-02-21T23:00:00.000Z",
+                  "endsAt": "2027-02-21T23:00:00.000Z",
                   "timeType": "other",
                   "name": "Connect Team Arrival Time"
                 },
                 {
-                  "startsAt": "2027-01-10T23:30:00.000Z",
-                  "endsAt": "2027-01-11T01:00:00.000Z",
+                  "startsAt": "2027-02-21T23:30:00.000Z",
+                  "endsAt": "2027-02-22T01:00:00.000Z",
                   "timeType": "service",
                   "name": ""
                 }
@@ -673,73 +644,17 @@
             }
           ]
         },
-        "2027-01-17": {
+        "2027-02-28": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
           "potentialConflicts": [],
           "unconfirmedCommitments": [],
           "otherCommitments": []
-        },
-        "2027-01-24": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-31": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": [
-            {
-              "source": "Planning Center",
-              "status": "confirmed",
-              "serviceTypeName": "GR | Forge",
-              "position": "Band Lead | Acoustic",
-              "teamName": "Vocals",
-              "times": [
-                {
-                  "startsAt": "2027-01-31T22:45:00.000Z",
-                  "endsAt": "2027-01-31T22:45:00.000Z",
-                  "timeType": "other",
-                  "name": "A/V Arrival Time"
-                },
-                {
-                  "startsAt": "2027-01-31T22:45:00.000Z",
-                  "endsAt": "2027-01-31T23:30:00.000Z",
-                  "timeType": "rehearsal",
-                  "name": "Worship Rehearsal"
-                },
-                {
-                  "startsAt": "2027-01-31T22:45:00.000Z",
-                  "endsAt": "2027-01-31T22:45:00.000Z",
-                  "timeType": "other",
-                  "name": "Program Team Arrival Time"
-                },
-                {
-                  "startsAt": "2027-01-31T23:00:00.000Z",
-                  "endsAt": "2027-01-31T23:00:00.000Z",
-                  "timeType": "other",
-                  "name": "Connect Team Arrival Time"
-                },
-                {
-                  "startsAt": "2027-01-31T23:30:00.000Z",
-                  "endsAt": "2027-02-01T01:00:00.000Z",
-                  "timeType": "service",
-                  "name": ""
-                }
-              ]
-            }
-          ]
         }
       },
       "Garrett DuBose": {
-        "2027-01-03": {
+        "2027-02-07": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -747,7 +662,22 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-10": {
+        "2027-02-14": {
+          "confirmedBlockouts": [
+            {
+              "source": "Planning Center",
+              "reason": "Feb 14, 2027",
+              "start": "2027-02-14T05:00:00.000Z",
+              "end": "2027-02-15T04:59:59.000Z"
+            }
+          ],
+          "unconfirmedBlockouts": [],
+          "actualConflicts": [],
+          "potentialConflicts": [],
+          "unconfirmedCommitments": [],
+          "otherCommitments": []
+        },
+        "2027-02-21": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -755,23 +685,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-17": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-24": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-31": {
+        "2027-02-28": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -781,7 +695,7 @@
         }
       },
       "Camden Cunningham": {
-        "2027-01-03": {
+        "2027-02-07": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -789,7 +703,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-10": {
+        "2027-02-14": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -797,7 +711,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-17": {
+        "2027-02-21": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -805,7 +719,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-24": {
+        "2027-02-28": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -820,261 +734,105 @@
               "teamName": "Vocals",
               "times": [
                 {
-                  "startsAt": "2027-01-24T22:45:00.000Z",
-                  "endsAt": "2027-01-24T22:45:00.000Z",
+                  "startsAt": "2027-02-28T22:45:00.000Z",
+                  "endsAt": "2027-02-28T22:45:00.000Z",
                   "timeType": "other",
                   "name": "A/V Arrival Time"
                 },
                 {
-                  "startsAt": "2027-01-24T22:45:00.000Z",
-                  "endsAt": "2027-01-24T23:30:00.000Z",
+                  "startsAt": "2027-02-28T22:45:00.000Z",
+                  "endsAt": "2027-02-28T23:30:00.000Z",
                   "timeType": "rehearsal",
                   "name": "Worship Rehearsal"
                 },
                 {
-                  "startsAt": "2027-01-24T22:45:00.000Z",
-                  "endsAt": "2027-01-24T22:45:00.000Z",
+                  "startsAt": "2027-02-28T22:45:00.000Z",
+                  "endsAt": "2027-02-28T22:45:00.000Z",
                   "timeType": "other",
                   "name": "Program Team Arrival Time"
                 },
                 {
-                  "startsAt": "2027-01-24T23:00:00.000Z",
-                  "endsAt": "2027-01-24T23:00:00.000Z",
+                  "startsAt": "2027-02-28T23:00:00.000Z",
+                  "endsAt": "2027-02-28T23:00:00.000Z",
                   "timeType": "other",
                   "name": "Connect Team Arrival Time"
                 },
                 {
-                  "startsAt": "2027-01-24T23:30:00.000Z",
-                  "endsAt": "2027-01-25T01:00:00.000Z",
+                  "startsAt": "2027-02-28T23:30:00.000Z",
+                  "endsAt": "2027-03-01T01:00:00.000Z",
                   "timeType": "service",
                   "name": ""
                 }
               ]
             }
           ]
+        }
+      },
+      "Chris Davis": {
+        "2027-02-07": {
+          "confirmedBlockouts": [],
+          "unconfirmedBlockouts": [],
+          "actualConflicts": [],
+          "potentialConflicts": [],
+          "unconfirmedCommitments": [
+            {
+              "source": "Planning Center",
+              "status": "unconfirmed",
+              "serviceTypeName": "GCK 9AM",
+              "position": "Teacher",
+              "teamName": "Hedgehogs (2K C)",
+              "times": [
+                {
+                  "startsAt": "2027-02-07T13:15:00.000Z",
+                  "endsAt": "2027-02-07T13:15:00.000Z",
+                  "timeType": "other",
+                  "name": "Opening Arrival"
+                },
+                {
+                  "startsAt": "2027-02-07T13:30:00.000Z",
+                  "endsAt": "2027-02-07T13:30:00.000Z",
+                  "timeType": "other",
+                  "name": "Arrival Time"
+                },
+                {
+                  "startsAt": "2027-02-07T14:00:00.000Z",
+                  "endsAt": "2027-02-07T15:30:00.000Z",
+                  "timeType": "service",
+                  "name": ""
+                }
+              ],
+              "overlaps": true
+            }
+          ],
+          "otherCommitments": []
         },
-        "2027-01-31": {
+        "2027-02-14": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
           "potentialConflicts": [],
           "unconfirmedCommitments": [],
           "otherCommitments": []
-        }
-      },
-      "Chris Davis": {
-        "2027-01-03": {
+        },
+        "2027-02-21": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
           "potentialConflicts": [],
-          "unconfirmedCommitments": [
-            {
-              "source": "Planning Center",
-              "status": "unconfirmed",
-              "serviceTypeName": "GCK 9AM",
-              "position": "Teacher",
-              "teamName": "Hedgehogs (2K C)",
-              "times": [
-                {
-                  "startsAt": "2027-01-03T13:15:00.000Z",
-                  "endsAt": "2027-01-03T13:15:00.000Z",
-                  "timeType": "other",
-                  "name": "Opening Arrival"
-                },
-                {
-                  "startsAt": "2027-01-03T13:30:00.000Z",
-                  "endsAt": "2027-01-03T13:30:00.000Z",
-                  "timeType": "other",
-                  "name": "Arrival Time"
-                },
-                {
-                  "startsAt": "2027-01-03T14:00:00.000Z",
-                  "endsAt": "2027-01-03T15:30:00.000Z",
-                  "timeType": "service",
-                  "name": ""
-                }
-              ],
-              "overlaps": true
-            }
-          ],
+          "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-10": {
+        "2027-02-28": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
           "potentialConflicts": [],
-          "unconfirmedCommitments": [
-            {
-              "source": "Planning Center",
-              "status": "unconfirmed",
-              "serviceTypeName": "GCK 9AM",
-              "position": "Teacher",
-              "teamName": "Hedgehogs (2K C)",
-              "times": [
-                {
-                  "startsAt": "2027-01-10T13:15:00.000Z",
-                  "endsAt": "2027-01-10T13:15:00.000Z",
-                  "timeType": "other",
-                  "name": "Opening Arrival"
-                },
-                {
-                  "startsAt": "2027-01-10T13:30:00.000Z",
-                  "endsAt": "2027-01-10T13:30:00.000Z",
-                  "timeType": "other",
-                  "name": "Arrival Time"
-                },
-                {
-                  "startsAt": "2027-01-10T14:00:00.000Z",
-                  "endsAt": "2027-01-10T15:30:00.000Z",
-                  "timeType": "service",
-                  "name": ""
-                }
-              ],
-              "overlaps": true
-            }
-          ],
-          "otherCommitments": []
-        },
-        "2027-01-17": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [
-            {
-              "source": "Planning Center",
-              "status": "unconfirmed",
-              "serviceTypeName": "GCK 9AM",
-              "position": "Teacher",
-              "teamName": "Hedgehogs (2K C)",
-              "times": [
-                {
-                  "startsAt": "2027-01-17T13:15:00.000Z",
-                  "endsAt": "2027-01-17T13:15:00.000Z",
-                  "timeType": "other",
-                  "name": "Opening Arrival"
-                },
-                {
-                  "startsAt": "2027-01-17T13:30:00.000Z",
-                  "endsAt": "2027-01-17T13:30:00.000Z",
-                  "timeType": "other",
-                  "name": "Arrival Time"
-                },
-                {
-                  "startsAt": "2027-01-17T14:00:00.000Z",
-                  "endsAt": "2027-01-17T15:30:00.000Z",
-                  "timeType": "service",
-                  "name": ""
-                }
-              ],
-              "overlaps": true
-            }
-          ],
-          "otherCommitments": []
-        },
-        "2027-01-24": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [
-            {
-              "source": "Planning Center",
-              "status": "unconfirmed",
-              "serviceTypeName": "GCK 9AM",
-              "position": "Teacher",
-              "teamName": "Hedgehogs (2K C)",
-              "times": [
-                {
-                  "startsAt": "2027-01-24T13:15:00.000Z",
-                  "endsAt": "2027-01-24T13:15:00.000Z",
-                  "timeType": "other",
-                  "name": "Opening Arrival"
-                },
-                {
-                  "startsAt": "2027-01-24T13:30:00.000Z",
-                  "endsAt": "2027-01-24T13:30:00.000Z",
-                  "timeType": "other",
-                  "name": "Arrival Time"
-                },
-                {
-                  "startsAt": "2027-01-24T14:00:00.000Z",
-                  "endsAt": "2027-01-24T15:30:00.000Z",
-                  "timeType": "service",
-                  "name": ""
-                }
-              ],
-              "overlaps": true
-            }
-          ],
-          "otherCommitments": []
-        },
-        "2027-01-31": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [
-            {
-              "source": "Planning Center",
-              "status": "unconfirmed",
-              "serviceTypeName": "GCK 9AM",
-              "position": "Teacher",
-              "teamName": "Hedgehogs (2K C)",
-              "times": [
-                {
-                  "startsAt": "2027-01-31T13:15:00.000Z",
-                  "endsAt": "2027-01-31T13:15:00.000Z",
-                  "timeType": "other",
-                  "name": "Opening Arrival"
-                },
-                {
-                  "startsAt": "2027-01-31T13:30:00.000Z",
-                  "endsAt": "2027-01-31T13:30:00.000Z",
-                  "timeType": "other",
-                  "name": "Arrival Time"
-                },
-                {
-                  "startsAt": "2027-01-31T14:00:00.000Z",
-                  "endsAt": "2027-01-31T15:30:00.000Z",
-                  "timeType": "service",
-                  "name": ""
-                }
-              ],
-              "overlaps": true
-            }
-          ],
+          "unconfirmedCommitments": [],
           "otherCommitments": []
         }
       },
       "Brandon Barrieau": {
-        "2027-01-03": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-10": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-17": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-24": {
+        "2027-02-07": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1088,32 +846,32 @@
               "teamName": "Band",
               "times": [
                 {
-                  "startsAt": "2027-01-24T22:45:00.000Z",
-                  "endsAt": "2027-01-24T22:45:00.000Z",
+                  "startsAt": "2027-02-07T22:45:00.000Z",
+                  "endsAt": "2027-02-07T22:45:00.000Z",
                   "timeType": "other",
                   "name": "A/V Arrival Time"
                 },
                 {
-                  "startsAt": "2027-01-24T22:45:00.000Z",
-                  "endsAt": "2027-01-24T23:30:00.000Z",
+                  "startsAt": "2027-02-07T22:45:00.000Z",
+                  "endsAt": "2027-02-07T23:30:00.000Z",
                   "timeType": "rehearsal",
                   "name": "Worship Rehearsal"
                 },
                 {
-                  "startsAt": "2027-01-24T22:45:00.000Z",
-                  "endsAt": "2027-01-24T22:45:00.000Z",
+                  "startsAt": "2027-02-07T22:45:00.000Z",
+                  "endsAt": "2027-02-07T22:45:00.000Z",
                   "timeType": "other",
                   "name": "Program Team Arrival Time"
                 },
                 {
-                  "startsAt": "2027-01-24T23:00:00.000Z",
-                  "endsAt": "2027-01-24T23:00:00.000Z",
+                  "startsAt": "2027-02-07T23:00:00.000Z",
+                  "endsAt": "2027-02-07T23:00:00.000Z",
                   "timeType": "other",
                   "name": "Connect Team Arrival Time"
                 },
                 {
-                  "startsAt": "2027-01-24T23:30:00.000Z",
-                  "endsAt": "2027-01-25T01:00:00.000Z",
+                  "startsAt": "2027-02-07T23:30:00.000Z",
+                  "endsAt": "2027-02-08T01:00:00.000Z",
                   "timeType": "service",
                   "name": ""
                 }
@@ -1123,7 +881,23 @@
           ],
           "otherCommitments": []
         },
-        "2027-01-31": {
+        "2027-02-14": {
+          "confirmedBlockouts": [],
+          "unconfirmedBlockouts": [],
+          "actualConflicts": [],
+          "potentialConflicts": [],
+          "unconfirmedCommitments": [],
+          "otherCommitments": []
+        },
+        "2027-02-21": {
+          "confirmedBlockouts": [],
+          "unconfirmedBlockouts": [],
+          "actualConflicts": [],
+          "potentialConflicts": [],
+          "unconfirmedCommitments": [],
+          "otherCommitments": []
+        },
+        "2027-02-28": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1133,7 +907,7 @@
         }
       },
       "Tyler King": {
-        "2027-01-03": {
+        "2027-02-07": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1141,7 +915,15 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-10": {
+        "2027-02-14": {
+          "confirmedBlockouts": [],
+          "unconfirmedBlockouts": [],
+          "actualConflicts": [],
+          "potentialConflicts": [],
+          "unconfirmedCommitments": [],
+          "otherCommitments": []
+        },
+        "2027-02-21": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1156,32 +938,32 @@
               "teamName": "Band",
               "times": [
                 {
-                  "startsAt": "2027-01-10T22:45:00.000Z",
-                  "endsAt": "2027-01-10T22:45:00.000Z",
+                  "startsAt": "2027-02-21T22:45:00.000Z",
+                  "endsAt": "2027-02-21T22:45:00.000Z",
                   "timeType": "other",
                   "name": "A/V Arrival Time"
                 },
                 {
-                  "startsAt": "2027-01-10T22:45:00.000Z",
-                  "endsAt": "2027-01-10T23:30:00.000Z",
+                  "startsAt": "2027-02-21T22:45:00.000Z",
+                  "endsAt": "2027-02-21T23:30:00.000Z",
                   "timeType": "rehearsal",
                   "name": "Worship Rehearsal"
                 },
                 {
-                  "startsAt": "2027-01-10T22:45:00.000Z",
-                  "endsAt": "2027-01-10T22:45:00.000Z",
+                  "startsAt": "2027-02-21T22:45:00.000Z",
+                  "endsAt": "2027-02-21T22:45:00.000Z",
                   "timeType": "other",
                   "name": "Program Team Arrival Time"
                 },
                 {
-                  "startsAt": "2027-01-10T23:00:00.000Z",
-                  "endsAt": "2027-01-10T23:00:00.000Z",
+                  "startsAt": "2027-02-21T23:00:00.000Z",
+                  "endsAt": "2027-02-21T23:00:00.000Z",
                   "timeType": "other",
                   "name": "Connect Team Arrival Time"
                 },
                 {
-                  "startsAt": "2027-01-10T23:30:00.000Z",
-                  "endsAt": "2027-01-11T01:00:00.000Z",
+                  "startsAt": "2027-02-21T23:30:00.000Z",
+                  "endsAt": "2027-02-22T01:00:00.000Z",
                   "timeType": "service",
                   "name": ""
                 }
@@ -1189,23 +971,7 @@
             }
           ]
         },
-        "2027-01-17": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-24": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-31": {
+        "2027-02-28": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1215,7 +981,7 @@
         }
       },
       "Keegan Davis": {
-        "2027-01-03": {
+        "2027-02-07": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1223,93 +989,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-10": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [
-            {
-              "source": "Planning Center",
-              "status": "unconfirmed",
-              "serviceTypeName": "GR | Fusion",
-              "position": "Band Lead | Keys",
-              "teamName": "Vocals",
-              "times": [
-                {
-                  "startsAt": "2027-01-10T21:15:00.000Z",
-                  "endsAt": "2027-01-10T22:00:00.000Z",
-                  "timeType": "rehearsal",
-                  "name": "Worship Rehearsal"
-                },
-                {
-                  "startsAt": "2027-01-10T21:15:00.000Z",
-                  "endsAt": "2027-01-10T22:00:00.000Z",
-                  "timeType": "other",
-                  "name": "Program Team Arrival Time"
-                },
-                {
-                  "startsAt": "2027-01-10T21:25:00.000Z",
-                  "endsAt": "2027-01-10T21:25:00.000Z",
-                  "timeType": "other",
-                  "name": "Connect Team Arrival Time"
-                },
-                {
-                  "startsAt": "2027-01-10T22:00:00.000Z",
-                  "endsAt": "2027-01-10T23:15:00.000Z",
-                  "timeType": "service",
-                  "name": ""
-                }
-              ],
-              "overlaps": false
-            }
-          ],
-          "otherCommitments": []
-        },
-        "2027-01-17": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [
-            {
-              "source": "Planning Center",
-              "status": "unconfirmed",
-              "serviceTypeName": "GR | Fusion",
-              "position": "Band Lead | Keys",
-              "teamName": "Vocals",
-              "times": [
-                {
-                  "startsAt": "2027-01-17T21:15:00.000Z",
-                  "endsAt": "2027-01-17T22:00:00.000Z",
-                  "timeType": "rehearsal",
-                  "name": "Worship Rehearsal"
-                },
-                {
-                  "startsAt": "2027-01-17T21:15:00.000Z",
-                  "endsAt": "2027-01-17T22:00:00.000Z",
-                  "timeType": "other",
-                  "name": "Program Team Arrival Time"
-                },
-                {
-                  "startsAt": "2027-01-17T21:25:00.000Z",
-                  "endsAt": "2027-01-17T21:25:00.000Z",
-                  "timeType": "other",
-                  "name": "Connect Team Arrival Time"
-                },
-                {
-                  "startsAt": "2027-01-17T22:00:00.000Z",
-                  "endsAt": "2027-01-17T23:15:00.000Z",
-                  "timeType": "service",
-                  "name": ""
-                }
-              ],
-              "overlaps": false
-            }
-          ],
-          "otherCommitments": []
-        },
-        "2027-01-24": {
+        "2027-02-14": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1317,52 +997,25 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-31": {
+        "2027-02-21": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
           "potentialConflicts": [],
-          "unconfirmedCommitments": [
-            {
-              "source": "Planning Center",
-              "status": "unconfirmed",
-              "serviceTypeName": "GR | Fusion",
-              "position": "Band Lead | Keys",
-              "teamName": "Vocals",
-              "times": [
-                {
-                  "startsAt": "2027-01-31T21:15:00.000Z",
-                  "endsAt": "2027-01-31T22:00:00.000Z",
-                  "timeType": "rehearsal",
-                  "name": "Worship Rehearsal"
-                },
-                {
-                  "startsAt": "2027-01-31T21:15:00.000Z",
-                  "endsAt": "2027-01-31T22:00:00.000Z",
-                  "timeType": "other",
-                  "name": "Program Team Arrival Time"
-                },
-                {
-                  "startsAt": "2027-01-31T21:25:00.000Z",
-                  "endsAt": "2027-01-31T21:25:00.000Z",
-                  "timeType": "other",
-                  "name": "Connect Team Arrival Time"
-                },
-                {
-                  "startsAt": "2027-01-31T22:00:00.000Z",
-                  "endsAt": "2027-01-31T23:15:00.000Z",
-                  "timeType": "service",
-                  "name": ""
-                }
-              ],
-              "overlaps": false
-            }
-          ],
+          "unconfirmedCommitments": [],
+          "otherCommitments": []
+        },
+        "2027-02-28": {
+          "confirmedBlockouts": [],
+          "unconfirmedBlockouts": [],
+          "actualConflicts": [],
+          "potentialConflicts": [],
+          "unconfirmedCommitments": [],
           "otherCommitments": []
         }
       },
       "Tyler Poythress": {
-        "2027-01-03": {
+        "2027-02-07": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1370,7 +1023,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-10": {
+        "2027-02-14": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1378,7 +1031,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-17": {
+        "2027-02-21": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1386,15 +1039,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-24": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-31": {
+        "2027-02-28": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1404,7 +1049,7 @@
         }
       },
       "Laura Lynn King": {
-        "2027-01-03": {
+        "2027-02-07": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1412,7 +1057,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-10": {
+        "2027-02-14": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1420,7 +1065,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-17": {
+        "2027-02-21": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1428,15 +1073,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-24": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-31": {
+        "2027-02-28": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1446,23 +1083,7 @@
         }
       },
       "Adam Satterfield": {
-        "2027-01-03": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-10": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-17": {
+        "2027-02-07": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1477,32 +1098,32 @@
               "teamName": "Band",
               "times": [
                 {
-                  "startsAt": "2027-01-17T22:45:00.000Z",
-                  "endsAt": "2027-01-17T22:45:00.000Z",
+                  "startsAt": "2027-02-07T22:45:00.000Z",
+                  "endsAt": "2027-02-07T22:45:00.000Z",
                   "timeType": "other",
                   "name": "A/V Arrival Time"
                 },
                 {
-                  "startsAt": "2027-01-17T22:45:00.000Z",
-                  "endsAt": "2027-01-17T23:30:00.000Z",
+                  "startsAt": "2027-02-07T22:45:00.000Z",
+                  "endsAt": "2027-02-07T23:30:00.000Z",
                   "timeType": "rehearsal",
                   "name": "Worship Rehearsal"
                 },
                 {
-                  "startsAt": "2027-01-17T22:45:00.000Z",
-                  "endsAt": "2027-01-17T22:45:00.000Z",
+                  "startsAt": "2027-02-07T22:45:00.000Z",
+                  "endsAt": "2027-02-07T22:45:00.000Z",
                   "timeType": "other",
                   "name": "Program Team Arrival Time"
                 },
                 {
-                  "startsAt": "2027-01-17T23:00:00.000Z",
-                  "endsAt": "2027-01-17T23:00:00.000Z",
+                  "startsAt": "2027-02-07T23:00:00.000Z",
+                  "endsAt": "2027-02-07T23:00:00.000Z",
                   "timeType": "other",
                   "name": "Connect Team Arrival Time"
                 },
                 {
-                  "startsAt": "2027-01-17T23:30:00.000Z",
-                  "endsAt": "2027-01-18T01:00:00.000Z",
+                  "startsAt": "2027-02-07T23:30:00.000Z",
+                  "endsAt": "2027-02-08T01:00:00.000Z",
                   "timeType": "service",
                   "name": ""
                 }
@@ -1510,7 +1131,7 @@
             }
           ]
         },
-        "2027-01-24": {
+        "2027-02-14": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1518,23 +1139,87 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-31": {
+        "2027-02-21": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
           "potentialConflicts": [],
           "unconfirmedCommitments": [],
           "otherCommitments": []
+        },
+        "2027-02-28": {
+          "confirmedBlockouts": [],
+          "unconfirmedBlockouts": [],
+          "actualConflicts": [],
+          "potentialConflicts": [],
+          "unconfirmedCommitments": [],
+          "otherCommitments": [
+            {
+              "source": "Planning Center",
+              "status": "confirmed",
+              "serviceTypeName": "GR | Forge",
+              "position": "Keys",
+              "teamName": "Band",
+              "times": [
+                {
+                  "startsAt": "2027-02-28T22:45:00.000Z",
+                  "endsAt": "2027-02-28T22:45:00.000Z",
+                  "timeType": "other",
+                  "name": "A/V Arrival Time"
+                },
+                {
+                  "startsAt": "2027-02-28T22:45:00.000Z",
+                  "endsAt": "2027-02-28T23:30:00.000Z",
+                  "timeType": "rehearsal",
+                  "name": "Worship Rehearsal"
+                },
+                {
+                  "startsAt": "2027-02-28T22:45:00.000Z",
+                  "endsAt": "2027-02-28T22:45:00.000Z",
+                  "timeType": "other",
+                  "name": "Program Team Arrival Time"
+                },
+                {
+                  "startsAt": "2027-02-28T23:00:00.000Z",
+                  "endsAt": "2027-02-28T23:00:00.000Z",
+                  "timeType": "other",
+                  "name": "Connect Team Arrival Time"
+                },
+                {
+                  "startsAt": "2027-02-28T23:30:00.000Z",
+                  "endsAt": "2027-03-01T01:00:00.000Z",
+                  "timeType": "service",
+                  "name": ""
+                }
+              ]
+            }
+          ]
         }
       },
       "Francies Snoap": {
-        "2027-01-03": {
+        "2027-02-07": {
+          "confirmedBlockouts": [],
+          "unconfirmedBlockouts": [],
+          "actualConflicts": [],
+          "potentialConflicts": [],
+          "unconfirmedCommitments": [],
+          "otherCommitments": []
+        },
+        "2027-02-14": {
+          "confirmedBlockouts": [],
+          "unconfirmedBlockouts": [],
+          "actualConflicts": [],
+          "potentialConflicts": [],
+          "unconfirmedCommitments": [],
+          "otherCommitments": []
+        },
+        "2027-02-21": {
           "confirmedBlockouts": [
             {
               "source": "Planning Center",
-              "reason": "Jan 3, 2027",
-              "start": "2027-01-03T05:00:00.000Z",
-              "end": "2027-01-04T04:59:59.000Z"
+              "reason": "Feb 21, 2027",
+              "start": "2027-02-21T05:00:00.000Z",
+              "end": "2027-02-22T04:59:59.000Z"
             }
           ],
           "unconfirmedBlockouts": [],
@@ -1543,38 +1228,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-10": {
-          "confirmedBlockouts": [
-            {
-              "source": "Planning Center",
-              "reason": "Jan 10, 2027",
-              "start": "2027-01-10T05:00:00.000Z",
-              "end": "2027-01-11T04:59:59.000Z"
-            }
-          ],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-17": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-24": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-31": {
+        "2027-02-28": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1584,22 +1238,7 @@
         }
       },
       "Rachel Asire": {
-        "2027-01-03": {
-          "confirmedBlockouts": [
-            {
-              "source": "Planning Center",
-              "reason": "Jan 3, 2027",
-              "start": "2027-01-03T05:00:00.000Z",
-              "end": "2027-01-04T04:59:59.000Z"
-            }
-          ],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-10": {
+        "2027-02-07": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1607,22 +1246,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-17": {
-          "confirmedBlockouts": [
-            {
-              "source": "Planning Center",
-              "reason": "Jan 17, 2027",
-              "start": "2027-01-17T05:00:00.000Z",
-              "end": "2027-01-18T04:59:59.000Z"
-            }
-          ],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-24": {
+        "2027-02-14": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1630,7 +1254,15 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-31": {
+        "2027-02-21": {
+          "confirmedBlockouts": [],
+          "unconfirmedBlockouts": [],
+          "actualConflicts": [],
+          "potentialConflicts": [],
+          "unconfirmedCommitments": [],
+          "otherCommitments": []
+        },
+        "2027-02-28": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1640,15 +1272,7 @@
         }
       },
       "Brittany Saunders": {
-        "2027-01-03": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-10": {
+        "2027-02-07": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1662,8 +1286,8 @@
               "teamName": "1st-4th Grade | Up & Out ",
               "times": [
                 {
-                  "startsAt": "2027-01-10T15:45:00.000Z",
-                  "endsAt": "2027-01-10T17:00:00.000Z",
+                  "startsAt": "2027-02-07T15:45:00.000Z",
+                  "endsAt": "2027-02-07T17:00:00.000Z",
                   "timeType": "service",
                   "name": ""
                 }
@@ -1673,7 +1297,7 @@
           ],
           "otherCommitments": []
         },
-        "2027-01-17": {
+        "2027-02-14": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1681,7 +1305,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-24": {
+        "2027-02-21": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1695,8 +1319,8 @@
               "teamName": "1st-4th Grade | Up & Out ",
               "times": [
                 {
-                  "startsAt": "2027-01-24T15:45:00.000Z",
-                  "endsAt": "2027-01-24T17:00:00.000Z",
+                  "startsAt": "2027-02-21T15:45:00.000Z",
+                  "endsAt": "2027-02-21T17:00:00.000Z",
                   "timeType": "service",
                   "name": ""
                 }
@@ -1706,7 +1330,7 @@
           ],
           "otherCommitments": []
         },
-        "2027-01-31": {
+        "2027-02-28": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1716,64 +1340,22 @@
         }
       },
       "Catherine Peaden": {
-        "2027-01-03": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-10": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [
+        "2027-02-07": {
+          "confirmedBlockouts": [
             {
               "source": "Planning Center",
-              "status": "unconfirmed",
-              "serviceTypeName": "GR | 24Seven",
-              "position": "Female Vocals",
-              "teamName": "Vocals",
-              "times": [
-                {
-                  "startsAt": "2027-01-10T20:55:00.000Z",
-                  "endsAt": "2027-01-10T20:55:00.000Z",
-                  "timeType": "other",
-                  "name": "A/V Arrival Time"
-                },
-                {
-                  "startsAt": "2027-01-10T21:15:00.000Z",
-                  "endsAt": "2027-01-10T21:40:00.000Z",
-                  "timeType": "rehearsal",
-                  "name": "Worship Rehearsal"
-                },
-                {
-                  "startsAt": "2027-01-10T21:15:00.000Z",
-                  "endsAt": "2027-01-10T21:15:00.000Z",
-                  "timeType": "other",
-                  "name": "Program Team Arrival Time"
-                },
-                {
-                  "startsAt": "2027-01-10T21:25:00.000Z",
-                  "endsAt": "2027-01-10T21:25:00.000Z",
-                  "timeType": "other",
-                  "name": "Connect Team Arrival"
-                },
-                {
-                  "startsAt": "2027-01-10T22:00:00.000Z",
-                  "endsAt": "2027-01-10T23:15:00.000Z",
-                  "timeType": "service",
-                  "name": ""
-                }
-              ],
-              "overlaps": false
+              "reason": "I have a wedding that morning but I’m good for 24/7 ",
+              "start": "2027-02-07T05:00:00.000Z",
+              "end": "2027-02-08T04:59:59.000Z"
             }
           ],
+          "unconfirmedBlockouts": [],
+          "actualConflicts": [],
+          "potentialConflicts": [],
+          "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-17": {
+        "2027-02-14": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1781,7 +1363,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-24": {
+        "2027-02-21": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1789,7 +1371,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-31": {
+        "2027-02-28": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1799,7 +1381,7 @@
         }
       },
       "Hannah Williams": {
-        "2027-01-03": {
+        "2027-02-07": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1807,7 +1389,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-10": {
+        "2027-02-14": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1815,15 +1397,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-17": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-24": {
+        "2027-02-21": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1838,32 +1412,32 @@
               "teamName": "Vocals",
               "times": [
                 {
-                  "startsAt": "2027-01-24T22:45:00.000Z",
-                  "endsAt": "2027-01-24T22:45:00.000Z",
+                  "startsAt": "2027-02-21T22:45:00.000Z",
+                  "endsAt": "2027-02-21T22:45:00.000Z",
                   "timeType": "other",
                   "name": "A/V Arrival Time"
                 },
                 {
-                  "startsAt": "2027-01-24T22:45:00.000Z",
-                  "endsAt": "2027-01-24T23:30:00.000Z",
+                  "startsAt": "2027-02-21T22:45:00.000Z",
+                  "endsAt": "2027-02-21T23:30:00.000Z",
                   "timeType": "rehearsal",
                   "name": "Worship Rehearsal"
                 },
                 {
-                  "startsAt": "2027-01-24T22:45:00.000Z",
-                  "endsAt": "2027-01-24T22:45:00.000Z",
+                  "startsAt": "2027-02-21T22:45:00.000Z",
+                  "endsAt": "2027-02-21T22:45:00.000Z",
                   "timeType": "other",
                   "name": "Program Team Arrival Time"
                 },
                 {
-                  "startsAt": "2027-01-24T23:00:00.000Z",
-                  "endsAt": "2027-01-24T23:00:00.000Z",
+                  "startsAt": "2027-02-21T23:00:00.000Z",
+                  "endsAt": "2027-02-21T23:00:00.000Z",
                   "timeType": "other",
                   "name": "Connect Team Arrival Time"
                 },
                 {
-                  "startsAt": "2027-01-24T23:30:00.000Z",
-                  "endsAt": "2027-01-25T01:00:00.000Z",
+                  "startsAt": "2027-02-21T23:30:00.000Z",
+                  "endsAt": "2027-02-22T01:00:00.000Z",
                   "timeType": "service",
                   "name": ""
                 }
@@ -1871,7 +1445,7 @@
             }
           ]
         },
-        "2027-01-31": {
+        "2027-02-28": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1881,32 +1455,7 @@
         }
       },
       "Heather Nichols": {
-        "2027-01-03": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [
-            {
-              "source": "Planning Center",
-              "status": "unconfirmed",
-              "serviceTypeName": "Greer 9:00am Service",
-              "position": "Play House Hall",
-              "teamName": "Welcome Team | 9am ",
-              "times": [
-                {
-                  "startsAt": "2027-01-03T14:00:00.000Z",
-                  "endsAt": "2027-01-03T15:00:00.000Z",
-                  "timeType": "service",
-                  "name": ""
-                }
-              ],
-              "overlaps": true
-            }
-          ],
-          "otherCommitments": []
-        },
-        "2027-01-10": {
+        "2027-02-07": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1914,31 +1463,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-17": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [
-            {
-              "source": "Planning Center",
-              "status": "confirmed",
-              "serviceTypeName": "Greer 9:00am Service",
-              "position": "Play House Hall",
-              "teamName": "Welcome Team | 9am ",
-              "times": [
-                {
-                  "startsAt": "2027-01-17T14:00:00.000Z",
-                  "endsAt": "2027-01-17T15:00:00.000Z",
-                  "timeType": "service",
-                  "name": ""
-                }
-              ]
-            }
-          ],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-24": {
+        "2027-02-14": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1946,7 +1471,15 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-31": {
+        "2027-02-21": {
+          "confirmedBlockouts": [],
+          "unconfirmedBlockouts": [],
+          "actualConflicts": [],
+          "potentialConflicts": [],
+          "unconfirmedCommitments": [],
+          "otherCommitments": []
+        },
+        "2027-02-28": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1956,7 +1489,7 @@
         }
       },
       "Jenn Davis": {
-        "2027-01-03": {
+        "2027-02-07": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1964,7 +1497,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-10": {
+        "2027-02-14": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1972,7 +1505,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-17": {
+        "2027-02-21": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1980,15 +1513,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-24": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-31": {
+        "2027-02-28": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -1998,13 +1523,29 @@
         }
       },
       "Lindsey Sunde": {
-        "2027-01-03": {
+        "2027-02-07": {
+          "confirmedBlockouts": [],
+          "unconfirmedBlockouts": [],
+          "actualConflicts": [],
+          "potentialConflicts": [],
+          "unconfirmedCommitments": [],
+          "otherCommitments": []
+        },
+        "2027-02-14": {
+          "confirmedBlockouts": [],
+          "unconfirmedBlockouts": [],
+          "actualConflicts": [],
+          "potentialConflicts": [],
+          "unconfirmedCommitments": [],
+          "otherCommitments": []
+        },
+        "2027-02-21": {
           "confirmedBlockouts": [
             {
               "source": "Planning Center",
-              "reason": "Jan 3, 2027",
-              "start": "2027-01-03T05:00:00.000Z",
-              "end": "2027-01-04T04:59:59.000Z"
+              "reason": "Feb 20-22, 2027",
+              "start": "2027-02-20T05:00:00.000Z",
+              "end": "2027-02-23T04:59:59.000Z"
             }
           ],
           "unconfirmedBlockouts": [],
@@ -2013,32 +1554,15 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-10": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-17": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-24": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-31": {
-          "confirmedBlockouts": [],
+        "2027-02-28": {
+          "confirmedBlockouts": [
+            {
+              "source": "Planning Center",
+              "reason": "Feb 27-28, 2027",
+              "start": "2027-02-27T05:00:00.000Z",
+              "end": "2027-03-01T04:59:59.000Z"
+            }
+          ],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
           "potentialConflicts": [],
@@ -2047,7 +1571,7 @@
         }
       },
       "Shelby Rice": {
-        "2027-01-03": {
+        "2027-02-07": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -2055,22 +1579,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-10": {
-          "confirmedBlockouts": [
-            {
-              "source": "Planning Center",
-              "reason": "Jan 6-10, 2027",
-              "start": "2027-01-06T05:00:00.000Z",
-              "end": "2027-01-11T04:59:59.000Z"
-            }
-          ],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-17": {
+        "2027-02-14": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -2078,7 +1587,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-24": {
+        "2027-02-21": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -2093,32 +1602,32 @@
               "teamName": "Vocals",
               "times": [
                 {
-                  "startsAt": "2027-01-24T20:55:00.000Z",
-                  "endsAt": "2027-01-24T20:55:00.000Z",
+                  "startsAt": "2027-02-21T20:55:00.000Z",
+                  "endsAt": "2027-02-21T20:55:00.000Z",
                   "timeType": "other",
                   "name": "A/V Arrival Time"
                 },
                 {
-                  "startsAt": "2027-01-24T21:15:00.000Z",
-                  "endsAt": "2027-01-24T21:40:00.000Z",
+                  "startsAt": "2027-02-21T21:15:00.000Z",
+                  "endsAt": "2027-02-21T21:40:00.000Z",
                   "timeType": "rehearsal",
                   "name": "Worship Rehearsal"
                 },
                 {
-                  "startsAt": "2027-01-24T21:15:00.000Z",
-                  "endsAt": "2027-01-24T21:15:00.000Z",
+                  "startsAt": "2027-02-21T21:15:00.000Z",
+                  "endsAt": "2027-02-21T21:15:00.000Z",
                   "timeType": "other",
                   "name": "Program Team Arrival Time"
                 },
                 {
-                  "startsAt": "2027-01-24T21:25:00.000Z",
-                  "endsAt": "2027-01-24T21:25:00.000Z",
+                  "startsAt": "2027-02-21T21:25:00.000Z",
+                  "endsAt": "2027-02-21T21:25:00.000Z",
                   "timeType": "other",
                   "name": "Connect Team Arrival"
                 },
                 {
-                  "startsAt": "2027-01-24T22:00:00.000Z",
-                  "endsAt": "2027-01-24T23:15:00.000Z",
+                  "startsAt": "2027-02-21T22:00:00.000Z",
+                  "endsAt": "2027-02-21T23:15:00.000Z",
                   "timeType": "service",
                   "name": ""
                 }
@@ -2126,8 +1635,15 @@
             }
           ]
         },
-        "2027-01-31": {
-          "confirmedBlockouts": [],
+        "2027-02-28": {
+          "confirmedBlockouts": [
+            {
+              "source": "Planning Center",
+              "reason": "Feb 28, 2027",
+              "start": "2027-02-28T05:00:00.000Z",
+              "end": "2027-03-01T04:59:59.000Z"
+            }
+          ],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
           "potentialConflicts": [],
@@ -2136,7 +1652,55 @@
         }
       },
       "Will Vaughan": {
-        "2027-01-03": {
+        "2027-02-07": {
+          "confirmedBlockouts": [],
+          "unconfirmedBlockouts": [],
+          "actualConflicts": [],
+          "potentialConflicts": [],
+          "unconfirmedCommitments": [],
+          "otherCommitments": [
+            {
+              "source": "Planning Center",
+              "status": "confirmed",
+              "serviceTypeName": "GR | Forge",
+              "position": "Band Lead | Acoustic",
+              "teamName": "Vocals",
+              "times": [
+                {
+                  "startsAt": "2027-02-07T22:45:00.000Z",
+                  "endsAt": "2027-02-07T22:45:00.000Z",
+                  "timeType": "other",
+                  "name": "A/V Arrival Time"
+                },
+                {
+                  "startsAt": "2027-02-07T22:45:00.000Z",
+                  "endsAt": "2027-02-07T23:30:00.000Z",
+                  "timeType": "rehearsal",
+                  "name": "Worship Rehearsal"
+                },
+                {
+                  "startsAt": "2027-02-07T22:45:00.000Z",
+                  "endsAt": "2027-02-07T22:45:00.000Z",
+                  "timeType": "other",
+                  "name": "Program Team Arrival Time"
+                },
+                {
+                  "startsAt": "2027-02-07T23:00:00.000Z",
+                  "endsAt": "2027-02-07T23:00:00.000Z",
+                  "timeType": "other",
+                  "name": "Connect Team Arrival Time"
+                },
+                {
+                  "startsAt": "2027-02-07T23:30:00.000Z",
+                  "endsAt": "2027-02-08T01:00:00.000Z",
+                  "timeType": "service",
+                  "name": ""
+                }
+              ]
+            }
+          ]
+        },
+        "2027-02-14": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -2144,7 +1708,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-10": {
+        "2027-02-21": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -2152,23 +1716,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-17": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-24": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-31": {
+        "2027-02-28": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -2178,7 +1726,7 @@
         }
       },
       "Max Borden": {
-        "2027-01-03": {
+        "2027-02-07": {
           "confirmedBlockouts": [
             {
               "source": "Planning Center",
@@ -2193,7 +1741,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-10": {
+        "2027-02-14": {
           "confirmedBlockouts": [
             {
               "source": "Planning Center",
@@ -2208,7 +1756,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-17": {
+        "2027-02-21": {
           "confirmedBlockouts": [
             {
               "source": "Planning Center",
@@ -2223,22 +1771,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-24": {
-          "confirmedBlockouts": [
-            {
-              "source": "Planning Center",
-              "reason": "New Baby",
-              "start": "2026-11-29T05:00:00.000Z",
-              "end": "2027-03-01T04:59:59.000Z"
-            }
-          ],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-31": {
+        "2027-02-28": {
           "confirmedBlockouts": [
             {
               "source": "Planning Center",
@@ -2255,7 +1788,7 @@
         }
       },
       "Todd Singletary": {
-        "2027-01-03": {
+        "2027-02-07": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -2263,7 +1796,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-10": {
+        "2027-02-14": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -2271,7 +1804,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-17": {
+        "2027-02-21": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -2279,15 +1812,7 @@
           "unconfirmedCommitments": [],
           "otherCommitments": []
         },
-        "2027-01-24": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-01-31": {
+        "2027-02-28": {
           "confirmedBlockouts": [],
           "unconfirmedBlockouts": [],
           "actualConflicts": [],
@@ -2298,74 +1823,11 @@
       }
     },
     "existing": {
-      "2027-01-03": [
+      "2027-02-07": [
         {
           "name": "Will Vaughan",
           "pcoName": "Will Vaughan",
           "position": "Worship Leader",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Whitney Pund",
-          "pcoName": "Whitney Pund",
-          "position": "Audio",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Rick Martin",
-          "pcoName": "Rick Martin",
-          "position": "Director",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "David Fahr",
-          "pcoName": "David Fahr",
-          "position": "Resource Download",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Bruce Landis",
-          "pcoName": "Bruce Landis",
-          "position": "Slides",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Scott Lundin",
-          "pcoName": "Scott Lundin",
-          "position": "Bass Guitar",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Laura Lynn King",
-          "pcoName": "Laura Lynn King",
-          "position": "Keys",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Garrett DuBose",
-          "pcoName": "Garrett DuBose",
-          "position": "Electric Guitar",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Catherine Peaden",
-          "pcoName": "Catherine Peaden",
-          "position": "Vocals",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Hannah Williams",
-          "pcoName": "Hannah Williams",
-          "position": "Vocals",
           "status": "confirmed",
           "shadow": false
         },
@@ -2373,143 +1835,13 @@
           "name": "Todd Singletary",
           "pcoName": "Todd Singletary",
           "position": "Host",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Chris Davis",
-          "pcoName": "Chris Davis",
-          "position": "Drums",
-          "status": "confirmed",
-          "shadow": false
-        }
-      ],
-      "2027-01-10": [
-        {
-          "name": "Will Vaughan",
-          "pcoName": "Will Vaughan",
-          "position": "Worship Leader",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Beau Asire",
-          "pcoName": "Beau Asire",
-          "position": "Director",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Justin Asire",
-          "pcoName": "Justin Asire",
-          "position": "Lights",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Camden Cunningham",
-          "pcoName": "Camden Cunningham",
-          "position": "Resource Download",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Dean Goddard",
-          "pcoName": "Dean Goddard",
-          "position": "Slides",
-          "status": "confirmed",
+          "status": "unconfirmed",
           "shadow": false
         },
         {
           "name": "Tony White",
           "pcoName": "Tony White",
           "position": "Bass Guitar",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Brandon Barrieau",
-          "pcoName": "Brandon Barrieau",
-          "position": "Drums",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Tyler Poythress",
-          "pcoName": "Tyler Poythress",
-          "position": "Electric Guitar",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Adam Satterfield",
-          "pcoName": "Adam Satterfield",
-          "position": "Keys",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Heather Nichols",
-          "pcoName": "Heather Nichols",
-          "position": "Vocals",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Jenn Davis",
-          "pcoName": "Jenn Davis",
-          "position": "Vocals",
-          "status": "unconfirmed",
-          "shadow": false
-        },
-        {
-          "name": "Todd Singletary",
-          "pcoName": "Todd Singletary",
-          "position": "Host",
-          "status": "unconfirmed",
-          "shadow": false
-        },
-        {
-          "name": "BJ Foster",
-          "pcoName": "BJ Foster",
-          "position": "Audio",
-          "status": "confirmed",
-          "shadow": false
-        }
-      ],
-      "2027-01-17": [
-        {
-          "name": "Will Vaughan",
-          "pcoName": "Will Vaughan",
-          "position": "Worship Leader",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Philip Rice",
-          "pcoName": "Philip Rice",
-          "position": "Director",
-          "status": "unconfirmed",
-          "shadow": false
-        },
-        {
-          "name": "Weston Rice",
-          "pcoName": "Weston Rice",
-          "position": "Lights",
-          "status": "unconfirmed",
-          "shadow": false
-        },
-        {
-          "name": "David Fahr",
-          "pcoName": "David Fahr",
-          "position": "Resource Download",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Austin Thompson",
-          "pcoName": "Austin Thompson",
-          "position": "Slides",
           "status": "unconfirmed",
           "shadow": false
         },
@@ -2517,98 +1849,12 @@
           "name": "Tyler King",
           "pcoName": "Tyler King",
           "position": "Drums",
-          "status": "confirmed",
+          "status": "unconfirmed",
           "shadow": false
         },
         {
           "name": "Garrett DuBose",
           "pcoName": "Garrett DuBose",
-          "position": "Bass Guitar",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Francies Snoap",
-          "pcoName": "Fran Snoap",
-          "position": "Keys",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Brittany Saunders",
-          "pcoName": "Brittany Saunders",
-          "position": "Strings",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Lindsey Sunde",
-          "pcoName": "Lindsey Sunde",
-          "position": "Vocals",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Shelby Rice",
-          "pcoName": "Shelby Rice",
-          "position": "Vocals",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Todd Singletary",
-          "pcoName": "Todd Singletary",
-          "position": "Host",
-          "status": "unconfirmed",
-          "shadow": false
-        },
-        {
-          "name": "CT Richardson",
-          "pcoName": "CT Richardson",
-          "position": "Audio",
-          "status": "unconfirmed",
-          "shadow": false
-        }
-      ],
-      "2027-01-24": [
-        {
-          "name": "Will Vaughan",
-          "pcoName": "Will Vaughan",
-          "position": "Worship Leader",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Richard Sharp",
-          "pcoName": "Richard Sharp",
-          "position": "Audio",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Greg Crusco",
-          "pcoName": "Greg Crusco",
-          "position": "Director",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Will Vaughan",
-          "pcoName": "Will Vaughan",
-          "position": "Resource Download",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Tony White",
-          "pcoName": "Tony White",
-          "position": "Bass Guitar",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Tyler Poythress",
-          "pcoName": "Tyler Poythress",
           "position": "Electric Guitar",
           "status": "unconfirmed",
           "shadow": false
@@ -2621,23 +1867,25 @@
           "shadow": false
         },
         {
-          "name": "Catherine Peaden",
-          "pcoName": "Catherine Peaden",
+          "name": "Jenn Davis",
+          "pcoName": "Jenn Davis",
           "position": "Vocals",
           "status": "unconfirmed",
           "shadow": false
         },
         {
-          "name": "Heather Nichols",
-          "pcoName": "Heather Nichols",
+          "name": "Lindsey Sunde",
+          "pcoName": "Lindsey Sunde",
           "position": "Vocals",
-          "status": "confirmed",
+          "status": "unconfirmed",
           "shadow": false
-        },
+        }
+      ],
+      "2027-02-14": [
         {
-          "name": "Keegan Davis",
-          "pcoName": "Keegan Davis",
-          "position": "Drums",
+          "name": "Will Vaughan",
+          "pcoName": "Will Vaughan",
+          "position": "Worship Leader",
           "status": "confirmed",
           "shadow": false
         },
@@ -2647,56 +1895,12 @@
           "position": "Host",
           "status": "unconfirmed",
           "shadow": false
-        }
-      ],
-      "2027-01-31": [
-        {
-          "name": "Will Vaughan",
-          "pcoName": "Will Vaughan",
-          "position": "Worship Leader",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Whitney Pund",
-          "pcoName": "Whitney Pund",
-          "position": "Audio",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Rick Martin",
-          "pcoName": "Rick Martin",
-          "position": "Director",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Derrick Rose",
-          "pcoName": "Derrick Rose",
-          "position": "Lights",
-          "status": "unconfirmed",
-          "shadow": false
-        },
-        {
-          "name": "David Fahr",
-          "pcoName": "David Fahr",
-          "position": "Resource Download",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
-          "name": "Bruce Landis",
-          "pcoName": "Bruce Landis",
-          "position": "Slides",
-          "status": "confirmed",
-          "shadow": false
         },
         {
           "name": "Camden Cunningham",
           "pcoName": "Camden Cunningham",
           "position": "Bass Guitar",
-          "status": "confirmed",
+          "status": "unconfirmed",
           "shadow": false
         },
         {
@@ -2707,23 +1911,39 @@
           "shadow": false
         },
         {
-          "name": "Laura Lynn King",
-          "pcoName": "Laura Lynn King",
-          "position": "Keys",
-          "status": "confirmed",
-          "shadow": false
-        },
-        {
           "name": "Brittany Saunders",
           "pcoName": "Brittany Saunders",
           "position": "Strings",
-          "status": "confirmed",
+          "status": "unconfirmed",
+          "shadow": false
+        },
+        {
+          "name": "Laura Lynn King",
+          "pcoName": "Laura Lynn King",
+          "position": "Keys",
+          "status": "unconfirmed",
+          "shadow": false
+        },
+        {
+          "name": "Catherine Peaden",
+          "pcoName": "Catherine Peaden",
+          "position": "Vocals",
+          "status": "unconfirmed",
           "shadow": false
         },
         {
           "name": "Shelby Rice",
           "pcoName": "Shelby Rice",
           "position": "Vocals",
+          "status": "confirmed",
+          "shadow": false
+        }
+      ],
+      "2027-02-21": [
+        {
+          "name": "Will Vaughan",
+          "pcoName": "Will Vaughan",
+          "position": "Worship Leader",
           "status": "confirmed",
           "shadow": false
         },
@@ -2733,23 +1953,116 @@
           "position": "Host",
           "status": "unconfirmed",
           "shadow": false
+        },
+        {
+          "name": "Tony White",
+          "pcoName": "Tony White",
+          "position": "Bass Guitar",
+          "status": "unconfirmed",
+          "shadow": false
+        },
+        {
+          "name": "Brandon Barrieau",
+          "pcoName": "Brandon Barrieau",
+          "position": "Drums",
+          "status": "unconfirmed",
+          "shadow": false
+        },
+        {
+          "name": "Tyler Poythress",
+          "pcoName": "Tyler Poythress",
+          "position": "Electric Guitar",
+          "status": "unconfirmed",
+          "shadow": false
+        },
+        {
+          "name": "Adam Satterfield",
+          "pcoName": "Adam Satterfield",
+          "position": "Keys",
+          "status": "unconfirmed",
+          "shadow": false
+        },
+        {
+          "name": "Heather Nichols",
+          "pcoName": "Heather Nichols",
+          "position": "Vocals",
+          "status": "unconfirmed",
+          "shadow": false
+        },
+        {
+          "name": "Jenn Davis",
+          "pcoName": "Jenn Davis",
+          "position": "Vocals",
+          "status": "unconfirmed",
+          "shadow": false
+        }
+      ],
+      "2027-02-28": [
+        {
+          "name": "Will Vaughan",
+          "pcoName": "Will Vaughan",
+          "position": "Worship Leader",
+          "status": "confirmed",
+          "shadow": false
+        },
+        {
+          "name": "Todd Singletary",
+          "pcoName": "Todd Singletary",
+          "position": "Host",
+          "status": "unconfirmed",
+          "shadow": false
+        },
+        {
+          "name": "Scott Lundin",
+          "pcoName": "Scott Lundin",
+          "position": "Bass Guitar",
+          "status": "confirmed",
+          "shadow": false
+        },
+        {
+          "name": "Keegan Davis",
+          "pcoName": "Keegan Davis",
+          "position": "Drums",
+          "status": "unconfirmed",
+          "shadow": false
+        },
+        {
+          "name": "Garrett DuBose",
+          "pcoName": "Garrett DuBose",
+          "position": "Electric Guitar",
+          "status": "unconfirmed",
+          "shadow": false
+        },
+        {
+          "name": "Francies Snoap",
+          "pcoName": "Fran Snoap",
+          "position": "Keys",
+          "status": "unconfirmed",
+          "shadow": false
+        },
+        {
+          "name": "Hannah Williams",
+          "pcoName": "Hannah Williams",
+          "position": "Vocals",
+          "status": "confirmed",
+          "shadow": false
         }
       ]
     },
     "maxReturnDate": "2027-03-01",
-    "tonyParity": 1,
+    "tonyParity": 0,
     "tonyExpectedDates": [
-      "2027-01-10",
-      "2027-01-24"
+      "2027-02-07",
+      "2027-02-21"
     ],
-    "tonyPlayedPrevLast": true,
+    "tonyPlayedPrevLast": false,
     "sourceCounts": {
-      "planningCenterBlockouts": 56,
+      "planningCenterBlockouts": 31,
       "prepBlockouts": 0,
       "prepAssignments": 0
     },
     "notes": [
-      "Planning Center has no plan yet for some Sundays in January 2027; missing plan times are left blank."
+      "Planning Center has no plan yet for some Sundays in February 2027; missing plan times are left blank."
     ],
     "prepWarnings": [],
     "prepSource": null
