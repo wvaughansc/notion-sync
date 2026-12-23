@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T17:41:41.195Z",
+  "generatedAt": "2026-12-23T17:58:27.619Z",
   "church": "Greer Adult Worship",
   "month": "2027-02",
   "monthLabel": "February 2027",
@@ -23,18 +23,18 @@
         "Tony White"
       ],
       "Drums": [
-        "Keegan Davis"
+        "Tyler King"
       ],
       "Electric Guitar": [
         "Garrett DuBose"
       ],
       "Keys": [
-        "Francies Snoap"
+        "Rachel Asire"
       ],
       "Strings": [],
       "Vocals": [
-        "Hannah Williams",
-        "Jenn Davis"
+        "Jenn Davis",
+        "Lindsey Sunde"
       ],
       "Worship Leader": [
         "Will Vaughan"
@@ -45,20 +45,20 @@
     },
     "2027-02-14": {
       "Bass Guitar": [
-        "Scott Lundin"
+        "Camden Cunningham"
       ],
       "Drums": [
-        "Tyler King"
+        "Chris Davis"
       ],
       "Electric Guitar": [],
       "Keys": [
-        "Adam Satterfield"
+        "Laura Lynn King"
       ],
       "Strings": [
         "Brittany Saunders"
       ],
       "Vocals": [
-        "Lindsey Sunde",
+        "Catherine Peaden",
         "Shelby Rice"
       ],
       "Worship Leader": [
@@ -73,18 +73,18 @@
         "Tony White"
       ],
       "Drums": [
-        "Chris Davis"
+        "Brandon Barrieau"
       ],
       "Electric Guitar": [
         "Tyler Poythress"
       ],
       "Keys": [
-        "Rachel Asire"
+        "Adam Satterfield"
       ],
       "Strings": [],
       "Vocals": [
-        "Catherine Peaden",
-        "Heather Nichols"
+        "Heather Nichols",
+        "Jenn Davis"
       ],
       "Worship Leader": [
         "Will Vaughan"
@@ -98,18 +98,18 @@
         "Scott Lundin"
       ],
       "Drums": [
-        "Brandon Barrieau"
+        "Keegan Davis"
       ],
       "Electric Guitar": [
         "Garrett DuBose"
       ],
       "Keys": [
-        "Laura Lynn King"
+        "Francies Snoap"
       ],
       "Strings": [],
       "Vocals": [
         "Hannah Williams",
-        "Jenn Davis"
+        "Catherine Peaden"
       ],
       "Worship Leader": [
         "Will Vaughan"
@@ -135,10 +135,10 @@
     {
       "person": "Scott Lundin",
       "previous": 1,
-      "proposed": 2,
-      "positions": "Bass Guitar ×2",
+      "proposed": 1,
+      "positions": "Bass Guitar",
       "positionsMap": {
-        "Bass Guitar": 2
+        "Bass Guitar": 1
       },
       "previousPositions": {
         "Bass Guitar": 1
@@ -160,9 +160,11 @@
     {
       "person": "Camden Cunningham",
       "previous": 2,
-      "proposed": 0,
-      "positions": "—",
-      "positionsMap": {},
+      "proposed": 1,
+      "positions": "Bass Guitar",
+      "positionsMap": {
+        "Bass Guitar": 1
+      },
       "previousPositions": {
         "Resource Download": 1,
         "Bass Guitar": 1
@@ -291,10 +293,10 @@
     {
       "person": "Catherine Peaden",
       "previous": 2,
-      "proposed": 1,
-      "positions": "Vocals",
+      "proposed": 2,
+      "positions": "Vocals ×2",
       "positionsMap": {
-        "Vocals": 1
+        "Vocals": 2
       },
       "previousPositions": {
         "Vocals": 2
@@ -303,10 +305,10 @@
     {
       "person": "Hannah Williams",
       "previous": 1,
-      "proposed": 2,
-      "positions": "Vocals ×2",
+      "proposed": 1,
+      "positions": "Vocals",
       "positionsMap": {
-        "Vocals": 2
+        "Vocals": 1
       },
       "previousPositions": {
         "Vocals": 1
@@ -421,9 +423,11 @@
     "points": [
       "The schedule is reasonably balanced. Nobody outside Will Vaughan and Todd Singletary is above 2 assignments, and everyone on the team is used at most twice.",
       "Serving too frequently: Will Vaughan leads 4 Sundays and Todd Singletary hosts 4 Sundays; both are expected weekly roles.",
-      "Room to serve more: Camden Cunningham, Chris Davis, Brandon Barrieau, Tyler King, Keegan Davis, Tyler Poythress, Laura Lynn King, Adam Satterfield, Francies Snoap, Rachel Asire, Brittany Saunders, Catherine Peaden, Heather Nichols, Lindsey Sunde, Shelby Rice have 0–1 assignments this month.",
+      "Room to serve more: Scott Lundin, Camden Cunningham, Chris Davis, Brandon Barrieau, Tyler King, Keegan Davis, Tyler Poythress, Laura Lynn King, Adam Satterfield, Francies Snoap, Rachel Asire, Brittany Saunders, Hannah Williams, Heather Nichols, Lindsey Sunde, Shelby Rice have 0–1 assignments this month.",
       "Max Borden has 0 assignments; his blockout limits his availability this month.",
       "Availability compromises: 1 flagged item involves blockouts or other commitments. Review the exceptions above.",
+      "Kept 31 assignments already in Planning Center and filled the open slots around them.",
+      "22 of the kept Planning Center assignments are still unconfirmed. Confirm with those people as usual.",
       "Before entering the schedule, review the 1 flagged item above.",
       "Enter the final schedule in Planning Center by hand. This tool is read-only and never writes to Planning Center."
     ]
@@ -433,7 +437,7 @@
     "attention": 1,
     "notes": 2
   },
-  "solverPenalty": 787.5,
+  "solverPenalty": 870.5,
   "context": {
     "prevWorkload": {
       "Tony White": 2,
@@ -2048,6 +2052,107 @@
           "shadow": false
         }
       ]
+    },
+    "existingSlots": {
+      "2027-02-07": {
+        "Bass Guitar": [
+          "Tony White"
+        ],
+        "Drums": [
+          "Tyler King"
+        ],
+        "Electric Guitar": [
+          "Garrett DuBose"
+        ],
+        "Keys": [
+          "Rachel Asire"
+        ],
+        "Strings": [],
+        "Vocals": [
+          "Jenn Davis",
+          "Lindsey Sunde"
+        ],
+        "Worship Leader": [
+          "Will Vaughan"
+        ],
+        "Host": [
+          "Todd Singletary"
+        ]
+      },
+      "2027-02-14": {
+        "Bass Guitar": [
+          "Camden Cunningham"
+        ],
+        "Drums": [
+          "Chris Davis"
+        ],
+        "Electric Guitar": [],
+        "Keys": [
+          "Laura Lynn King"
+        ],
+        "Strings": [
+          "Brittany Saunders"
+        ],
+        "Vocals": [
+          "Catherine Peaden",
+          "Shelby Rice"
+        ],
+        "Worship Leader": [
+          "Will Vaughan"
+        ],
+        "Host": [
+          "Todd Singletary"
+        ]
+      },
+      "2027-02-21": {
+        "Bass Guitar": [
+          "Tony White"
+        ],
+        "Drums": [
+          "Brandon Barrieau"
+        ],
+        "Electric Guitar": [
+          "Tyler Poythress"
+        ],
+        "Keys": [
+          "Adam Satterfield"
+        ],
+        "Strings": [],
+        "Vocals": [
+          "Heather Nichols",
+          "Jenn Davis"
+        ],
+        "Worship Leader": [
+          "Will Vaughan"
+        ],
+        "Host": [
+          "Todd Singletary"
+        ]
+      },
+      "2027-02-28": {
+        "Bass Guitar": [
+          "Scott Lundin"
+        ],
+        "Drums": [
+          "Keegan Davis"
+        ],
+        "Electric Guitar": [
+          "Garrett DuBose"
+        ],
+        "Keys": [
+          "Francies Snoap"
+        ],
+        "Strings": [],
+        "Vocals": [
+          "Hannah Williams"
+        ],
+        "Worship Leader": [
+          "Will Vaughan"
+        ],
+        "Host": [
+          "Todd Singletary"
+        ]
+      }
     },
     "maxReturnDate": "2027-03-01",
     "tonyParity": 0,
