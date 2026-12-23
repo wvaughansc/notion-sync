@@ -20,7 +20,7 @@ export const ROSTER = {
   'Bass Guitar': ['Tony White', 'Scott Lundin', 'Garrett DuBose', 'Camden Cunningham'],
   'Drums': ['Chris Davis', 'Brandon Barrieau', 'Tyler King', 'Keegan Davis'],
   'Electric Guitar': ['Garrett DuBose', 'Tyler Poythress'],
-  'Keys': ['Laura Lynn King', 'Adam Satterfield', 'Francies Snoap', 'Rachel Asire'],
+  'Keys': ['Laura Lynn King', 'Adam Satterfield', 'Francies Snoap', 'Rachel Asire', 'Max Borden'],
   'Strings': ['Brittany Saunders'],
   'Vocals': ['Catherine Peaden', 'Hannah Williams', 'Heather Nichols', 'Jenn Davis', 'Lindsey Sunde', 'Shelby Rice'],
   'Worship Leader': ['Will Vaughan', 'Max Borden'],
@@ -880,6 +880,43 @@ export function buildContext(data, availability) {
   }
   if (latestEnd) maxReturnDate = addDays(latestEnd, 1);
 
+  // Max Borden leads in place of Will once a month, not every Sunday. Pick one
+  // available Sunday (first free Sunday by default), or keep an existing Max
+  // assignment if Planning Center already has one.
+  let maxLeaderDate = null;
+  const existingMaxWL = sundays.find((date) => (existingSlots[date]['Worship Leader'] || []).includes(ALTERNATE_LEADER));
+  if (existingMaxWL) {
+    maxLeaderDate = existingMaxWL;
+  } else {
+    const fixedMaxDates = [];
+    for (const date of sundays) {
+      for (const position of POSITIONS) {
+        if ((existingSlots[date][position] || []).includes(ALTERNATE_LEADER)) fixedMaxDates.push(date);
+      }
+    }
+    const candidates = [];
+    for (const date of sundays) {
+      if (maxReturnDate && date < maxReturnDate) continue;
+      const info = availabilityMap[ALTERNATE_LEADER][date];
+      if (info.confirmedBlockouts.length || info.actualConflicts.length) continue;
+      const fixedWL = existingSlots[date]['Worship Leader'] || [];
+      if (fixedWL.some((n) => n !== DEFAULT_LEADER)) continue;
+      if (POSITIONS.some((p) => p !== 'Worship Leader' && (existingSlots[date][p] || []).includes(ALTERNATE_LEADER))) continue;
+      if (date === sundays[0] && prevLastSunday && diffDays(prevLastSunday, date) === 7 && prevLastSundayPeople.includes(ALTERNATE_LEADER)) continue;
+      if (date === sundays[sundays.length - 1] && nextFirstSunday && diffDays(date, nextFirstSunday) === 7 && nextFirstSundayPeople.includes(ALTERNATE_LEADER)) continue;
+      if (fixedMaxDates.some((d) => Math.abs(diffDays(d, date)) === 7)) continue;
+      let score = 0;
+      if (info.unconfirmedBlockouts.length) score += 250;
+      if ((info.unconfirmedCommitments || []).some((c) => c.overlaps)) score += 250;
+      else if ((info.unconfirmedCommitments || []).length) score += 40;
+      if ((info.otherCommitments || []).length) score += 60;
+      if ((info.potentialConflicts || []).length) score += 120;
+      candidates.push({ date, score });
+    }
+    candidates.sort((a, b) => a.score - b.score || a.date.localeCompare(b.date));
+    if (candidates.length) maxLeaderDate = candidates[0].date;
+  }
+
   // Tony White's every-other-week bass rotation. If he played the last Sunday of
   // the previous month, he rests on the first Sunday of this month.
   const tonyPlayedLast = prevLastSundayPeople.includes('Tony White');
@@ -908,6 +945,7 @@ export function buildContext(data, availability) {
     existing,
     existingSlots,
     maxReturnDate,
+    maxLeaderDate,
     tonyParity,
     tonyExpectedDates,
     tonyPlayedPrevLast: tonyPlayedLast,
@@ -967,14 +1005,12 @@ function personBasePenalty(ctx, state, date, person, position) {
   if (position === 'Bass Guitar' && person === 'Scott Lundin') pen += 2;
   if (position === 'Drums' && person === 'Scott Lundin') pen += 20;
   if (position === 'Strings' && person === 'Brittany Saunders' && count >= 1) pen += 45;
+  if (position === 'Keys' && person === ALTERNATE_LEADER && ctx.maxLeaderDate) pen += 60;
   return pen;
 }
 
 function chooseLeader(ctx, date) {
-  const maxBlocked = isHardBlocked(ctx, 'Max Borden', date);
-  const afterReturn = !ctx.maxReturnDate || date >= ctx.maxReturnDate;
-  if (!maxBlocked && afterReturn) return ALTERNATE_LEADER;
-  return DEFAULT_LEADER;
+  return ctx.maxLeaderDate === date ? ALTERNATE_LEADER : DEFAULT_LEADER;
 }
 
 function candidateList(ctx, state, date, people, position, extraFilter) {
@@ -997,6 +1033,10 @@ function buildSundayOptions(ctx, state, date, index) {
   const ex = (ctx.existingSlots && ctx.existingSlots[date]) || {};
   const fixed = {};
   for (const position of POSITIONS) fixed[position] = (ex[position] || []).slice();
+  // On Max's one leadership Sunday, replace a Will-only Planning Center entry.
+  if (ctx.maxLeaderDate === date && fixed['Worship Leader'].length && fixed['Worship Leader'].every((n) => n === DEFAULT_LEADER)) {
+    fixed['Worship Leader'] = [];
+  }
   const fixedNames = [];
   for (const position of POSITIONS) {
     for (const name of fixed[position]) {
@@ -1070,7 +1110,7 @@ function buildSundayOptions(ctx, state, date, index) {
   if (fixed['Keys'].length) {
     keyOpts = [{ names: [], penalty: 0 }];
   } else {
-    keyOpts = candidateList(ctx, state, date, ROSTER['Keys'], 'Keys', (p) => !isFixed(p))
+    keyOpts = candidateList(ctx, state, date, ROSTER['Keys'], 'Keys', (p) => !isFixed(p) && !leaderAdd.names.includes(p) && !hostAdd.names.includes(p))
       .slice(0, 4)
       .map((c) => ({ names: [c.name], penalty: c.penalty }));
     if (!keyOpts.length) keyOpts.push({ names: [], penalty: 2000 });
@@ -1130,7 +1170,9 @@ function buildSundayOptions(ctx, state, date, index) {
           for (const opt of optOpts) {
             const added = [...bass.names, ...drums.names, ...keys.names, ...voc.names, ...opt.names];
             if (new Set(added).size !== added.length) continue;
-            if (added.some((n) => isFixed(n))) continue;
+            const allAdded = [...leaderAdd.names, ...hostAdd.names, ...added];
+            if (new Set(allAdded).size !== allAdded.length) continue;
+            if (allAdded.some((n) => isFixed(n))) continue;
             const dayNames = [...fixedNames, ...added];
             if (dayNames.includes('Tyler King') && dayNames.includes('Laura Lynn King')) continue; // absolute
             let pen = fixedPenalty + bass.penalty + drums.penalty + keys.penalty + voc.penalty + opt.penalty;
@@ -1517,21 +1559,52 @@ export function checkSchedule(schedule, ctx) {
     }
   }
 
-  // Max Borden replaces Will after his blockout ends
+  // Max Borden: keys player OR worship leader, usually replaces Will once a month
+  const maxWL = [];
+  const maxKeys = [];
   for (const date of sundays) {
-    if (!ctx.maxReturnDate || date < ctx.maxReturnDate) continue;
-    if (isHardBlocked(ctx, 'Max Borden', date)) continue;
-    if (!slotNames(schedule[date] || {}, 'Worship Leader').includes('Max Borden')) {
-      add(
-        'attention',
-        'Max Borden replacement',
-        `${date}: Max Borden is available after his blockout but is not scheduled as Worship Leader. He should replace Will Vaughan when available.`,
-        { date, person: 'Max Borden', position: 'Worship Leader' }
-      );
-    }
+    const slots = schedule[date] || {};
+    if (slotNames(slots, 'Worship Leader').includes('Max Borden')) maxWL.push(date);
+    if (slotNames(slots, 'Keys').includes('Max Borden')) maxKeys.push(date);
   }
-  if (ctx.maxReturnDate && ctx.maxReturnDate <= `${ctx.month}-${pad2(daysInMonth(parseMonth(ctx.month).year, parseMonth(ctx.month).month))}`) {
-    add('note', 'Max Borden availability', `Max Borden's blockout ends before ${ctx.maxReturnDate}; he should lead from ${ctx.maxReturnDate} onward.`, { person: 'Max Borden' });
+  if (maxWL.length > 1) {
+    add(
+      'attention',
+      'Max Borden leadership',
+      `Max Borden is scheduled as Worship Leader ${maxWL.length} times in ${ctx.monthLabel} (${maxWL.join(', ')}). He usually replaces Will Vaughan once a month.`,
+      { person: 'Max Borden' }
+    );
+  }
+  if (maxWL.length && maxKeys.length) {
+    add(
+      'attention',
+      'Max Borden role',
+      `Max Borden is scheduled as Worship Leader (${maxWL.join(', ')}) and Keys (${maxKeys.join(', ')}) in ${ctx.monthLabel}. He is a keys player or a worship leader; use him in one role when possible.`,
+      { person: 'Max Borden' }
+    );
+  }
+  const maxEligibleDates = sundays.filter((date) => {
+    if (ctx.maxReturnDate && date < ctx.maxReturnDate) return false;
+    const a = availFor(ctx, 'Max Borden', date);
+    if (a.confirmedBlockouts.length || a.actualConflicts.length) return false;
+    const ex = ((ctx.existingSlots || {})[date]) || {};
+    if (POSITIONS.some((p) => p !== 'Worship Leader' && (ex[p] || []).includes('Max Borden'))) return false;
+    if (date === sundays[0] && ctx.prevLastSunday && ctx.prevLastSundayPeople && diffDays(ctx.prevLastSunday, date) === 7 && ctx.prevLastSundayPeople.includes('Max Borden')) return false;
+    if (date === sundays[sundays.length - 1] && ctx.nextFirstSunday && (ctx.nextFirstSundayPeople || []).includes('Max Borden') && diffDays(date, ctx.nextFirstSunday) === 7) return false;
+    return true;
+  });
+  if (!maxWL.length && maxEligibleDates.length) {
+    add(
+      'attention',
+      'Max Borden leadership',
+      `Max Borden is available this month but is not scheduled as Worship Leader. He usually replaces Will Vaughan once a month (for example on ${maxEligibleDates[0]}).`,
+      { person: 'Max Borden', date: maxEligibleDates[0], position: 'Worship Leader' }
+    );
+  }
+  if (!maxWL.length && !maxEligibleDates.length) {
+    add('note', 'Max Borden availability', `Max Borden has no available Sunday to lead ${ctx.monthLabel}.`, { person: 'Max Borden' });
+  } else if (ctx.maxReturnDate && ctx.maxLeaderDate && ctx.maxLeaderDate >= ctx.maxReturnDate) {
+    add('note', 'Max Borden availability', `Max Borden returns from his blockout on ${ctx.maxReturnDate} and is scheduled to lead on ${ctx.maxLeaderDate}.`, { person: 'Max Borden' });
   }
 
   // Notes about other non-overlapping commitments on a scheduled day (kept for
@@ -1583,7 +1656,7 @@ export function checkSchedule(schedule, ctx) {
   }
   const room = [...zero, ...once].filter((w) => w.person !== 'Max Borden').map((w) => w.person);
   if (room.length) points.push(`Room to serve more: ${room.join(', ')} ${room.length === 1 ? 'has' : 'have'} 0–1 assignment${room.length === 1 ? '' : 's'} this month.`);
-  if (zero.some((w) => w.person === 'Max Borden')) points.push('Max Borden has 0 assignments; his blockout limits his availability this month.');
+  if (zero.some((w) => w.person === 'Max Borden')) points.push('Max Borden has 0 assignments this month.');
   const availIssues = attention.filter((v) =>
     ['Confirmed blockout', 'Unconfirmed blockout', 'Existing commitment conflict', 'Unconfirmed commitment', 'Unconfirmed commitment conflict', 'Possible commitment conflict', 'Same-day commitment (review)'].includes(v.category)
   );
@@ -1595,9 +1668,12 @@ export function checkSchedule(schedule, ctx) {
   let keptCount = 0;
   let keptUnconfirmed = 0;
   for (const date of ctx.sundays || []) {
-    const slots = (ctx.existingSlots || {})[date] || {};
+    const slots = schedule[date] || {};
+    const ex = (ctx.existingSlots || {})[date] || {};
     for (const position of POSITIONS) {
-      for (const name of slots[position] || []) {
+      const exNames = ex[position] || [];
+      for (const name of slotNames(slots, position)) {
+        if (!exNames.includes(name)) continue;
         keptCount++;
         const entry = ((ctx.existing || {})[date] || []).find((m) => m.name === name && m.position === position && !m.shadow);
         if (entry && entry.status === 'unconfirmed') keptUnconfirmed++;
@@ -1672,6 +1748,7 @@ export function buildOutput(data, availability, opts) {
       existing: ctx.existing,
       existingSlots: ctx.existingSlots,
       maxReturnDate: ctx.maxReturnDate,
+      maxLeaderDate: ctx.maxLeaderDate,
       tonyParity: ctx.tonyParity,
       tonyExpectedDates: ctx.tonyExpectedDates,
       tonyPlayedPrevLast: ctx.tonyPlayedPrevLast,
