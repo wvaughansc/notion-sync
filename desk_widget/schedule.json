@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T17:03:27.421Z",
+  "generatedAt": "2026-12-23T17:05:48.355Z",
   "church": "Greer Adult Worship",
   "month": "2027-02",
   "monthLabel": "February 2027",
@@ -100,7 +100,9 @@
       "Drums": [
         "Brandon Barrieau"
       ],
-      "Electric Guitar": [],
+      "Electric Guitar": [
+        "Tyler Poythress"
+      ],
       "Keys": [
         "Laura Lynn King"
       ],
@@ -217,10 +219,10 @@
     {
       "person": "Tyler Poythress",
       "previous": 2,
-      "proposed": 1,
-      "positions": "Electric Guitar",
+      "proposed": 2,
+      "positions": "Electric Guitar ×2",
       "positionsMap": {
-        "Electric Guitar": 1
+        "Electric Guitar": 2
       },
       "previousPositions": {
         "Electric Guitar": 2
@@ -419,7 +421,7 @@
     "points": [
       "The schedule is reasonably balanced. Nobody outside Will Vaughan and Todd Singletary is above 2 assignments, and everyone on the team is used at most twice.",
       "Serving too frequently: Will Vaughan leads 4 Sundays and Todd Singletary hosts 4 Sundays; both are expected weekly roles.",
-      "Room to serve more: Camden Cunningham, Garrett DuBose, Chris Davis, Brandon Barrieau, Tyler King, Keegan Davis, Tyler Poythress, Laura Lynn King, Adam Satterfield, Francies Snoap, Rachel Asire, Brittany Saunders, Catherine Peaden, Heather Nichols, Lindsey Sunde, Shelby Rice have 0–1 assignments this month.",
+      "Room to serve more: Camden Cunningham, Garrett DuBose, Chris Davis, Brandon Barrieau, Tyler King, Keegan Davis, Laura Lynn King, Adam Satterfield, Francies Snoap, Rachel Asire, Brittany Saunders, Catherine Peaden, Heather Nichols, Lindsey Sunde, Shelby Rice have 0–1 assignments this month.",
       "Max Borden has 0 assignments; his blockout limits his availability this month.",
       "Availability compromises: 1 flagged item involve blockouts or other commitments. Review the exceptions above.",
       "Before entering the schedule, review the 1 flagged item above.",
@@ -431,7 +433,7 @@
     "attention": 1,
     "notes": 2
   },
-  "solverPenalty": 830.5,
+  "solverPenalty": 787.5,
   "context": {
     "prevWorkload": {
       "Tony White": 2,
