@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T18:07:34.519Z",
+  "generatedAt": "2026-12-23T18:17:47.570Z",
   "church": "Greer Adult Worship",
   "month": "2027-03",
   "monthLabel": "March 2027",
@@ -62,7 +62,7 @@
         "Lindsey Sunde"
       ],
       "Worship Leader": [
-        "Max Borden"
+        "Will Vaughan"
       ],
       "Host": [
         "Todd Singletary"
@@ -87,7 +87,7 @@
         "Jenn Davis"
       ],
       "Worship Leader": [
-        "Max Borden"
+        "Will Vaughan"
       ],
       "Host": [
         "Todd Singletary"
@@ -112,7 +112,7 @@
         "Hannah Williams"
       ],
       "Worship Leader": [
-        "Max Borden"
+        "Will Vaughan"
       ],
       "Host": [
         "Todd Singletary"
@@ -277,6 +277,16 @@
       }
     },
     {
+      "person": "Max Borden",
+      "previous": 0,
+      "proposed": 1,
+      "positions": "Worship Leader",
+      "positionsMap": {
+        "Worship Leader": 1
+      },
+      "previousPositions": {}
+    },
+    {
       "person": "Brittany Saunders",
       "previous": 1,
       "proposed": 1,
@@ -363,22 +373,14 @@
     {
       "person": "Will Vaughan",
       "previous": 4,
-      "proposed": 0,
-      "positions": "—",
-      "positionsMap": {},
+      "proposed": 3,
+      "positions": "Worship Leader ×3",
+      "positionsMap": {
+        "Worship Leader": 3
+      },
       "previousPositions": {
         "Worship Leader": 4
       }
-    },
-    {
-      "person": "Max Borden",
-      "previous": 0,
-      "proposed": 4,
-      "positions": "Worship Leader ×4",
-      "positionsMap": {
-        "Worship Leader": 4
-      },
-      "previousPositions": {}
     },
     {
       "person": "Todd Singletary",
@@ -395,54 +397,33 @@
   ],
   "violations": [
     {
-      "severity": "attention",
-      "category": "More than two assignments",
-      "message": "Max Borden has 4 assignments in March 2027. Three or more should be avoided unless necessary.",
-      "person": "Max Borden"
-    },
-    {
-      "severity": "attention",
-      "category": "Consecutive Sundays",
-      "message": "Max Borden is scheduled on consecutive Sundays: 2027-03-07 and 2027-03-14.",
-      "person": "Max Borden",
-      "date": "2027-03-14"
-    },
-    {
-      "severity": "attention",
-      "category": "Consecutive Sundays",
-      "message": "Max Borden is scheduled on consecutive Sundays: 2027-03-14 and 2027-03-21.",
-      "person": "Max Borden",
-      "date": "2027-03-21"
-    },
-    {
-      "severity": "attention",
-      "category": "Consecutive Sundays",
-      "message": "Max Borden is scheduled on consecutive Sundays: 2027-03-21 and 2027-03-28.",
-      "person": "Max Borden",
-      "date": "2027-03-28"
-    },
-    {
       "severity": "note",
       "category": "Weekly role",
       "message": "Todd Singletary has 4 assignments in March 2027; this is expected for the Host role.",
       "person": "Todd Singletary"
+    },
+    {
+      "severity": "note",
+      "category": "Weekly role",
+      "message": "Will Vaughan has 3 assignments in March 2027; this is expected for the default Worship Leader role.",
+      "person": "Will Vaughan"
     }
   ],
   "recommendation": {
-    "balanced": false,
+    "balanced": true,
     "points": [
-      "Workload needs attention: Max Borden (4) has three or more assignments this month.",
-      "Serving too frequently: Will Vaughan leads 0 Sundays and Todd Singletary hosts 4 Sundays; both are expected weekly roles.",
-      "Room to serve more: Will Vaughan, Scott Lundin, Garrett DuBose, Camden Cunningham, Chris Davis, Brandon Barrieau, Tyler King, Keegan Davis, Laura Lynn King, Adam Satterfield, Francies Snoap, Rachel Asire, Brittany Saunders, Heather Nichols, Jenn Davis, Lindsey Sunde, Shelby Rice have 0–1 assignments this month.",
+      "The schedule is reasonably balanced. Nobody outside Will Vaughan and Todd Singletary is above 2 assignments, and everyone on the team is used at most twice.",
+      "Serving too frequently: Will Vaughan leads 3 Sundays and Todd Singletary hosts 4 Sundays; both are expected weekly roles.",
+      "Room to serve more: Scott Lundin, Garrett DuBose, Camden Cunningham, Chris Davis, Brandon Barrieau, Tyler King, Keegan Davis, Laura Lynn King, Adam Satterfield, Francies Snoap, Rachel Asire, Brittany Saunders, Heather Nichols, Jenn Davis, Lindsey Sunde, Shelby Rice have 0–1 assignments this month.",
       "No availability compromises: no confirmed blockout or actual commitment conflict is being ignored.",
-      "Before entering the schedule, review the 4 flagged items above.",
+      "No changes are recommended before entering the schedule in Planning Center.",
       "Enter the final schedule in Planning Center by hand. This tool is read-only and never writes to Planning Center."
     ]
   },
   "summary": {
     "critical": 0,
-    "attention": 4,
-    "notes": 1
+    "attention": 0,
+    "notes": 2
   },
   "solverPenalty": 156,
   "context": {
@@ -460,6 +441,7 @@
       "Adam Satterfield": 1,
       "Francies Snoap": 1,
       "Rachel Asire": 1,
+      "Max Borden": 0,
       "Brittany Saunders": 1,
       "Catherine Peaden": 1,
       "Hannah Williams": 1,
@@ -468,7 +450,6 @@
       "Lindsey Sunde": 1,
       "Shelby Rice": 1,
       "Will Vaughan": 4,
-      "Max Borden": 0,
       "Todd Singletary": 4
     },
     "prevPositions": {
@@ -511,6 +492,7 @@
       "Rachel Asire": {
         "Keys": 1
       },
+      "Max Borden": {},
       "Brittany Saunders": {
         "Strings": 1
       },
@@ -535,7 +517,6 @@
       "Will Vaughan": {
         "Worship Leader": 4
       },
-      "Max Borden": {},
       "Todd Singletary": {
         "Host": 4
       }
@@ -1009,6 +990,40 @@
           "otherCommitments": []
         }
       },
+      "Max Borden": {
+        "2027-03-07": {
+          "confirmedBlockouts": [],
+          "unconfirmedBlockouts": [],
+          "actualConflicts": [],
+          "potentialConflicts": [],
+          "unconfirmedCommitments": [],
+          "otherCommitments": []
+        },
+        "2027-03-14": {
+          "confirmedBlockouts": [],
+          "unconfirmedBlockouts": [],
+          "actualConflicts": [],
+          "potentialConflicts": [],
+          "unconfirmedCommitments": [],
+          "otherCommitments": []
+        },
+        "2027-03-21": {
+          "confirmedBlockouts": [],
+          "unconfirmedBlockouts": [],
+          "actualConflicts": [],
+          "potentialConflicts": [],
+          "unconfirmedCommitments": [],
+          "otherCommitments": []
+        },
+        "2027-03-28": {
+          "confirmedBlockouts": [],
+          "unconfirmedBlockouts": [],
+          "actualConflicts": [],
+          "potentialConflicts": [],
+          "unconfirmedCommitments": [],
+          "otherCommitments": []
+        }
+      },
       "Brittany Saunders": {
         "2027-03-07": {
           "confirmedBlockouts": [],
@@ -1315,40 +1330,6 @@
           "otherCommitments": []
         }
       },
-      "Max Borden": {
-        "2027-03-07": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-03-14": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-03-21": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        },
-        "2027-03-28": {
-          "confirmedBlockouts": [],
-          "unconfirmedBlockouts": [],
-          "actualConflicts": [],
-          "potentialConflicts": [],
-          "unconfirmedCommitments": [],
-          "otherCommitments": []
-        }
-      },
       "Todd Singletary": {
         "2027-03-07": {
           "confirmedBlockouts": [],
@@ -1428,6 +1409,7 @@
       }
     },
     "maxReturnDate": null,
+    "maxLeaderDate": "2027-03-07",
     "tonyParity": 0,
     "tonyExpectedDates": [
       "2027-03-07",
