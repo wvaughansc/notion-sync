@@ -40,13 +40,22 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Choose month
+        id: month
+        run: |
+          MONTH="${{ inputs.month }}"
+          # On a code push, refresh the month the page is already showing.
+          if [ -z "$MONTH" ] && [ "${GITHUB_EVENT_NAME}" = "push" ] && [ -f desk_widget/schedule.json ]; then
+            MONTH=$(node -e "try{console.log(require('./desk_widget/schedule.json').month||'')}catch(e){console.log('')}")
+          fi
+          echo "month=$MONTH" >> "$GITHUB_OUTPUT"
       - name: Fetch Planning Center data (read-only)
         run: node scheduler/fetch-pco.mjs
         env:
           PCO_CLIENT_ID: ${{ secrets.PCO_CLIENT_ID }}
           PCO_CLIENT_SECRET: ${{ secrets.PCO_CLIENT_SECRET }}
           PCO_SERVICE_TYPE_ID: ${{ secrets.PCO_SERVICE_TYPE_ID }}
-          MONTH: ${{ inputs.month }}
+          MONTH: ${{ steps.month.outputs.month }}
       - name: Build proposed schedule
         run: node scheduler/build.mjs
       - name: Commit schedule data
