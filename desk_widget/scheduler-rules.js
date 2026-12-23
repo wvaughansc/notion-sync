@@ -839,8 +839,8 @@ export function buildContext(data, availability) {
         if (c.status === 'unconfirmed') info.unconfirmedCommitments.push({ ...rec, overlaps: true });
         else info.actualConflicts.push(rec);
       } else if (overlaps === false) {
-        info.otherCommitments.push(rec);
         if (c.status === 'unconfirmed') info.unconfirmedCommitments.push({ ...rec, overlaps: false });
+        else info.otherCommitments.push(rec);
       } else {
         if (c.status === 'unconfirmed') info.unconfirmedCommitments.push({ ...rec, overlaps: false, noTimes: true });
         else info.potentialConflicts.push({ ...rec, noTimes: true });
@@ -1089,8 +1089,30 @@ function buildSundayOptions(ctx, state, date, index) {
     });
   }
   combos.sort((a, b) => a.penalty - b.penalty);
-  // Keep a few alternatives per state so the beam does not collapse to one shape.
-  return combos.slice(0, 14);
+  // Keep alternatives for every drummer, not just the cheapest one this week.
+  // Otherwise a scarce drummer like Keegan Davis is always spent on the first
+  // Sunday and a later consecutive assignment cannot be avoided.
+  const chosen = [];
+  const seenCombo = new Set();
+  const addCombo = (c) => {
+    if (seenCombo.has(c)) return;
+    seenCombo.add(c);
+    chosen.push(c);
+  };
+  const perDrummer = new Map();
+  for (const c of combos) {
+    const key = (c.slots.Drums && c.slots.Drums[0]) || 'none';
+    const count = perDrummer.get(key) || 0;
+    if (count >= 8) continue;
+    perDrummer.set(key, count + 1);
+    addCombo(c);
+  }
+  for (const c of combos) {
+    if (chosen.length >= 52) break;
+    addCombo(c);
+  }
+  chosen.sort((a, b) => a.penalty - b.penalty);
+  return chosen;
 }
 
 export function solveSchedule(ctx) {
@@ -1130,7 +1152,7 @@ export function solveSchedule(ctx) {
       if (seen.has(sig)) continue;
       seen.add(sig);
       kept.push(s);
-      if (kept.length >= 100) break;
+      if (kept.length >= 140) break;
     }
     states = kept.length ? kept : states;
   }
