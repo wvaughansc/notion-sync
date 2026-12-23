@@ -19,7 +19,6 @@ on:
       - "scheduler/**"
       - ".github/workflows/worship-schedule.yml"
       - "desk_widget/scheduler-rules.js"
-      - "desk_widget/schedule.html"
 
 permissions:
   contents: write   # commit desk_widget/schedule.json
