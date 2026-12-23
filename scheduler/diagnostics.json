@@ -1,9 +1,20 @@
 {
-  "generatedAt": "2026-12-23T16:41:24.517Z",
-  "typeId": "1620967",
+  "generatedAt": "2026-12-23T16:42:38.203Z",
   "calls": [
     {
-      "path": "/service_types/1620967/plans?filter=after&after=2026-11-20T00:00:00Z&per_page=100",
+      "path": "/people?where[first_name]=Will&where[last_name]=Vaughan&per_page=10",
+      "status": 200
+    },
+    {
+      "path": "/people?where[search_name]=Vaughan&per_page=10",
+      "status": 200
+    },
+    {
+      "path": "/people?search=Vaughan&per_page=10",
+      "status": 200
+    },
+    {
+      "path": "/people?per_page=2",
       "status": 200
     },
     {
@@ -11,87 +22,17 @@
       "status": 200
     },
     {
-      "path": "/plans/92197649/plan_times?per_page=20",
-      "status": 200
+      "path": "/people/undefined/blockouts?per_page=100",
+      "status": 404,
+      "error": "{\"errors\":[{\"status\":\"404\",\"title\":\"Not Found\",\"detail\":\"The resource you requested could not be found\"}]}"
     },
     {
-      "path": "/service_types/1620967/plans/92197650/team_members?per_page=100",
-      "status": 200
+      "path": "/people/undefined/schedules?filter=future&per_page=100&order=starts_at",
+      "status": 404,
+      "error": "{\"errors\":[{\"status\":\"404\",\"title\":\"Not Found\",\"detail\":\"The resource you requested could not be found\"}]}"
     },
     {
-      "path": "/plans/92197650/plan_times?per_page=20",
-      "status": 200
-    },
-    {
-      "path": "/service_types/1620967/plans/92197651/team_members?per_page=100",
-      "status": 200
-    },
-    {
-      "path": "/plans/92197651/plan_times?per_page=20",
-      "status": 200
-    },
-    {
-      "path": "/service_types/1620967/plans/92197652/team_members?per_page=100",
-      "status": 200
-    },
-    {
-      "path": "/plans/92197652/plan_times?per_page=20",
-      "status": 200
-    },
-    {
-      "path": "/service_types/1620967/plans/92197653/team_members?per_page=100",
-      "status": 200
-    },
-    {
-      "path": "/plans/92197653/plan_times?per_page=20",
-      "status": 200
-    },
-    {
-      "path": "/service_types/1620967/plans/92197654/team_members?per_page=100",
-      "status": 200
-    },
-    {
-      "path": "/plans/92197654/plan_times?per_page=20",
-      "status": 200
-    },
-    {
-      "path": "/service_types/1620967/plans/93452581/team_members?per_page=100",
-      "status": 200
-    },
-    {
-      "path": "/plans/93452581/plan_times?per_page=20",
-      "status": 200
-    },
-    {
-      "path": "/service_types/1620967/plans/93452582/team_members?per_page=100",
-      "status": 200
-    },
-    {
-      "path": "/plans/93452582/plan_times?per_page=20",
-      "status": 200
-    },
-    {
-      "path": "/service_types/1620967/plans/93452583/team_members?per_page=100",
-      "status": 200
-    },
-    {
-      "path": "/plans/93452583/plan_times?per_page=20",
-      "status": 200
-    },
-    {
-      "path": "/service_types/1620967/plans/93452584/team_members?per_page=100",
-      "status": 200
-    },
-    {
-      "path": "/plans/93452584/plan_times?per_page=20",
-      "status": 200
-    },
-    {
-      "path": "/service_types/1620967/plans/93452585/team_members?per_page=100",
-      "status": 200
-    },
-    {
-      "path": "/plans/93452585/plan_times?per_page=20",
+      "path": "/service_types/1620967/plans?filter=after&after=2027-01-25T00:00:00Z&per_page=20",
       "status": 200
     },
     {
@@ -99,15 +40,7 @@
       "status": 200
     },
     {
-      "path": "/plans/94184055/plan_times?per_page=20",
-      "status": 200
-    },
-    {
       "path": "/service_types/1620967/plans/94184056/team_members?per_page=100",
-      "status": 200
-    },
-    {
-      "path": "/plans/94184056/plan_times?per_page=20",
       "status": 200
     },
     {
@@ -115,1721 +48,327 @@
       "status": 200
     },
     {
-      "path": "/plans/94184057/plan_times?per_page=20",
-      "status": 200
-    },
-    {
       "path": "/service_types/1620967/plans/94184058/team_members?per_page=100",
       "status": 200
     },
     {
-      "path": "/plans/94184058/plan_times?per_page=20",
-      "status": 200
-    },
-    {
-      "path": "/service_types/1620967/team_positions?per_page=100",
-      "status": 200
-    },
-    {
-      "path": "/people?where[search_name]=Will%20Vaughan&per_page=10",
-      "status": 200
-    },
-    {
-      "path": "/people/164870122/blockouts?per_page=100",
-      "status": 200
-    },
-    {
-      "path": "/people?where[search_name]=Tyler%20King&per_page=10",
-      "status": 200
-    },
-    {
-      "path": "/people/164870122/blockouts?per_page=100",
-      "status": 200
-    },
-    {
-      "path": "/people?where[search_name]=Max%20Borden&per_page=10",
-      "status": 200
-    },
-    {
-      "path": "/people/164870122/blockouts?per_page=100",
-      "status": 200
-    },
-    {
-      "path": "/people?where[search_name]=Tony%20White&per_page=10",
-      "status": 200
-    },
-    {
-      "path": "/people/164870122/blockouts?per_page=100",
-      "status": 200
-    },
-    {
-      "path": "/people?where[search_name]=Brittany%20Saunders&per_page=10",
-      "status": 200
-    },
-    {
-      "path": "/people/164870122/blockouts?per_page=100",
-      "status": 200
+      "path": "/people/undefined/blockouts?per_page=100",
+      "status": 404,
+      "error": "{\"errors\":[{\"status\":\"404\",\"title\":\"Not Found\",\"detail\":\"The resource you requested could not be found\"}]}"
     }
   ],
-  "plans": [
+  "lookups": {
+    "firstLast": {
+      "total": 2893,
+      "names": [
+        "164870122:Austin Walker",
+        "165635662:Hudson Tankersley",
+        "166886660:Brian Darnell",
+        "166886716:Nathan Cousins",
+        "166886784:Vicki Williams",
+        "166886829:Kenzie Lusk",
+        "166886868:Robert Andrews",
+        "166886904:Jeff Eenigenburg",
+        "166886952:Daniel Pastran",
+        "166886975:Richie Blanton"
+      ]
+    },
+    "searchName": {
+      "total": 2893,
+      "names": [
+        "164870122:Austin Walker",
+        "165635662:Hudson Tankersley",
+        "166886660:Brian Darnell",
+        "166886716:Nathan Cousins",
+        "166886784:Vicki Williams",
+        "166886829:Kenzie Lusk",
+        "166886868:Robert Andrews",
+        "166886904:Jeff Eenigenburg",
+        "166886952:Daniel Pastran",
+        "166886975:Richie Blanton"
+      ]
+    },
+    "search": {
+      "total": 2893,
+      "names": [
+        "164870122:Austin Walker",
+        "165635662:Hudson Tankersley",
+        "166886660:Brian Darnell",
+        "166886716:Nathan Cousins",
+        "166886784:Vicki Williams",
+        "166886829:Kenzie Lusk",
+        "166886868:Robert Andrews",
+        "166886904:Jeff Eenigenburg",
+        "166886952:Daniel Pastran",
+        "166886975:Richie Blanton"
+      ]
+    },
+    "plain": {
+      "total": 2893,
+      "names": [
+        "164870122:Austin Walker",
+        "165635662:Hudson Tankersley"
+      ]
+    }
+  },
+  "teamNames": [
     {
-      "id": "92197649",
-      "sort_date": "2026-11-22T09:00:00Z",
-      "dates": "November 22, 2026",
-      "title": "God Meant it for Good"
+      "name": "Will Vaughan",
+      "pos": "Worship Leader",
+      "status": "C"
     },
     {
-      "id": "92197650",
-      "sort_date": "2026-11-29T09:00:00Z",
-      "dates": "November 29, 2026",
-      "title": "Lament and Gratitude"
+      "name": "Scott Lundin",
+      "pos": "Bass Guitar",
+      "status": "C"
     },
     {
-      "id": "92197651",
-      "sort_date": "2026-12-06T09:00:00Z",
-      "dates": "December 6, 2026",
-      "title": "What Kind of Messiah?"
+      "name": "Keegan Davis",
+      "pos": "Drums",
+      "status": "C"
     },
     {
-      "id": "92197652",
-      "sort_date": "2026-12-13T09:00:00Z",
-      "dates": "December 13, 2026",
-      "title": "The Promise Behind the Names"
+      "name": "Rachel Asire",
+      "pos": "Keys",
+      "status": "C"
     },
     {
-      "id": "92197653",
-      "sort_date": "2026-12-20T09:00:00Z",
-      "dates": "December 20, 2026",
-      "title": "God with Us"
+      "name": "Tyler Poythress",
+      "pos": "Electric Guitar",
+      "status": "C"
     },
     {
-      "id": "92197654",
-      "sort_date": "2026-12-27T11:00:00Z",
-      "dates": "December 27, 2026",
-      "title": "A King Welcomed and Feared"
+      "name": "Todd Singletary",
+      "pos": "Host",
+      "status": "C"
     },
     {
-      "id": "93452581",
-      "sort_date": "2027-01-03T09:00:00Z",
-      "dates": "January 3, 2027",
-      "title": "The Kingdom Has Come Near"
+      "name": "Heather Nichols",
+      "pos": "Vocals",
+      "status": "C"
     },
     {
-      "id": "93452582",
-      "sort_date": "2027-01-10T09:00:00Z",
-      "dates": "January 10, 2027",
-      "title": null
+      "name": "Jenn Davis",
+      "pos": "Vocals",
+      "status": "D"
     },
     {
-      "id": "93452583",
-      "sort_date": "2027-01-17T09:00:00Z",
-      "dates": "January 17, 2027",
-      "title": null
+      "name": "Richard Sharp",
+      "pos": "Audio",
+      "status": "C"
     },
     {
-      "id": "93452584",
-      "sort_date": "2027-01-24T09:00:00Z",
-      "dates": "January 24, 2027",
-      "title": null
+      "name": "Greg Crusco",
+      "pos": "Director",
+      "status": "C"
     },
     {
-      "id": "93452585",
-      "sort_date": "2027-01-31T09:00:00Z",
-      "dates": "January 31, 2027",
-      "title": null
+      "name": "Will Vaughan",
+      "pos": "Resource Download",
+      "status": "C"
     },
+    {
+      "name": "Dean Goddard",
+      "pos": "Slides",
+      "status": "D"
+    },
+    {
+      "name": "CT Richardson",
+      "pos": "Slides",
+      "status": "U"
+    }
+  ],
+  "willBlockouts": "{\"errors\":[{\"status\":\"404\",\"title\":\"Not Found\",\"detail\":\"The resource you requested could not be found\"}]}",
+  "willSchedules": "{\"errors\":[{\"status\":\"404\",\"title\":\"Not Found\",\"detail\":\"The resource you requested could not be found\"}]}",
+  "febPlans": [
     {
       "id": "94184055",
-      "sort_date": "2027-02-07T09:00:00Z",
-      "dates": "February 7, 2027",
-      "title": null
+      "date": "2027-02-07T09:00:00Z",
+      "team": [
+        {
+          "name": "Will Vaughan",
+          "pos": "Worship Leader",
+          "status": "C"
+        },
+        {
+          "name": "Todd Singletary",
+          "pos": "Host",
+          "status": "U"
+        },
+        {
+          "name": "Tony White",
+          "pos": "Bass Guitar",
+          "status": "U"
+        },
+        {
+          "name": "Tyler King",
+          "pos": "Drums",
+          "status": "U"
+        },
+        {
+          "name": "Garrett DuBose",
+          "pos": "Electric Guitar",
+          "status": "U"
+        },
+        {
+          "name": "Rachel Asire",
+          "pos": "Keys",
+          "status": "C"
+        },
+        {
+          "name": "Jenn Davis",
+          "pos": "Vocals",
+          "status": "U"
+        },
+        {
+          "name": "Lindsey Sunde",
+          "pos": "Vocals",
+          "status": "U"
+        }
+      ]
     },
     {
       "id": "94184056",
-      "sort_date": "2027-02-14T09:00:00Z",
-      "dates": "February 14, 2027",
-      "title": null
+      "date": "2027-02-14T09:00:00Z",
+      "team": [
+        {
+          "name": "Will Vaughan",
+          "pos": "Worship Leader",
+          "status": "C"
+        },
+        {
+          "name": "Todd Singletary",
+          "pos": "Host",
+          "status": "U"
+        },
+        {
+          "name": "Camden Cunningham",
+          "pos": "Bass Guitar",
+          "status": "U"
+        },
+        {
+          "name": "Chris Davis",
+          "pos": "Drums",
+          "status": "C"
+        },
+        {
+          "name": "Brittany Saunders",
+          "pos": "Strings",
+          "status": "U"
+        },
+        {
+          "name": "Laura Lynn King",
+          "pos": "Keys",
+          "status": "U"
+        },
+        {
+          "name": "Catherine Peaden",
+          "pos": "Vocals",
+          "status": "U"
+        },
+        {
+          "name": "Shelby Rice",
+          "pos": "Vocals",
+          "status": "C"
+        }
+      ]
     },
     {
       "id": "94184057",
-      "sort_date": "2027-02-21T09:00:00Z",
-      "dates": "February 21, 2027",
-      "title": null
+      "date": "2027-02-21T09:00:00Z",
+      "team": [
+        {
+          "name": "Will Vaughan",
+          "pos": "Worship Leader",
+          "status": "C"
+        },
+        {
+          "name": "Todd Singletary",
+          "pos": "Host",
+          "status": "U"
+        },
+        {
+          "name": "Tony White",
+          "pos": "Bass Guitar",
+          "status": "U"
+        },
+        {
+          "name": "Brandon Barrieau",
+          "pos": "Drums",
+          "status": "U"
+        },
+        {
+          "name": "Tyler Poythress",
+          "pos": "Electric Guitar",
+          "status": "U"
+        },
+        {
+          "name": "Adam Satterfield",
+          "pos": "Keys",
+          "status": "U"
+        },
+        {
+          "name": "Heather Nichols",
+          "pos": "Vocals",
+          "status": "U"
+        },
+        {
+          "name": "Jenn Davis",
+          "pos": "Vocals",
+          "status": "U"
+        }
+      ]
     },
     {
       "id": "94184058",
-      "sort_date": "2027-02-28T09:00:00Z",
-      "dates": "February 28, 2027",
-      "title": null
+      "date": "2027-02-28T09:00:00Z",
+      "team": [
+        {
+          "name": "Will Vaughan",
+          "pos": "Worship Leader",
+          "status": "C"
+        },
+        {
+          "name": "Todd Singletary",
+          "pos": "Host",
+          "status": "U"
+        },
+        {
+          "name": "Scott Lundin",
+          "pos": "Bass Guitar",
+          "status": "C"
+        },
+        {
+          "name": "Keegan Davis",
+          "pos": "Drums",
+          "status": "U"
+        },
+        {
+          "name": "Garrett DuBose",
+          "pos": "Electric Guitar",
+          "status": "U"
+        },
+        {
+          "name": "Fran Snoap",
+          "pos": "Keys",
+          "status": "U"
+        },
+        {
+          "name": "Hannah Williams",
+          "pos": "Vocals",
+          "status": "C"
+        },
+        {
+          "name": "Shelby Rice",
+          "pos": "Vocals",
+          "status": "D"
+        }
+      ]
     }
   ],
-  "plansTotalAfter": 15,
-  "planTeams": {
-    "2026-11-22": [
-      {
-        "name": "Will Vaughan",
-        "pos": "Worship Leader",
-        "status": "C"
-      },
-      {
-        "name": "Scott Lundin",
-        "pos": "Bass Guitar",
-        "status": "C"
-      },
-      {
-        "name": "Keegan Davis",
-        "pos": "Drums",
-        "status": "C"
-      },
-      {
-        "name": "Rachel Asire",
-        "pos": "Keys",
-        "status": "C"
-      },
-      {
-        "name": "Tyler Poythress",
-        "pos": "Electric Guitar",
-        "status": "C"
-      },
-      {
-        "name": "Todd Singletary",
-        "pos": "Host",
-        "status": "C"
-      },
-      {
-        "name": "Heather Nichols",
-        "pos": "Vocals",
-        "status": "C"
-      },
-      {
-        "name": "Jenn Davis",
-        "pos": "Vocals",
-        "status": "D"
-      },
-      {
-        "name": "Richard Sharp",
-        "pos": "Audio",
-        "status": "C"
-      },
-      {
-        "name": "Greg Crusco",
-        "pos": "Director",
-        "status": "C"
-      },
-      {
-        "name": "Will Vaughan",
-        "pos": "Resource Download",
-        "status": "C"
-      },
-      {
-        "name": "Dean Goddard",
-        "pos": "Slides",
-        "status": "D"
-      },
-      {
-        "name": "CT Richardson",
-        "pos": "Slides",
-        "status": "U"
-      }
-    ],
-    "2026-11-29": [
-      {
-        "name": "Will Vaughan",
-        "pos": "Worship Leader",
-        "status": "C"
-      },
-      {
-        "name": "Tony White",
-        "pos": "Bass Guitar",
-        "status": "C"
-      },
-      {
-        "name": "Adam Satterfield",
-        "pos": "Keys",
-        "status": "C"
-      },
-      {
-        "name": "Todd Singletary",
-        "pos": "Host",
-        "status": "C"
-      },
-      {
-        "name": "Shelby Rice",
-        "pos": "Vocals",
-        "status": "C"
-      },
-      {
-        "name": "Rick Martin",
-        "pos": "Director",
-        "status": "D"
-      },
-      {
-        "name": "Derrick Rose",
-        "pos": "Lights",
-        "status": "U"
-      },
-      {
-        "name": "David Fahr",
-        "pos": "Resource Download",
-        "status": "C"
-      },
-      {
-        "name": "Tim Nichols",
-        "pos": "Slides",
-        "status": "U"
-      },
-      {
-        "name": "Greg Crusco",
-        "pos": "Director",
-        "status": "C"
-      },
-      {
-        "name": "Whitney Pund",
-        "pos": "Audio",
-        "status": "C"
-      },
-      {
-        "name": "Brandon Barrieau",
-        "pos": "Drums",
-        "status": "C"
-      }
-    ],
-    "2026-12-06": [
-      {
-        "name": "Will Vaughan",
-        "pos": "Worship Leader",
-        "status": "C"
-      },
-      {
-        "name": "Lindsey Sunde",
-        "pos": "Vocals (Shadow)",
-        "status": "C"
-      },
-      {
-        "name": "Todd Singletary",
-        "pos": "Host",
-        "status": "C"
-      },
-      {
-        "name": "Brandon Barrieau",
-        "pos": "Drums",
-        "status": "C"
-      },
-      {
-        "name": "Brittany Saunders",
-        "pos": "Strings",
-        "status": "C"
-      },
-      {
-        "name": "Catherine Peaden",
-        "pos": "Vocals",
-        "status": "C"
-      },
-      {
-        "name": "Garrett DuBose",
-        "pos": "Bass Guitar",
-        "status": "C"
-      },
-      {
-        "name": "Whitney Pund",
-        "pos": "Audio",
-        "status": "D"
-      },
-      {
-        "name": "Rick Martin",
-        "pos": "Director",
-        "status": "C"
-      },
-      {
-        "name": "Camden Cunningham",
-        "pos": "Resource Download",
-        "status": "C"
-      },
-      {
-        "name": "Adam Satterfield",
-        "pos": "Keys",
-        "status": "C"
-      },
-      {
-        "name": "Richard Sharp",
-        "pos": "Audio",
-        "status": "C"
-      },
-      {
-        "name": "Camden Cunningham",
-        "pos": "Slides",
-        "status": "C"
-      }
-    ],
-    "2026-12-13": [
-      {
-        "name": "Will Vaughan",
-        "pos": "Worship Leader",
-        "status": "C"
-      },
-      {
-        "name": "Todd Singletary",
-        "pos": "Host",
-        "status": "U"
-      },
-      {
-        "name": "Tony White",
-        "pos": "Bass Guitar",
-        "status": "C"
-      },
-      {
-        "name": "Jenn Davis",
-        "pos": "Vocals",
-        "status": "C"
-      },
-      {
-        "name": "Hannah Williams",
-        "pos": "Vocals",
-        "status": "C"
-      },
-      {
-        "name": "Tyler Poythress",
-        "pos": "Electric Guitar",
-        "status": "C"
-      },
-      {
-        "name": "CT Richardson",
-        "pos": "Audio",
-        "status": "C"
-      },
-      {
-        "name": "Beau Asire",
-        "pos": "Director",
-        "status": "C"
-      },
-      {
-        "name": "Justin Asire",
-        "pos": "Lights",
-        "status": "C"
-      },
-      {
-        "name": "David Fahr",
-        "pos": "Resource Download",
-        "status": "D"
-      },
-      {
-        "name": "Dean Goddard",
-        "pos": "Slides",
-        "status": "C"
-      },
-      {
-        "name": "Chris Davis",
-        "pos": "Drums",
-        "status": "C"
-      },
-      {
-        "name": "Fran Snoap",
-        "pos": "Keys",
-        "status": "C"
-      },
-      {
-        "name": "Camden Cunningham",
-        "pos": "Resource Download",
-        "status": "C"
-      }
-    ],
-    "2026-12-20": [
-      {
-        "name": "Will Vaughan",
-        "pos": "Worship Leader",
-        "status": "C"
-      },
-      {
-        "name": "Todd Singletary",
-        "pos": "Host",
-        "status": "C"
-      },
-      {
-        "name": "Rachel Asire",
-        "pos": "Keys",
-        "status": "C"
-      },
-      {
-        "name": "Heather Nichols",
-        "pos": "Vocals",
-        "status": "C"
-      },
-      {
-        "name": "Lindsey Sunde",
-        "pos": "Vocals (Shadow)",
-        "status": "C"
-      },
-      {
-        "name": "Garrett DuBose",
-        "pos": "Electric Guitar",
-        "status": "C"
-      },
-      {
-        "name": "BJ Foster",
-        "pos": "Audio",
-        "status": "C"
-      },
-      {
-        "name": "Philip Rice",
-        "pos": "Director",
-        "status": "C"
-      },
-      {
-        "name": "Weston Rice",
-        "pos": "Lights",
-        "status": "C"
-      },
-      {
-        "name": "Will Vaughan",
-        "pos": "Resource Download",
-        "status": "C"
-      },
-      {
-        "name": "Tyler King",
-        "pos": "Drums",
-        "status": "C"
-      },
-      {
-        "name": "Scott Lundin",
-        "pos": "Bass Guitar",
-        "status": "C"
-      },
-      {
-        "name": "Bruce Landis",
-        "pos": "Slides",
-        "status": "C"
-      }
-    ],
-    "2026-12-27": [
-      {
-        "name": "Will Vaughan",
-        "pos": "Worship Leader",
-        "status": "C"
-      },
-      {
-        "name": "Todd Singletary",
-        "pos": "Host",
-        "status": "U"
-      },
-      {
-        "name": "Brandon Barrieau",
-        "pos": "Drums",
-        "status": "C"
-      },
-      {
-        "name": "Tony White",
-        "pos": "Bass Guitar",
-        "status": "C"
-      },
-      {
-        "name": "Adam Satterfield",
-        "pos": "Keys",
-        "status": "C"
-      },
-      {
-        "name": "Shelby Rice",
-        "pos": "Vocals",
-        "status": "C"
-      },
-      {
-        "name": "Richard Sharp",
-        "pos": "Audio",
-        "status": "C"
-      },
-      {
-        "name": "Greg Crusco",
-        "pos": "Director",
-        "status": "C"
-      },
-      {
-        "name": "Derrick Rose",
-        "pos": "Lights",
-        "status": "U"
-      },
-      {
-        "name": "David Fahr",
-        "pos": "Resource Download",
-        "status": "C"
-      },
-      {
-        "name": "Tim Nichols",
-        "pos": "Slides",
-        "status": "U"
-      }
-    ],
-    "2027-01-03": [
-      {
-        "name": "Will Vaughan",
-        "pos": "Worship Leader",
-        "status": "C"
-      },
-      {
-        "name": "Whitney Pund",
-        "pos": "Audio",
-        "status": "C"
-      },
-      {
-        "name": "Rick Martin",
-        "pos": "Director",
-        "status": "C"
-      },
-      {
-        "name": "David Fahr",
-        "pos": "Resource Download",
-        "status": "C"
-      },
-      {
-        "name": "Bruce Landis",
-        "pos": "Slides",
-        "status": "C"
-      },
-      {
-        "name": "Scott Lundin",
-        "pos": "Bass Guitar",
-        "status": "C"
-      },
-      {
-        "name": "Laura Lynn King",
-        "pos": "Keys",
-        "status": "C"
-      },
-      {
-        "name": "Garrett DuBose",
-        "pos": "Electric Guitar",
-        "status": "C"
-      },
-      {
-        "name": "Catherine Peaden",
-        "pos": "Vocals",
-        "status": "C"
-      },
-      {
-        "name": "Hannah Williams",
-        "pos": "Vocals",
-        "status": "C"
-      },
-      {
-        "name": "Todd Singletary",
-        "pos": "Host",
-        "status": "C"
-      },
-      {
-        "name": "Chris Davis",
-        "pos": "Drums",
-        "status": "C"
-      }
-    ],
-    "2027-01-10": [
-      {
-        "name": "Will Vaughan",
-        "pos": "Worship Leader",
-        "status": "C"
-      },
-      {
-        "name": "CT Richardson",
-        "pos": "Audio",
-        "status": "D"
-      },
-      {
-        "name": "Beau Asire",
-        "pos": "Director",
-        "status": "C"
-      },
-      {
-        "name": "Justin Asire",
-        "pos": "Lights",
-        "status": "C"
-      },
-      {
-        "name": "Camden Cunningham",
-        "pos": "Resource Download",
-        "status": "C"
-      },
-      {
-        "name": "Dean Goddard",
-        "pos": "Slides",
-        "status": "C"
-      },
-      {
-        "name": "Tony White",
-        "pos": "Bass Guitar",
-        "status": "C"
-      },
-      {
-        "name": "Brandon Barrieau",
-        "pos": "Drums",
-        "status": "C"
-      },
-      {
-        "name": "Tyler Poythress",
-        "pos": "Electric Guitar",
-        "status": "C"
-      },
-      {
-        "name": "Adam Satterfield",
-        "pos": "Keys",
-        "status": "C"
-      },
-      {
-        "name": "Heather Nichols",
-        "pos": "Vocals",
-        "status": "C"
-      },
-      {
-        "name": "Jenn Davis",
-        "pos": "Vocals",
-        "status": "U"
-      },
-      {
-        "name": "Todd Singletary",
-        "pos": "Host",
-        "status": "U"
-      },
-      {
-        "name": "BJ Foster",
-        "pos": "Audio",
-        "status": "C"
-      }
-    ],
-    "2027-01-17": [
-      {
-        "name": "Will Vaughan",
-        "pos": "Worship Leader",
-        "status": "C"
-      },
-      {
-        "name": "Philip Rice",
-        "pos": "Director",
-        "status": "U"
-      },
-      {
-        "name": "Weston Rice",
-        "pos": "Lights",
-        "status": "U"
-      },
-      {
-        "name": "David Fahr",
-        "pos": "Resource Download",
-        "status": "C"
-      },
-      {
-        "name": "Austin Thompson",
-        "pos": "Slides",
-        "status": "U"
-      },
-      {
-        "name": "Tyler King",
-        "pos": "Drums",
-        "status": "C"
-      },
-      {
-        "name": "Garrett DuBose",
-        "pos": "Bass Guitar",
-        "status": "C"
-      },
-      {
-        "name": "Fran Snoap",
-        "pos": "Keys",
-        "status": "C"
-      },
-      {
-        "name": "Brittany Saunders",
-        "pos": "Strings",
-        "status": "C"
-      },
-      {
-        "name": "Lindsey Sunde",
-        "pos": "Vocals",
-        "status": "C"
-      },
-      {
-        "name": "Shelby Rice",
-        "pos": "Vocals",
-        "status": "C"
-      },
-      {
-        "name": "Todd Singletary",
-        "pos": "Host",
-        "status": "U"
-      },
-      {
-        "name": "CT Richardson",
-        "pos": "Audio",
-        "status": "U"
-      }
-    ],
-    "2027-01-24": [
-      {
-        "name": "Will Vaughan",
-        "pos": "Worship Leader",
-        "status": "C"
-      },
-      {
-        "name": "Richard Sharp",
-        "pos": "Audio",
-        "status": "C"
-      },
-      {
-        "name": "Greg Crusco",
-        "pos": "Director",
-        "status": "C"
-      },
-      {
-        "name": "Will Vaughan",
-        "pos": "Resource Download",
-        "status": "C"
-      },
-      {
-        "name": "Tim Nichols",
-        "pos": "Slides",
-        "status": "D"
-      },
-      {
-        "name": "Tony White",
-        "pos": "Bass Guitar",
-        "status": "C"
-      },
-      {
-        "name": "Tyler Poythress",
-        "pos": "Electric Guitar",
-        "status": "U"
-      },
-      {
-        "name": "Rachel Asire",
-        "pos": "Keys",
-        "status": "C"
-      },
-      {
-        "name": "Catherine Peaden",
-        "pos": "Vocals",
-        "status": "U"
-      },
-      {
-        "name": "Heather Nichols",
-        "pos": "Vocals",
-        "status": "C"
-      },
-      {
-        "name": "Keegan Davis",
-        "pos": "Drums",
-        "status": "C"
-      },
-      {
-        "name": "Todd Singletary",
-        "pos": "Host",
-        "status": "U"
-      }
-    ],
-    "2027-01-31": [
-      {
-        "name": "Will Vaughan",
-        "pos": "Worship Leader",
-        "status": "C"
-      },
-      {
-        "name": "Whitney Pund",
-        "pos": "Audio",
-        "status": "C"
-      },
-      {
-        "name": "Rick Martin",
-        "pos": "Director",
-        "status": "C"
-      },
-      {
-        "name": "Derrick Rose",
-        "pos": "Lights",
-        "status": "U"
-      },
-      {
-        "name": "David Fahr",
-        "pos": "Resource Download",
-        "status": "C"
-      },
-      {
-        "name": "Bruce Landis",
-        "pos": "Slides",
-        "status": "C"
-      },
-      {
-        "name": "Camden Cunningham",
-        "pos": "Bass Guitar",
-        "status": "C"
-      },
-      {
-        "name": "Chris Davis",
-        "pos": "Drums",
-        "status": "C"
-      },
-      {
-        "name": "Laura Lynn King",
-        "pos": "Keys",
-        "status": "C"
-      },
-      {
-        "name": "Brittany Saunders",
-        "pos": "Strings",
-        "status": "C"
-      },
-      {
-        "name": "Shelby Rice",
-        "pos": "Vocals",
-        "status": "C"
-      },
-      {
-        "name": "Todd Singletary",
-        "pos": "Host",
-        "status": "U"
-      }
-    ],
-    "2027-02-07": [
-      {
-        "name": "Will Vaughan",
-        "pos": "Worship Leader",
-        "status": "C"
-      },
-      {
-        "name": "Todd Singletary",
-        "pos": "Host",
-        "status": "U"
-      },
-      {
-        "name": "Tony White",
-        "pos": "Bass Guitar",
-        "status": "U"
-      },
-      {
-        "name": "Tyler King",
-        "pos": "Drums",
-        "status": "U"
-      },
-      {
-        "name": "Garrett DuBose",
-        "pos": "Electric Guitar",
-        "status": "U"
-      },
-      {
-        "name": "Rachel Asire",
-        "pos": "Keys",
-        "status": "C"
-      },
-      {
-        "name": "Jenn Davis",
-        "pos": "Vocals",
-        "status": "U"
-      },
-      {
-        "name": "Lindsey Sunde",
-        "pos": "Vocals",
-        "status": "U"
-      }
-    ],
-    "2027-02-14": [
-      {
-        "name": "Will Vaughan",
-        "pos": "Worship Leader",
-        "status": "C"
-      },
-      {
-        "name": "Todd Singletary",
-        "pos": "Host",
-        "status": "U"
-      },
-      {
-        "name": "Camden Cunningham",
-        "pos": "Bass Guitar",
-        "status": "U"
-      },
-      {
-        "name": "Chris Davis",
-        "pos": "Drums",
-        "status": "C"
-      },
-      {
-        "name": "Brittany Saunders",
-        "pos": "Strings",
-        "status": "U"
-      },
-      {
-        "name": "Laura Lynn King",
-        "pos": "Keys",
-        "status": "U"
-      },
-      {
-        "name": "Catherine Peaden",
-        "pos": "Vocals",
-        "status": "U"
-      },
-      {
-        "name": "Shelby Rice",
-        "pos": "Vocals",
-        "status": "C"
-      }
-    ],
-    "2027-02-21": [
-      {
-        "name": "Will Vaughan",
-        "pos": "Worship Leader",
-        "status": "C"
-      },
-      {
-        "name": "Todd Singletary",
-        "pos": "Host",
-        "status": "U"
-      },
-      {
-        "name": "Tony White",
-        "pos": "Bass Guitar",
-        "status": "U"
-      },
-      {
-        "name": "Brandon Barrieau",
-        "pos": "Drums",
-        "status": "U"
-      },
-      {
-        "name": "Tyler Poythress",
-        "pos": "Electric Guitar",
-        "status": "U"
-      },
-      {
-        "name": "Adam Satterfield",
-        "pos": "Keys",
-        "status": "U"
-      },
-      {
-        "name": "Heather Nichols",
-        "pos": "Vocals",
-        "status": "U"
-      },
-      {
-        "name": "Jenn Davis",
-        "pos": "Vocals",
-        "status": "U"
-      }
-    ],
-    "2027-02-28": [
-      {
-        "name": "Will Vaughan",
-        "pos": "Worship Leader",
-        "status": "C"
-      },
-      {
-        "name": "Todd Singletary",
-        "pos": "Host",
-        "status": "U"
-      },
-      {
-        "name": "Scott Lundin",
-        "pos": "Bass Guitar",
-        "status": "C"
-      },
-      {
-        "name": "Keegan Davis",
-        "pos": "Drums",
-        "status": "U"
-      },
-      {
-        "name": "Garrett DuBose",
-        "pos": "Electric Guitar",
-        "status": "U"
-      },
-      {
-        "name": "Fran Snoap",
-        "pos": "Keys",
-        "status": "U"
-      },
-      {
-        "name": "Hannah Williams",
-        "pos": "Vocals",
-        "status": "C"
-      },
-      {
-        "name": "Shelby Rice",
-        "pos": "Vocals",
-        "status": "D"
-      }
-    ]
-  },
-  "teamMemberDetail": [
-    {
-      "type": "PlanPerson",
-      "id": "1366356970",
-      "attributes": {
-        "can_accept_partial": false,
-        "created_at": "2026-09-22T16:49:31Z",
-        "decline_reason": null,
-        "name": "Will Vaughan",
-        "notes": null,
-        "notification_changed_at": "2026-09-23T15:04:32Z",
-        "notification_changed_by_name": "Will Vaughan",
-        "notification_prepared_at": null,
-        "notification_read_at": "2026-09-23T14:03:49Z",
-        "notification_sender_name": "Will Vaughan",
-        "notification_sent_at": "2026-09-23T14:03:31Z",
-        "photo_thumbnail": "https://avatars.planningcenteronline.com/uploads/initials/WV.png?g=224x224%23",
-        "prepare_notification": false,
-        "status": "C",
-        "status_updated_at": "2026-09-23T15:04:32Z",
-        "team_position_name": "Worship Leader",
-        "updated_at": "2026-09-23T15:04:32Z"
-      },
-      "relationships": {
-        "person": {
-          "data": {
-            "type": "Person",
-            "id": "166887099"
-          }
-        },
-        "plan": {
-          "data": {
-            "type": "Plan",
-            "id": "92197649"
-          }
-        },
-        "scheduled_by": {
-          "data": {
-            "type": "Person",
-            "id": "166887099"
-          }
-        },
-        "service_type": {
-          "data": {
-            "type": "ServiceType",
-            "id": "1620967"
-          }
-        },
-        "team": {
-          "data": {
-            "type": "Team",
-            "id": "6605380"
-          }
-        },
-        "responds_to": {
-          "data": {
-            "type": "Person",
-            "id": "0"
-          }
-        },
-        "times": {
-          "data": [
-            {
-              "type": "PlanTime",
-              "id": "228361086"
-            },
-            {
-              "type": "PlanTime",
-              "id": "228361088"
-            },
-            {
-              "type": "PlanTime",
-              "id": "228361090"
-            },
-            {
-              "type": "PlanTime",
-              "id": "228361092"
-            },
-            {
-              "type": "PlanTime",
-              "id": "228361096"
-            },
-            {
-              "type": "PlanTime",
-              "id": "228361099"
-            }
-          ]
-        },
-        "service_times": {
-          "data": [
-            {
-              "type": "PlanTime",
-              "id": "228361092"
-            },
-            {
-              "type": "PlanTime",
-              "id": "228361099"
-            }
-          ]
-        }
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/services/v2/service_types/1620967/plans/92197649/team_members/1366356970",
-        "html": "https://services.planningcenteronline.com/plans/92197649"
-      }
-    },
-    {
-      "type": "PlanPerson",
-      "id": "1366383756",
-      "attributes": {
-        "can_accept_partial": false,
-        "created_at": "2026-09-22T17:13:32Z",
-        "decline_reason": null,
-        "name": "Scott Lundin",
-        "notes": null,
-        "notification_changed_at": "2026-09-23T21:23:50Z",
-        "notification_changed_by_name": "Scott Lundin",
-        "notification_prepared_at": null,
-        "notification_read_at": "2026-09-24T14:55:57Z",
-        "notification_sender_name": "Will Vaughan",
-        "notification_sent_at": "2026-09-23T14:03:06Z",
-        "photo_thumbnail": "https://avatars.planningcenteronline.com/uploads/initials/SL.png?g=224x224%23",
-        "prepare_notification": false,
-        "status": "C",
-        "status_updated_at": "2026-09-23T21:23:50Z",
-        "team_position_name": "Bass Guitar",
-        "updated_at": "2026-09-24T14:55:57Z"
-      },
-      "relationships": {
-        "person": {
-          "data": {
-            "type": "Person",
-            "id": "177621292"
-          }
-        },
-        "plan": {
-          "data": {
-            "type": "Plan",
-            "id": "92197649"
-          }
-        },
-        "scheduled_by": {
-          "data": {
-            "type": "Person",
-            "id": "166887099"
-          }
-        },
-        "service_type": {
-          "data": {
-            "type": "ServiceType",
-            "id": "1620967"
-          }
-        },
-        "team": {
-          "data": {
-            "type": "Team",
-            "id": "6605379"
-          }
-        },
-        "responds_to": {
-          "data": {
-            "type": "Person",
-            "id": "0"
-          }
-        },
-        "times": {
-          "data": [
-            {
-              "type": "PlanTime",
-              "id": "228361086"
-            },
-            {
-              "type": "PlanTime",
-              "id": "228361088"
-            },
-            {
-              "type": "PlanTime",
-              "id": "228361090"
-            },
-            {
-              "type": "PlanTime",
-              "id": "228361092"
-            },
-            {
-              "type": "PlanTime",
-              "id": "228361096"
-            },
-            {
-              "type": "PlanTime",
-              "id": "228361099"
-            }
-          ]
-        },
-        "service_times": {
-          "data": [
-            {
-              "type": "PlanTime",
-              "id": "228361092"
-            },
-            {
-              "type": "PlanTime",
-              "id": "228361099"
-            }
-          ]
-        }
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/services/v2/service_types/1620967/plans/92197649/team_members/1366383756",
-        "html": "https://services.planningcenteronline.com/plans/92197649"
-      }
-    },
-    {
-      "type": "PlanPerson",
-      "id": "1366384563",
-      "attributes": {
-        "can_accept_partial": false,
-        "created_at": "2026-09-22T17:14:14Z",
-        "decline_reason": null,
-        "name": "Keegan Davis",
-        "notes": null,
-        "notification_changed_at": "2026-10-19T01:03:56Z",
-        "notification_changed_by_name": "Keegan Davis",
-        "notification_prepared_at": null,
-        "notification_read_at": "2026-09-23T14:04:23Z",
-        "notification_sender_name": "Will Vaughan",
-        "notification_sent_at": "2026-09-23T14:03:06Z",
-        "photo_thumbnail": "https://avatars.planningcenteronline.com/uploads/initials/kd.png?g=224x224%23",
-        "prepare_notification": false,
-        "status": "C",
-        "status_updated_at": "2026-10-19T01:03:56Z",
-        "team_position_name": "Drums",
-        "updated_at": "2026-10-19T01:03:56Z"
-      },
-      "relationships": {
-        "person": {
-          "data": {
-            "type": "Person",
-            "id": "181986462"
-          }
-        },
-        "plan": {
-          "data": {
-            "type": "Plan",
-            "id": "92197649"
-          }
-        },
-        "scheduled_by": {
-          "data": {
-            "type": "Person",
-            "id": "166887099"
-          }
-        },
-        "service_type": {
-          "data": {
-            "type": "ServiceType",
-            "id": "1620967"
-          }
-        },
-        "team": {
-          "data": {
-            "type": "Team",
-            "id": "6605379"
-          }
-        },
-        "responds_to": {
-          "data": {
-            "type": "Person",
-            "id": "0"
-          }
-        },
-        "times": {
-          "data": [
-            {
-              "type": "PlanTime",
-              "id": "228361086"
-            },
-            {
-              "type": "PlanTime",
-              "id": "228361088"
-            },
-            {
-              "type": "PlanTime",
-              "id": "228361090"
-            },
-            {
-              "type": "PlanTime",
-              "id": "228361092"
-            },
-            {
-              "type": "PlanTime",
-              "id": "228361096"
-            },
-            {
-              "type": "PlanTime",
-              "id": "228361099"
-            }
-          ]
-        },
-        "service_times": {
-          "data": [
-            {
-              "type": "PlanTime",
-              "id": "228361092"
-            },
-            {
-              "type": "PlanTime",
-              "id": "228361099"
-            }
-          ]
-        }
-      },
-      "links": {
-        "self": "https://api.planningcenteronline.com/services/v2/service_types/1620967/plans/92197649/team_members/1366384563",
-        "html": "https://services.planningcenteronline.com/plans/92197649"
-      }
-    }
-  ],
-  "times_2026-11-22": [
-    {
-      "created_at": "2026-09-22T16:49:14Z",
-      "ends_at": "2026-11-19T02:00:00Z",
-      "live_ends_at": null,
-      "live_starts_at": null,
-      "name": "Rehearsal",
-      "recorded": false,
-      "starts_at": "2026-11-19T01:00:00Z",
-      "team_reminders": [
-        {
-          "team_id": "6605378",
-          "value": 0
-        },
-        {
-          "team_id": "6605379",
-          "value": 0
-        },
-        {
-          "team_id": "6605380",
-          "value": 0
-        }
-      ],
-      "time_type": "rehearsal",
-      "updated_at": "2026-09-22T16:49:14Z",
-      "id": "228361086"
-    },
-    {
-      "created_at": "2026-09-22T16:49:14Z",
-      "ends_at": "2026-11-22T12:45:00Z",
-      "live_ends_at": null,
-      "live_starts_at": null,
-      "name": "Band/AV Arrival",
-      "recorded": false,
-      "starts_at": "2026-11-22T12:30:00Z",
-      "team_reminders": [
-        {
-          "team_id": "6605378",
-          "value": 2
-        },
-        {
-          "team_id": "6605379",
-          "value": 2
-        },
-        {
-          "team_id": "6605380",
-          "value": 2
-        }
-      ],
-      "time_type": "other",
-      "updated_at": "2026-09-22T16:49:14Z",
-      "id": "228361088"
-    },
-    {
-      "created_at": "2026-09-22T16:49:14Z",
-      "ends_at": "2026-11-22T13:25:00Z",
-      "live_ends_at": null,
-      "live_starts_at": null,
-      "name": "Run Through",
-      "recorded": false,
-      "starts_at": "2026-11-22T12:45:00Z",
-      "team_reminders": [
-        {
-          "team_id": "6605378",
-          "value": 2
-        },
-        {
-          "team_id": "6605379",
-          "value": 2
-        },
-        {
-          "team_id": "6605380",
-          "value": 2
-        },
-        {
-          "team_id": "6605382",
-          "value": 2
-        }
-      ],
-      "time_type": "other",
-      "updated_at": "2026-09-22T16:49:14Z",
-      "id": "228361090"
-    },
-    {
-      "created_at": "2026-09-22T16:49:14Z",
-      "ends_at": "2026-11-22T15:20:00Z",
-      "live_ends_at": null,
-      "live_starts_at": null,
-      "name": null,
-      "recorded": false,
-      "starts_at": "2026-11-22T14:00:00Z",
-      "team_reminders": [],
-      "time_type": "service",
-      "updated_at": "2026-09-22T16:49:14Z",
-      "id": "228361092"
-    },
-    {
-      "created_at": "2026-09-22T16:49:14Z",
-      "ends_at": "2026-11-22T17:00:00Z",
-      "live_ends_at": null,
-      "live_starts_at": null,
-      "name": "Student's Placeholder - IGNORE",
-      "recorded": false,
-      "starts_at": "2026-11-22T14:00:00Z",
-      "team_reminders": [],
-      "time_type": "other",
-      "updated_at": "2026-09-22T16:49:14Z",
-      "id": "228361096"
-    },
-    {
-      "created_at": "2026-09-22T16:49:14Z",
-      "ends_at": "2026-11-22T17:05:00Z",
-      "live_ends_at": null,
-      "live_starts_at": null,
-      "name": null,
-      "recorded": false,
-      "starts_at": "2026-11-22T15:45:00Z",
-      "team_reminders": [],
-      "time_type": "service",
-      "updated_at": "2026-09-22T16:49:14Z",
-      "id": "228361099"
-    }
-  ],
-  "times_2027-02-28": [
-    {
-      "created_at": "2026-12-16T13:52:00Z",
-      "ends_at": "2027-02-28T12:45:00Z",
-      "live_ends_at": null,
-      "live_starts_at": null,
-      "name": "Rehearsal",
-      "recorded": false,
-      "starts_at": "2027-02-28T11:45:00Z",
-      "team_reminders": [
-        {
-          "team_id": "6605378",
-          "value": 3
-        },
-        {
-          "team_id": "6605379",
-          "value": 3
-        },
-        {
-          "team_id": "6605380",
-          "value": 3
-        }
-      ],
-      "time_type": "rehearsal",
-      "updated_at": "2026-12-16T13:52:00Z",
-      "id": "233732329"
-    },
-    {
-      "created_at": "2026-12-16T13:52:00Z",
-      "ends_at": "2027-02-28T12:45:00Z",
-      "live_ends_at": null,
-      "live_starts_at": null,
-      "name": "Band/AV Arrival",
-      "recorded": false,
-      "starts_at": "2027-02-28T12:30:00Z",
-      "team_reminders": [
-        {
-          "team_id": "6605378",
-          "value": 2
-        },
-        {
-          "team_id": "6605379",
-          "value": 2
-        },
-        {
-          "team_id": "6605380",
-          "value": 2
-        }
-      ],
-      "time_type": "other",
-      "updated_at": "2026-12-16T13:52:00Z",
-      "id": "233732330"
-    },
-    {
-      "created_at": "2026-12-16T13:52:00Z",
-      "ends_at": "2027-02-28T13:25:00Z",
-      "live_ends_at": null,
-      "live_starts_at": null,
-      "name": "Run Through",
-      "recorded": false,
-      "starts_at": "2027-02-28T12:45:00Z",
-      "team_reminders": [
-        {
-          "team_id": "6605378",
-          "value": 2
-        },
-        {
-          "team_id": "6605379",
-          "value": 2
-        },
-        {
-          "team_id": "6605380",
-          "value": 2
-        },
-        {
-          "team_id": "6605382",
-          "value": 2
-        }
-      ],
-      "time_type": "other",
-      "updated_at": "2026-12-16T13:52:00Z",
-      "id": "233732331"
-    },
-    {
-      "created_at": "2026-12-16T13:52:00Z",
-      "ends_at": "2027-02-28T15:20:00Z",
-      "live_ends_at": null,
-      "live_starts_at": null,
-      "name": null,
-      "recorded": false,
-      "starts_at": "2027-02-28T14:00:00Z",
-      "team_reminders": [],
-      "time_type": "service",
-      "updated_at": "2026-12-16T13:52:00Z",
-      "id": "233732332"
-    },
-    {
-      "created_at": "2026-12-16T13:52:00Z",
-      "ends_at": "2027-02-28T17:20:00Z",
-      "live_ends_at": null,
-      "live_starts_at": null,
-      "name": null,
-      "recorded": false,
-      "starts_at": "2027-02-28T16:00:00Z",
-      "team_reminders": [],
-      "time_type": "service",
-      "updated_at": "2026-12-16T13:52:00Z",
-      "id": "233732333"
-    },
-    {
-      "created_at": "2026-12-16T13:52:00Z",
-      "ends_at": "2027-03-01T01:00:00Z",
-      "live_ends_at": null,
-      "live_starts_at": null,
-      "name": "Student's Placeholder - IGNORE",
-      "recorded": false,
-      "starts_at": "2027-02-28T22:00:00Z",
-      "team_reminders": [],
-      "time_type": "other",
-      "updated_at": "2026-12-16T13:52:00Z",
-      "id": "233732334"
-    }
-  ],
-  "teamPositions": [
-    "Audio",
-    "Slides",
-    "Drums",
-    "Bass Guitar",
-    "Acoustic Guitar",
-    "Electric Guitar",
-    "Keys",
-    "Vocals",
-    "Worship Leader",
-    "Director",
-    "Lights",
-    "Resource Download",
-    "Bass (Shadow)",
-    "Drums (Shadow)",
-    "Electric (Shadow)",
-    "Keys (Shadow)",
-    "Vocals (Shadow)",
-    "Host",
-    "Response",
-    "Strings",
-    "Percussion",
-    "Director",
-    "Lights",
-    "Resource Download",
-    "Audio (Shadow)",
-    "Slides (Shadow)"
-  ],
-  "person_Will Vaughan": {
-    "id": "164870122",
-    "full_name": "Austin Walker",
-    "blockouts": [
-      {
-        "starts_at": "2026-11-01T04:00:00Z",
-        "ends_at": "2026-11-02T04:59:59Z",
-        "reason": "I may be out this day",
-        "description": "November 1, 2026",
-        "repeat_frequency": "no_repeat",
-        "repeat_interval": null,
-        "repeat_period": null,
-        "repeat_until": null,
-        "group_identifier": "7103d0ddcef725ba1d855c3ea4d7ae6f"
-      }
-    ],
-    "blockoutCount": 18
-  },
-  "person_Tyler King": {
-    "id": "164870122",
-    "full_name": "Austin Walker",
-    "blockouts": [
-      {
-        "starts_at": "2026-11-01T04:00:00Z",
-        "ends_at": "2026-11-02T04:59:59Z",
-        "reason": "I may be out this day",
-        "description": "November 1, 2026",
-        "repeat_frequency": "no_repeat",
-        "repeat_interval": null,
-        "repeat_period": null,
-        "repeat_until": null,
-        "group_identifier": "7103d0ddcef725ba1d855c3ea4d7ae6f"
-      }
-    ],
-    "blockoutCount": 18
-  },
-  "person_Max Borden": {
-    "id": "164870122",
-    "full_name": "Austin Walker",
-    "blockouts": [
-      {
-        "starts_at": "2026-11-01T04:00:00Z",
-        "ends_at": "2026-11-02T04:59:59Z",
-        "reason": "I may be out this day",
-        "description": "November 1, 2026",
-        "repeat_frequency": "no_repeat",
-        "repeat_interval": null,
-        "repeat_period": null,
-        "repeat_until": null,
-        "group_identifier": "7103d0ddcef725ba1d855c3ea4d7ae6f"
-      }
-    ],
-    "blockoutCount": 18
-  },
-  "person_Tony White": {
-    "id": "164870122",
-    "full_name": "Austin Walker",
-    "blockouts": [
-      {
-        "starts_at": "2026-11-01T04:00:00Z",
-        "ends_at": "2026-11-02T04:59:59Z",
-        "reason": "I may be out this day",
-        "description": "November 1, 2026",
-        "repeat_frequency": "no_repeat",
-        "repeat_interval": null,
-        "repeat_period": null,
-        "repeat_until": null,
-        "group_identifier": "7103d0ddcef725ba1d855c3ea4d7ae6f"
-      }
-    ],
-    "blockoutCount": 18
-  },
-  "person_Brittany Saunders": {
-    "id": "164870122",
-    "full_name": "Austin Walker",
-    "blockouts": [
-      {
-        "starts_at": "2026-11-01T04:00:00Z",
-        "ends_at": "2026-11-02T04:59:59Z",
-        "reason": "I may be out this day",
-        "description": "November 1, 2026",
-        "repeat_frequency": "no_repeat",
-        "repeat_interval": null,
-        "repeat_period": null,
-        "repeat_until": null,
-        "group_identifier": "7103d0ddcef725ba1d855c3ea4d7ae6f"
-      }
-    ],
-    "blockoutCount": 18
-  }
+  "bo_Tyler King": "not on Nov 22 plan",
+  "bo_Tony White": "not on Nov 22 plan",
+  "bo_Brittany Saunders": "not on Nov 22 plan",
+  "bo_Max Borden": "not on Nov 22 plan",
+  "bo_Keegan Davis": []
 }
