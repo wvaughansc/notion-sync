@@ -50,6 +50,11 @@
   .card h2 { margin: 0 0 10px; font-size: 17px; color: var(--navy); }
   .hint { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
   .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+  #monthSelect {
+    font: inherit; font-size: 14px; padding: 8px 10px; border: 1px solid #c9c3b4;
+    border-radius: 8px; background: #fff; color: var(--ink); min-width: 170px;
+  }
+  #runStatus { margin: 0; }
   button, .filebtn {
     font: inherit;
     font-size: 13px;
@@ -162,6 +167,17 @@
   </header>
 
   <main>
+    <section class="card" id="monthCard">
+      <h2>Choose a month</h2>
+      <div class="toolbar">
+        <label for="monthSelect" style="font-size:13px;font-weight:600">Month</label>
+        <select id="monthSelect" aria-label="Month to schedule"></select>
+        <button type="button" id="runBtn">Run</button>
+        <span id="runStatus" class="status-line"></span>
+      </div>
+      <p class="hint" style="margin:0">Run builds a new proposal from Planning Center. Far-out months use today's assignments and blockouts, so they are less accurate. Check availability before entering anything in Planning Center. The first Run asks for a GitHub token with Actions read/write on this repo; it stays on this device.</p>
+    </section>
+
     <div id="banner" class="banner ok hidden"></div>
 
     <section class="card" id="scheduleCard">
@@ -216,6 +232,7 @@ import {
   REQUIRED_POSITIONS,
   checkSchedule,
   shortDate,
+  monthLabel,
 } from './scheduler-rules.js';
 
 // SHA-256 of the page password. Change both this hash and the password you share.
@@ -263,6 +280,9 @@ let proposal = {};          // solver's proposal
 let schedule = {};          // editable schedule
 let edited = false;
 
+const WORKFLOW_FILE = 'worship-schedule.yml';
+const WORKFLOW_REF = 'main';
+
 try { if (sessionStorage.getItem(UNLOCK_KEY) === '1') showApp(); } catch (e) {}
 
 function buildCtxFromOutput(out, availability) {
@@ -299,26 +319,159 @@ function fmtGenerated(iso) {
   } catch (e) { return iso || ''; }
 }
 
-async function init() {
-  try {
-    const res = await fetch('schedule.json?t=' + Date.now(), { cache: 'no-store' });
-    if (!res.ok) throw new Error('HTTP ' + res.status);
-    output = await res.json();
-  } catch (err) {
-    $('meta').textContent = 'No schedule yet';
-    const banner = $('banner');
-    banner.className = 'banner warn';
-    banner.textContent = 'No schedule.json found yet. Run the "Worship schedule" workflow in GitHub Actions (Actions tab → Worship schedule → Run workflow) to build one.';
-    banner.classList.remove('hidden');
-    return;
+function easternNow() {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/New_York',
+    year: 'numeric',
+    month: '2-digit',
+  }).formatToParts(new Date());
+  return {
+    year: Number(parts.find((p) => p.type === 'year').value),
+    month: Number(parts.find((p) => p.type === 'month').value),
+  };
+}
+
+function monthOffsetValue(base, offset) {
+  const d = new Date(Date.UTC(base.year, base.month - 1 + offset, 1));
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
+}
+
+function setupMonthPicker() {
+  const sel = $('monthSelect');
+  sel.textContent = '';
+  const now = easternNow();
+  const values = [];
+  for (let off = -1; off <= 18; off++) values.push(monthOffsetValue(now, off));
+  if (output && output.month && !values.includes(output.month)) values.push(output.month);
+  values.sort();
+  for (const v of values) {
+    const o = document.createElement('option');
+    o.value = v;
+    o.textContent = monthLabel(v);
+    sel.appendChild(o);
   }
+  sel.value = (output && output.month) || monthOffsetValue(now, 1);
+}
+
+function applyOutput(nextOutput) {
+  output = nextOutput;
   proposal = clone(output.schedule || {});
   schedule = clone(proposal);
   baseCtx = buildCtxFromOutput(output);
   activeCtx = baseCtx;
+  edited = false;
+  const sel = $('monthSelect');
+  if (![...sel.options].some((o) => o.value === output.month)) {
+    const o = document.createElement('option');
+    o.value = output.month;
+    o.textContent = monthLabel(output.month);
+    sel.appendChild(o);
+  }
+  sel.value = output.month;
   $('meta').textContent = `${output.church} · ${output.serviceType ? output.serviceType.name : 'Greer service'} · ${output.monthLabel} · built ${fmtGenerated(output.generatedAt)}`;
   renderAll();
 }
+
+async function fetchScheduleJson() {
+  const res = await fetch('schedule.json?t=' + Date.now(), { cache: 'no-store' });
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  return res.json();
+}
+
+async function init() {
+  setupMonthPicker();
+  try {
+    applyOutput(await fetchScheduleJson());
+  } catch (err) {
+    $('meta').textContent = 'No schedule yet';
+    const banner = $('banner');
+    banner.className = 'banner warn';
+    banner.textContent = 'No schedule yet. Pick a month above and click Run to build one.';
+    banner.classList.remove('hidden');
+  }
+}
+
+// ---------- Run the workflow from the page ----------
+
+function repoInfo() {
+  let saved = '';
+  try { saved = localStorage.getItem('ghRepo') || ''; } catch (e) {}
+  if (!saved) {
+    const owner = location.hostname.split('.')[0];
+    const repo = location.pathname.split('/')[1] || '';
+    saved = location.hostname.slice(-10) === '.github.io' && repo ? owner + '/' + repo : '';
+  }
+  if (!saved) {
+    saved = (prompt('GitHub repo (owner/name):') || '').trim();
+    if (saved) { try { localStorage.setItem('ghRepo', saved); } catch (e) {} }
+  }
+  return saved;
+}
+
+async function dispatchScheduleWorkflow(month) {
+  const repo = repoInfo();
+  if (!repo) throw new Error('No GitHub repository set.');
+  let token = '';
+  try { token = localStorage.getItem('ghToken') || ''; } catch (e) {}
+  if (!token) {
+    token = (prompt('Paste a GitHub token with Actions: read and write on this repo only:') || '').trim();
+    if (!token) throw new Error('Run cancelled: no GitHub token entered.');
+    try { localStorage.setItem('ghToken', token); } catch (e) {}
+  }
+  const res = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${WORKFLOW_FILE}/dispatches`, {
+    method: 'POST',
+    headers: {
+      Accept: 'application/vnd.github+json',
+      Authorization: 'Bearer ' + token,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ ref: WORKFLOW_REF, inputs: { month } }),
+  });
+  if (res.status === 401 || res.status === 403) {
+    try { localStorage.removeItem('ghToken'); } catch (e) {}
+    throw new Error('GitHub rejected the token (' + res.status + '). Enter a token with Actions read/write on ' + repo + '.');
+  }
+  if (res.status === 404) throw new Error('Workflow or repository not found (' + repo + ').');
+  if (res.status !== 204) {
+    const detail = await res.text().catch(() => '');
+    throw new Error('GitHub error ' + res.status + (detail ? ': ' + detail.slice(0, 120) : ''));
+  }
+}
+
+$('runBtn').addEventListener('click', async () => {
+  const month = $('monthSelect').value;
+  if (!/^\d{4}-\d{2}$/.test(month)) return;
+  const btn = $('runBtn');
+  const status = $('runStatus');
+  if (btn.disabled) return;
+  btn.disabled = true;
+  btn.textContent = 'Generating…';
+  status.textContent = 'Starting the workflow…';
+  try {
+    const before = output ? output.generatedAt : '';
+    await dispatchScheduleWorkflow(month);
+    status.textContent = `Building ${monthLabel(month)} from Planning Center. This takes about 1–2 minutes…`;
+    let found = null;
+    for (let i = 0; i < 30; i++) {
+      await new Promise((done) => setTimeout(done, 10000));
+      try {
+        const d = await fetchScheduleJson();
+        if (d.month === month && (!before || d.generatedAt !== before)) { found = d; break; }
+      } catch (e) {}
+    }
+    if (!found) {
+      status.textContent = 'Still building. Check the Actions tab, then reload this page in a minute.';
+      return;
+    }
+    applyOutput(found);
+    status.textContent = `Updated to ${found.monthLabel || monthLabel(month)}.`;
+  } catch (err) {
+    status.textContent = err.message || 'Run failed.';
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Run';
+  }
+});
 
 // ---------- Schedule table ----------
 
