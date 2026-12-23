@@ -1,32 +1,129 @@
 {
-  "generatedAt": "2026-12-23T16:39:57.718Z",
-  "hasId": true,
-  "hasSecret": true,
-  "hasTypeId": true,
+  "generatedAt": "2026-12-23T16:41:24.517Z",
   "typeId": "1620967",
   "calls": [
     {
-      "path": "/service_types?per_page=100",
+      "path": "/service_types/1620967/plans?filter=after&after=2026-11-20T00:00:00Z&per_page=100",
       "status": 200
     },
     {
-      "path": "/service_types/1620967",
+      "path": "/service_types/1620967/plans/92197649/team_members?per_page=100",
       "status": 200
     },
     {
-      "path": "/service_types/1620967/plans?per_page=25&order=sort_date",
+      "path": "/plans/92197649/plan_times?per_page=20",
       "status": 200
     },
     {
-      "path": "/service_types/1620967/plans?filter=after&after=2026-11-01T00:00:00Z&per_page=5",
+      "path": "/service_types/1620967/plans/92197650/team_members?per_page=100",
       "status": 200
     },
     {
-      "path": "/service_types/1620967/plans/79990970/team_members?per_page=100",
+      "path": "/plans/92197650/plan_times?per_page=20",
       "status": 200
     },
     {
-      "path": "/plans/79990970/plan_times?per_page=20",
+      "path": "/service_types/1620967/plans/92197651/team_members?per_page=100",
+      "status": 200
+    },
+    {
+      "path": "/plans/92197651/plan_times?per_page=20",
+      "status": 200
+    },
+    {
+      "path": "/service_types/1620967/plans/92197652/team_members?per_page=100",
+      "status": 200
+    },
+    {
+      "path": "/plans/92197652/plan_times?per_page=20",
+      "status": 200
+    },
+    {
+      "path": "/service_types/1620967/plans/92197653/team_members?per_page=100",
+      "status": 200
+    },
+    {
+      "path": "/plans/92197653/plan_times?per_page=20",
+      "status": 200
+    },
+    {
+      "path": "/service_types/1620967/plans/92197654/team_members?per_page=100",
+      "status": 200
+    },
+    {
+      "path": "/plans/92197654/plan_times?per_page=20",
+      "status": 200
+    },
+    {
+      "path": "/service_types/1620967/plans/93452581/team_members?per_page=100",
+      "status": 200
+    },
+    {
+      "path": "/plans/93452581/plan_times?per_page=20",
+      "status": 200
+    },
+    {
+      "path": "/service_types/1620967/plans/93452582/team_members?per_page=100",
+      "status": 200
+    },
+    {
+      "path": "/plans/93452582/plan_times?per_page=20",
+      "status": 200
+    },
+    {
+      "path": "/service_types/1620967/plans/93452583/team_members?per_page=100",
+      "status": 200
+    },
+    {
+      "path": "/plans/93452583/plan_times?per_page=20",
+      "status": 200
+    },
+    {
+      "path": "/service_types/1620967/plans/93452584/team_members?per_page=100",
+      "status": 200
+    },
+    {
+      "path": "/plans/93452584/plan_times?per_page=20",
+      "status": 200
+    },
+    {
+      "path": "/service_types/1620967/plans/93452585/team_members?per_page=100",
+      "status": 200
+    },
+    {
+      "path": "/plans/93452585/plan_times?per_page=20",
+      "status": 200
+    },
+    {
+      "path": "/service_types/1620967/plans/94184055/team_members?per_page=100",
+      "status": 200
+    },
+    {
+      "path": "/plans/94184055/plan_times?per_page=20",
+      "status": 200
+    },
+    {
+      "path": "/service_types/1620967/plans/94184056/team_members?per_page=100",
+      "status": 200
+    },
+    {
+      "path": "/plans/94184056/plan_times?per_page=20",
+      "status": 200
+    },
+    {
+      "path": "/service_types/1620967/plans/94184057/team_members?per_page=100",
+      "status": 200
+    },
+    {
+      "path": "/plans/94184057/plan_times?per_page=20",
+      "status": 200
+    },
+    {
+      "path": "/service_types/1620967/plans/94184058/team_members?per_page=100",
+      "status": 200
+    },
+    {
+      "path": "/plans/94184058/plan_times?per_page=20",
       "status": 200
     },
     {
@@ -38,1487 +135,1701 @@
       "status": 200
     },
     {
-      "path": "/people/164870122/blockouts?per_page=25",
+      "path": "/people/164870122/blockouts?per_page=100",
       "status": 200
     },
     {
-      "path": "/people/164870122/blockouts/37703338/blockout_dates?per_page=25",
-      "status": 403,
-      "error": "{\"errors\":[{\"status\":\"403\",\"title\":\"Forbidden\",\"detail\":\"You do not have access to this resource\",\"meta\":{\"description\":\"User with id 21141248 cannot read AppGraph::V2018_11_01::Vertices::BlockoutDateVertex collection.\"}}]}"
+      "path": "/people?where[search_name]=Tyler%20King&per_page=10",
+      "status": 200
     },
     {
-      "path": "/people/164870122/schedules?filter=future&per_page=10&order=starts_at",
+      "path": "/people/164870122/blockouts?per_page=100",
+      "status": 200
+    },
+    {
+      "path": "/people?where[search_name]=Max%20Borden&per_page=10",
+      "status": 200
+    },
+    {
+      "path": "/people/164870122/blockouts?per_page=100",
+      "status": 200
+    },
+    {
+      "path": "/people?where[search_name]=Tony%20White&per_page=10",
+      "status": 200
+    },
+    {
+      "path": "/people/164870122/blockouts?per_page=100",
+      "status": 200
+    },
+    {
+      "path": "/people?where[search_name]=Brittany%20Saunders&per_page=10",
+      "status": 200
+    },
+    {
+      "path": "/people/164870122/blockouts?per_page=100",
       "status": 200
     }
   ],
-  "serviceTypes": [
-    {
-      "id": "1606116",
-      "name": "Pelham Worship Center 9 & 11 Services"
-    },
-    {
-      "id": "1611975",
-      "name": "10:00am Sunday Anderson | Worship Center"
-    },
-    {
-      "id": "1611978",
-      "name": "Downtown Services"
-    },
-    {
-      "id": "1611983",
-      "name": "Harrison Bridge 9am & 11am"
-    },
-    {
-      "id": "1611985",
-      "name": "9:00am & 11:00am Sunday Powdersville Service "
-    },
-    {
-      "id": "1611988",
-      "name": "TR | Sunday Services"
-    },
-    {
-      "id": "1612030",
-      "name": "PL Forge"
-    },
-    {
-      "id": "1612031",
-      "name": "PL 24Seven"
-    },
-    {
-      "id": "1615113",
-      "name": "TR | Fusion"
-    },
-    {
-      "id": "1617332",
-      "name": "TR | Forge & 24Seven"
-    },
-    {
-      "id": "1617334",
-      "name": "TR | Camp Grace Big Group"
-    },
-    {
-      "id": "1617337",
-      "name": "TR | Tree House Big Group"
-    },
-    {
-      "id": "1617345",
-      "name": "TR | Special Events"
-    },
-    {
-      "id": "1617388",
-      "name": "PL Camp Grace Big Group 9am"
-    },
-    {
-      "id": "1619881",
-      "name": "PL Camp Grace Big Group 11am"
-    },
-    {
-      "id": "1619969",
-      "name": "PL Treehouse Big Group 9am"
-    },
-    {
-      "id": "1620967",
-      "name": "Greer 9am & 11am Service"
-    },
-    {
-      "id": "1620999",
-      "name": "Special Events"
-    },
-    {
-      "id": "1624468",
-      "name": "Taylors Sunday Services 9:00 & 10:45am | Worship Center"
-    },
-    {
-      "id": "1630141",
-      "name": "24Seven Central Plans"
-    },
-    {
-      "id": "1630248",
-      "name": "Fusion Program"
-    },
-    {
-      "id": "1630396",
-      "name": "Misc Events"
-    },
-    {
-      "id": "1630704",
-      "name": "Taylors Special Events | Worship Center & Off Site"
-    },
-    {
-      "id": "1630705",
-      "name": "TL Forge"
-    },
-    {
-      "id": "1630710",
-      "name": "TL 24|7"
-    },
-    {
-      "id": "1630711",
-      "name": "TL Fusion"
-    },
-    {
-      "id": "1630712",
-      "name": "TL Camp Grace Big Group 9am"
-    },
-    {
-      "id": "1630714",
-      "name": "Taylors Ministries | Worship Center"
-    },
-    {
-      "id": "1630717",
-      "name": "TL Tree House Big Group 9am"
-    },
-    {
-      "id": "1634793",
-      "name": "Mosaic Adult/ Students "
-    },
-    {
-      "id": "1634794",
-      "name": "Fusion"
-    },
-    {
-      "id": "1634795",
-      "name": "24Seven"
-    },
-    {
-      "id": "1634798",
-      "name": "Forge"
-    },
-    {
-      "id": "1636770",
-      "name": "Greer | CGBG | 9:00am Service"
-    },
-    {
-      "id": "1636771",
-      "name": "Greer | CGBG | 10:45am Service"
-    },
-    {
-      "id": "1636773",
-      "name": "Greer 9:00am Service"
-    },
-    {
-      "id": "1636775",
-      "name": "Greer 9:00am Service"
-    },
-    {
-      "id": "1636776",
-      "name": "Greer 9:00am Service"
-    },
-    {
-      "id": "1636777",
-      "name": "Greer 9:00am Service"
-    },
-    {
-      "id": "1636778",
-      "name": "Greer 9:00am Service"
-    },
-    {
-      "id": "1636779",
-      "name": "Greer | THBG | 9:00am Service"
-    },
-    {
-      "id": "1636780",
-      "name": "Greer 9:00am Service"
-    },
-    {
-      "id": "1636781",
-      "name": "Greer 9:00am Service"
-    },
-    {
-      "id": "1636782",
-      "name": "Greer 10:45am Service"
-    },
-    {
-      "id": "1636783",
-      "name": "Greer 10:45am Service"
-    },
-    {
-      "id": "1636784",
-      "name": "Greer 10:45am Service"
-    },
-    {
-      "id": "1636785",
-      "name": "Greer 10:45am Service"
-    },
-    {
-      "id": "1636787",
-      "name": "Greer 10:45am Service"
-    },
-    {
-      "id": "1636788",
-      "name": "Greer | THBG | 10:45am Service"
-    },
-    {
-      "id": "1636789",
-      "name": "Greer 10:45am Service"
-    },
-    {
-      "id": "1636790",
-      "name": "Greer 10:45am Service"
-    },
-    {
-      "id": "1641063",
-      "name": "Central CGBG"
-    },
-    {
-      "id": "1655709",
-      "name": "24Seven/Fusion"
-    },
-    {
-      "id": "1656297",
-      "name": "re:gen Weekly Meeting"
-    },
-    {
-      "id": "1656607",
-      "name": "Central THBG"
-    },
-    {
-      "id": "1657167",
-      "name": "Sunday Services | 8:45am and 10:30am"
-    },
-    {
-      "id": "1657175",
-      "name": "SP Outreach"
-    },
-    {
-      "id": "1658879",
-      "name": "AN | Forge / 24Seven"
-    },
-    {
-      "id": "1658881",
-      "name": "AN | Fusion"
-    },
-    {
-      "id": "1659420",
-      "name": "Forge Central Plans"
-    },
-    {
-      "id": "1667600",
-      "name": "Pelham | Reading Through Scripture"
-    },
-    {
-      "id": "1679778",
-      "name": "Pelham ReGen | Student Center"
-    },
-    {
-      "id": "1681923",
-      "name": "Special Events"
-    },
-    {
-      "id": "1684453",
-      "name": "NEXT"
-    },
-    {
-      "id": "1685243",
-      "name": "Reading Through Scripture "
-    },
-    {
-      "id": "1686268",
-      "name": "TH Big Group"
-    },
-    {
-      "id": "1686308",
-      "name": "CG Big Group"
-    },
-    {
-      "id": "1687341",
-      "name": "Mateo"
-    },
-    {
-      "id": "1687998",
-      "name": "MISC Gatherings and Events"
-    },
-    {
-      "id": "1688267",
-      "name": "PL Tree House Big Group 11am"
-    },
-    {
-      "id": "1688877",
-      "name": "Tree House | 9 am"
-    },
-    {
-      "id": "1688880",
-      "name": "Tree House | 11:00am"
-    },
-    {
-      "id": "1688953",
-      "name": "Play House | 9 am "
-    },
-    {
-      "id": "1688954",
-      "name": "Play House | 11 am"
-    },
-    {
-      "id": "1689694",
-      "name": "PV | Camp Grace Big Group"
-    },
-    {
-      "id": "1689695",
-      "name": "PV | Treehouse Big Group"
-    },
-    {
-      "id": "1689722",
-      "name": "SP Play House"
-    },
-    {
-      "id": "1689823",
-      "name": "All Staff"
-    },
-    {
-      "id": "1690106",
-      "name": "SP GCK Welcome Team"
-    },
-    {
-      "id": "1690171",
-      "name": "SP GCK Tree House"
-    },
-    {
-      "id": "1690177",
-      "name": "IG Niños"
-    },
-    {
-      "id": "1690180",
-      "name": "Special Events"
-    },
-    {
-      "id": "1690193",
-      "name": "SP GCK Camp Grace"
-    },
-    {
-      "id": "1690219",
-      "name": "SP GCK Camp Grace BIG GROUP"
-    },
-    {
-      "id": "1690237",
-      "name": "SP GCK Tree House BIG GROUP"
-    },
-    {
-      "id": "1690431",
-      "name": "TL Tree House Big Group 10:45am"
-    },
-    {
-      "id": "1690555",
-      "name": "GCK 11AM"
-    },
-    {
-      "id": "1690797",
-      "name": "Midweek GCK"
-    },
-    {
-      "id": "1691965",
-      "name": "Mosaic GCK"
-    },
-    {
-      "id": "1693333",
-      "name": "Essentials"
-    },
-    {
-      "id": "1696637",
-      "name": "PL | Fusion"
-    },
-    {
-      "id": "1696993",
-      "name": "SP Forge & 24Seven"
-    },
-    {
-      "id": "1697229",
-      "name": "SP Fusion"
-    },
-    {
-      "id": "1697268",
-      "name": "Special Events"
-    },
-    {
-      "id": "1698207",
-      "name": "GR | Fusion"
-    },
-    {
-      "id": "1698271",
-      "name": "GR | 24Seven"
-    },
-    {
-      "id": "1698369",
-      "name": "GR | Forge"
-    },
-    {
-      "id": "1701642",
-      "name": "Mid-Week Service"
-    },
-    {
-      "id": "1702006",
-      "name": "DT | Fusion"
-    },
-    {
-      "id": "1702268",
-      "name": "DT | 24Seven"
-    }
-  ],
-  "serviceTypesTotal": 170,
-  "targetType": {
-    "id": "1620967",
-    "name": "Greer 9am & 11am Service"
-  },
-  "plansSample": [
-    {
-      "id": "79990970",
-      "title": null,
-      "sort_date": "2025-04-13T09:00:00Z",
-      "dates": "April 13, 2025"
-    },
-    {
-      "id": "81044736",
-      "title": null,
-      "sort_date": "2025-06-01T09:00:00Z",
-      "dates": "June 1, 2025"
-    },
-    {
-      "id": "83739968",
-      "title": null,
-      "sort_date": "2025-10-12T09:00:00Z",
-      "dates": "October 12, 2025"
-    },
-    {
-      "id": "83740098",
-      "title": null,
-      "sort_date": "2025-10-19T09:00:00Z",
-      "dates": "October 19, 2025"
-    },
-    {
-      "id": "83740099",
-      "title": "GR | Oct 26",
-      "sort_date": "2025-10-26T09:00:00Z",
-      "dates": "October 26, 2025"
-    },
-    {
-      "id": "83936394",
-      "title": "GR | Nov 2",
-      "sort_date": "2025-11-02T09:00:00Z",
-      "dates": "November 2, 2025"
-    },
-    {
-      "id": "83936395",
-      "title": "GR | Nov 9",
-      "sort_date": "2025-11-09T09:00:00Z",
-      "dates": "November 9, 2025"
-    },
-    {
-      "id": "83936396",
-      "title": "GR | Nov 16",
-      "sort_date": "2025-11-16T09:00:00Z",
-      "dates": "November 16, 2025"
-    },
-    {
-      "id": "83936397",
-      "title": "GR | Nov 23",
-      "sort_date": "2025-11-23T09:00:00Z",
-      "dates": "November 23, 2025"
-    },
-    {
-      "id": "83936398",
-      "title": "GR | Nov 30",
-      "sort_date": "2025-11-30T09:00:00Z",
-      "dates": "November 30, 2025"
-    }
-  ],
-  "plansTotal": 75,
-  "rangeQuery": [
-    {
-      "id": "92197646",
-      "sort_date": "2026-11-01T09:00:00Z",
-      "title": null
-    },
-    {
-      "id": "92197647",
-      "sort_date": "2026-11-08T09:00:00Z",
-      "title": null
-    },
-    {
-      "id": "92197648",
-      "sort_date": "2026-11-15T09:00:00Z",
-      "title": null
-    },
+  "plans": [
     {
       "id": "92197649",
       "sort_date": "2026-11-22T09:00:00Z",
+      "dates": "November 22, 2026",
       "title": "God Meant it for Good"
     },
     {
       "id": "92197650",
       "sort_date": "2026-11-29T09:00:00Z",
+      "dates": "November 29, 2026",
       "title": "Lament and Gratitude"
+    },
+    {
+      "id": "92197651",
+      "sort_date": "2026-12-06T09:00:00Z",
+      "dates": "December 6, 2026",
+      "title": "What Kind of Messiah?"
+    },
+    {
+      "id": "92197652",
+      "sort_date": "2026-12-13T09:00:00Z",
+      "dates": "December 13, 2026",
+      "title": "The Promise Behind the Names"
+    },
+    {
+      "id": "92197653",
+      "sort_date": "2026-12-20T09:00:00Z",
+      "dates": "December 20, 2026",
+      "title": "God with Us"
+    },
+    {
+      "id": "92197654",
+      "sort_date": "2026-12-27T11:00:00Z",
+      "dates": "December 27, 2026",
+      "title": "A King Welcomed and Feared"
+    },
+    {
+      "id": "93452581",
+      "sort_date": "2027-01-03T09:00:00Z",
+      "dates": "January 3, 2027",
+      "title": "The Kingdom Has Come Near"
+    },
+    {
+      "id": "93452582",
+      "sort_date": "2027-01-10T09:00:00Z",
+      "dates": "January 10, 2027",
+      "title": null
+    },
+    {
+      "id": "93452583",
+      "sort_date": "2027-01-17T09:00:00Z",
+      "dates": "January 17, 2027",
+      "title": null
+    },
+    {
+      "id": "93452584",
+      "sort_date": "2027-01-24T09:00:00Z",
+      "dates": "January 24, 2027",
+      "title": null
+    },
+    {
+      "id": "93452585",
+      "sort_date": "2027-01-31T09:00:00Z",
+      "dates": "January 31, 2027",
+      "title": null
+    },
+    {
+      "id": "94184055",
+      "sort_date": "2027-02-07T09:00:00Z",
+      "dates": "February 7, 2027",
+      "title": null
+    },
+    {
+      "id": "94184056",
+      "sort_date": "2027-02-14T09:00:00Z",
+      "dates": "February 14, 2027",
+      "title": null
+    },
+    {
+      "id": "94184057",
+      "sort_date": "2027-02-21T09:00:00Z",
+      "dates": "February 21, 2027",
+      "title": null
+    },
+    {
+      "id": "94184058",
+      "sort_date": "2027-02-28T09:00:00Z",
+      "dates": "February 28, 2027",
+      "title": null
     }
   ],
-  "teamMembersSample": [],
-  "planTimesSample": [
+  "plansTotalAfter": 15,
+  "planTeams": {
+    "2026-11-22": [
+      {
+        "name": "Will Vaughan",
+        "pos": "Worship Leader",
+        "status": "C"
+      },
+      {
+        "name": "Scott Lundin",
+        "pos": "Bass Guitar",
+        "status": "C"
+      },
+      {
+        "name": "Keegan Davis",
+        "pos": "Drums",
+        "status": "C"
+      },
+      {
+        "name": "Rachel Asire",
+        "pos": "Keys",
+        "status": "C"
+      },
+      {
+        "name": "Tyler Poythress",
+        "pos": "Electric Guitar",
+        "status": "C"
+      },
+      {
+        "name": "Todd Singletary",
+        "pos": "Host",
+        "status": "C"
+      },
+      {
+        "name": "Heather Nichols",
+        "pos": "Vocals",
+        "status": "C"
+      },
+      {
+        "name": "Jenn Davis",
+        "pos": "Vocals",
+        "status": "D"
+      },
+      {
+        "name": "Richard Sharp",
+        "pos": "Audio",
+        "status": "C"
+      },
+      {
+        "name": "Greg Crusco",
+        "pos": "Director",
+        "status": "C"
+      },
+      {
+        "name": "Will Vaughan",
+        "pos": "Resource Download",
+        "status": "C"
+      },
+      {
+        "name": "Dean Goddard",
+        "pos": "Slides",
+        "status": "D"
+      },
+      {
+        "name": "CT Richardson",
+        "pos": "Slides",
+        "status": "U"
+      }
+    ],
+    "2026-11-29": [
+      {
+        "name": "Will Vaughan",
+        "pos": "Worship Leader",
+        "status": "C"
+      },
+      {
+        "name": "Tony White",
+        "pos": "Bass Guitar",
+        "status": "C"
+      },
+      {
+        "name": "Adam Satterfield",
+        "pos": "Keys",
+        "status": "C"
+      },
+      {
+        "name": "Todd Singletary",
+        "pos": "Host",
+        "status": "C"
+      },
+      {
+        "name": "Shelby Rice",
+        "pos": "Vocals",
+        "status": "C"
+      },
+      {
+        "name": "Rick Martin",
+        "pos": "Director",
+        "status": "D"
+      },
+      {
+        "name": "Derrick Rose",
+        "pos": "Lights",
+        "status": "U"
+      },
+      {
+        "name": "David Fahr",
+        "pos": "Resource Download",
+        "status": "C"
+      },
+      {
+        "name": "Tim Nichols",
+        "pos": "Slides",
+        "status": "U"
+      },
+      {
+        "name": "Greg Crusco",
+        "pos": "Director",
+        "status": "C"
+      },
+      {
+        "name": "Whitney Pund",
+        "pos": "Audio",
+        "status": "C"
+      },
+      {
+        "name": "Brandon Barrieau",
+        "pos": "Drums",
+        "status": "C"
+      }
+    ],
+    "2026-12-06": [
+      {
+        "name": "Will Vaughan",
+        "pos": "Worship Leader",
+        "status": "C"
+      },
+      {
+        "name": "Lindsey Sunde",
+        "pos": "Vocals (Shadow)",
+        "status": "C"
+      },
+      {
+        "name": "Todd Singletary",
+        "pos": "Host",
+        "status": "C"
+      },
+      {
+        "name": "Brandon Barrieau",
+        "pos": "Drums",
+        "status": "C"
+      },
+      {
+        "name": "Brittany Saunders",
+        "pos": "Strings",
+        "status": "C"
+      },
+      {
+        "name": "Catherine Peaden",
+        "pos": "Vocals",
+        "status": "C"
+      },
+      {
+        "name": "Garrett DuBose",
+        "pos": "Bass Guitar",
+        "status": "C"
+      },
+      {
+        "name": "Whitney Pund",
+        "pos": "Audio",
+        "status": "D"
+      },
+      {
+        "name": "Rick Martin",
+        "pos": "Director",
+        "status": "C"
+      },
+      {
+        "name": "Camden Cunningham",
+        "pos": "Resource Download",
+        "status": "C"
+      },
+      {
+        "name": "Adam Satterfield",
+        "pos": "Keys",
+        "status": "C"
+      },
+      {
+        "name": "Richard Sharp",
+        "pos": "Audio",
+        "status": "C"
+      },
+      {
+        "name": "Camden Cunningham",
+        "pos": "Slides",
+        "status": "C"
+      }
+    ],
+    "2026-12-13": [
+      {
+        "name": "Will Vaughan",
+        "pos": "Worship Leader",
+        "status": "C"
+      },
+      {
+        "name": "Todd Singletary",
+        "pos": "Host",
+        "status": "U"
+      },
+      {
+        "name": "Tony White",
+        "pos": "Bass Guitar",
+        "status": "C"
+      },
+      {
+        "name": "Jenn Davis",
+        "pos": "Vocals",
+        "status": "C"
+      },
+      {
+        "name": "Hannah Williams",
+        "pos": "Vocals",
+        "status": "C"
+      },
+      {
+        "name": "Tyler Poythress",
+        "pos": "Electric Guitar",
+        "status": "C"
+      },
+      {
+        "name": "CT Richardson",
+        "pos": "Audio",
+        "status": "C"
+      },
+      {
+        "name": "Beau Asire",
+        "pos": "Director",
+        "status": "C"
+      },
+      {
+        "name": "Justin Asire",
+        "pos": "Lights",
+        "status": "C"
+      },
+      {
+        "name": "David Fahr",
+        "pos": "Resource Download",
+        "status": "D"
+      },
+      {
+        "name": "Dean Goddard",
+        "pos": "Slides",
+        "status": "C"
+      },
+      {
+        "name": "Chris Davis",
+        "pos": "Drums",
+        "status": "C"
+      },
+      {
+        "name": "Fran Snoap",
+        "pos": "Keys",
+        "status": "C"
+      },
+      {
+        "name": "Camden Cunningham",
+        "pos": "Resource Download",
+        "status": "C"
+      }
+    ],
+    "2026-12-20": [
+      {
+        "name": "Will Vaughan",
+        "pos": "Worship Leader",
+        "status": "C"
+      },
+      {
+        "name": "Todd Singletary",
+        "pos": "Host",
+        "status": "C"
+      },
+      {
+        "name": "Rachel Asire",
+        "pos": "Keys",
+        "status": "C"
+      },
+      {
+        "name": "Heather Nichols",
+        "pos": "Vocals",
+        "status": "C"
+      },
+      {
+        "name": "Lindsey Sunde",
+        "pos": "Vocals (Shadow)",
+        "status": "C"
+      },
+      {
+        "name": "Garrett DuBose",
+        "pos": "Electric Guitar",
+        "status": "C"
+      },
+      {
+        "name": "BJ Foster",
+        "pos": "Audio",
+        "status": "C"
+      },
+      {
+        "name": "Philip Rice",
+        "pos": "Director",
+        "status": "C"
+      },
+      {
+        "name": "Weston Rice",
+        "pos": "Lights",
+        "status": "C"
+      },
+      {
+        "name": "Will Vaughan",
+        "pos": "Resource Download",
+        "status": "C"
+      },
+      {
+        "name": "Tyler King",
+        "pos": "Drums",
+        "status": "C"
+      },
+      {
+        "name": "Scott Lundin",
+        "pos": "Bass Guitar",
+        "status": "C"
+      },
+      {
+        "name": "Bruce Landis",
+        "pos": "Slides",
+        "status": "C"
+      }
+    ],
+    "2026-12-27": [
+      {
+        "name": "Will Vaughan",
+        "pos": "Worship Leader",
+        "status": "C"
+      },
+      {
+        "name": "Todd Singletary",
+        "pos": "Host",
+        "status": "U"
+      },
+      {
+        "name": "Brandon Barrieau",
+        "pos": "Drums",
+        "status": "C"
+      },
+      {
+        "name": "Tony White",
+        "pos": "Bass Guitar",
+        "status": "C"
+      },
+      {
+        "name": "Adam Satterfield",
+        "pos": "Keys",
+        "status": "C"
+      },
+      {
+        "name": "Shelby Rice",
+        "pos": "Vocals",
+        "status": "C"
+      },
+      {
+        "name": "Richard Sharp",
+        "pos": "Audio",
+        "status": "C"
+      },
+      {
+        "name": "Greg Crusco",
+        "pos": "Director",
+        "status": "C"
+      },
+      {
+        "name": "Derrick Rose",
+        "pos": "Lights",
+        "status": "U"
+      },
+      {
+        "name": "David Fahr",
+        "pos": "Resource Download",
+        "status": "C"
+      },
+      {
+        "name": "Tim Nichols",
+        "pos": "Slides",
+        "status": "U"
+      }
+    ],
+    "2027-01-03": [
+      {
+        "name": "Will Vaughan",
+        "pos": "Worship Leader",
+        "status": "C"
+      },
+      {
+        "name": "Whitney Pund",
+        "pos": "Audio",
+        "status": "C"
+      },
+      {
+        "name": "Rick Martin",
+        "pos": "Director",
+        "status": "C"
+      },
+      {
+        "name": "David Fahr",
+        "pos": "Resource Download",
+        "status": "C"
+      },
+      {
+        "name": "Bruce Landis",
+        "pos": "Slides",
+        "status": "C"
+      },
+      {
+        "name": "Scott Lundin",
+        "pos": "Bass Guitar",
+        "status": "C"
+      },
+      {
+        "name": "Laura Lynn King",
+        "pos": "Keys",
+        "status": "C"
+      },
+      {
+        "name": "Garrett DuBose",
+        "pos": "Electric Guitar",
+        "status": "C"
+      },
+      {
+        "name": "Catherine Peaden",
+        "pos": "Vocals",
+        "status": "C"
+      },
+      {
+        "name": "Hannah Williams",
+        "pos": "Vocals",
+        "status": "C"
+      },
+      {
+        "name": "Todd Singletary",
+        "pos": "Host",
+        "status": "C"
+      },
+      {
+        "name": "Chris Davis",
+        "pos": "Drums",
+        "status": "C"
+      }
+    ],
+    "2027-01-10": [
+      {
+        "name": "Will Vaughan",
+        "pos": "Worship Leader",
+        "status": "C"
+      },
+      {
+        "name": "CT Richardson",
+        "pos": "Audio",
+        "status": "D"
+      },
+      {
+        "name": "Beau Asire",
+        "pos": "Director",
+        "status": "C"
+      },
+      {
+        "name": "Justin Asire",
+        "pos": "Lights",
+        "status": "C"
+      },
+      {
+        "name": "Camden Cunningham",
+        "pos": "Resource Download",
+        "status": "C"
+      },
+      {
+        "name": "Dean Goddard",
+        "pos": "Slides",
+        "status": "C"
+      },
+      {
+        "name": "Tony White",
+        "pos": "Bass Guitar",
+        "status": "C"
+      },
+      {
+        "name": "Brandon Barrieau",
+        "pos": "Drums",
+        "status": "C"
+      },
+      {
+        "name": "Tyler Poythress",
+        "pos": "Electric Guitar",
+        "status": "C"
+      },
+      {
+        "name": "Adam Satterfield",
+        "pos": "Keys",
+        "status": "C"
+      },
+      {
+        "name": "Heather Nichols",
+        "pos": "Vocals",
+        "status": "C"
+      },
+      {
+        "name": "Jenn Davis",
+        "pos": "Vocals",
+        "status": "U"
+      },
+      {
+        "name": "Todd Singletary",
+        "pos": "Host",
+        "status": "U"
+      },
+      {
+        "name": "BJ Foster",
+        "pos": "Audio",
+        "status": "C"
+      }
+    ],
+    "2027-01-17": [
+      {
+        "name": "Will Vaughan",
+        "pos": "Worship Leader",
+        "status": "C"
+      },
+      {
+        "name": "Philip Rice",
+        "pos": "Director",
+        "status": "U"
+      },
+      {
+        "name": "Weston Rice",
+        "pos": "Lights",
+        "status": "U"
+      },
+      {
+        "name": "David Fahr",
+        "pos": "Resource Download",
+        "status": "C"
+      },
+      {
+        "name": "Austin Thompson",
+        "pos": "Slides",
+        "status": "U"
+      },
+      {
+        "name": "Tyler King",
+        "pos": "Drums",
+        "status": "C"
+      },
+      {
+        "name": "Garrett DuBose",
+        "pos": "Bass Guitar",
+        "status": "C"
+      },
+      {
+        "name": "Fran Snoap",
+        "pos": "Keys",
+        "status": "C"
+      },
+      {
+        "name": "Brittany Saunders",
+        "pos": "Strings",
+        "status": "C"
+      },
+      {
+        "name": "Lindsey Sunde",
+        "pos": "Vocals",
+        "status": "C"
+      },
+      {
+        "name": "Shelby Rice",
+        "pos": "Vocals",
+        "status": "C"
+      },
+      {
+        "name": "Todd Singletary",
+        "pos": "Host",
+        "status": "U"
+      },
+      {
+        "name": "CT Richardson",
+        "pos": "Audio",
+        "status": "U"
+      }
+    ],
+    "2027-01-24": [
+      {
+        "name": "Will Vaughan",
+        "pos": "Worship Leader",
+        "status": "C"
+      },
+      {
+        "name": "Richard Sharp",
+        "pos": "Audio",
+        "status": "C"
+      },
+      {
+        "name": "Greg Crusco",
+        "pos": "Director",
+        "status": "C"
+      },
+      {
+        "name": "Will Vaughan",
+        "pos": "Resource Download",
+        "status": "C"
+      },
+      {
+        "name": "Tim Nichols",
+        "pos": "Slides",
+        "status": "D"
+      },
+      {
+        "name": "Tony White",
+        "pos": "Bass Guitar",
+        "status": "C"
+      },
+      {
+        "name": "Tyler Poythress",
+        "pos": "Electric Guitar",
+        "status": "U"
+      },
+      {
+        "name": "Rachel Asire",
+        "pos": "Keys",
+        "status": "C"
+      },
+      {
+        "name": "Catherine Peaden",
+        "pos": "Vocals",
+        "status": "U"
+      },
+      {
+        "name": "Heather Nichols",
+        "pos": "Vocals",
+        "status": "C"
+      },
+      {
+        "name": "Keegan Davis",
+        "pos": "Drums",
+        "status": "C"
+      },
+      {
+        "name": "Todd Singletary",
+        "pos": "Host",
+        "status": "U"
+      }
+    ],
+    "2027-01-31": [
+      {
+        "name": "Will Vaughan",
+        "pos": "Worship Leader",
+        "status": "C"
+      },
+      {
+        "name": "Whitney Pund",
+        "pos": "Audio",
+        "status": "C"
+      },
+      {
+        "name": "Rick Martin",
+        "pos": "Director",
+        "status": "C"
+      },
+      {
+        "name": "Derrick Rose",
+        "pos": "Lights",
+        "status": "U"
+      },
+      {
+        "name": "David Fahr",
+        "pos": "Resource Download",
+        "status": "C"
+      },
+      {
+        "name": "Bruce Landis",
+        "pos": "Slides",
+        "status": "C"
+      },
+      {
+        "name": "Camden Cunningham",
+        "pos": "Bass Guitar",
+        "status": "C"
+      },
+      {
+        "name": "Chris Davis",
+        "pos": "Drums",
+        "status": "C"
+      },
+      {
+        "name": "Laura Lynn King",
+        "pos": "Keys",
+        "status": "C"
+      },
+      {
+        "name": "Brittany Saunders",
+        "pos": "Strings",
+        "status": "C"
+      },
+      {
+        "name": "Shelby Rice",
+        "pos": "Vocals",
+        "status": "C"
+      },
+      {
+        "name": "Todd Singletary",
+        "pos": "Host",
+        "status": "U"
+      }
+    ],
+    "2027-02-07": [
+      {
+        "name": "Will Vaughan",
+        "pos": "Worship Leader",
+        "status": "C"
+      },
+      {
+        "name": "Todd Singletary",
+        "pos": "Host",
+        "status": "U"
+      },
+      {
+        "name": "Tony White",
+        "pos": "Bass Guitar",
+        "status": "U"
+      },
+      {
+        "name": "Tyler King",
+        "pos": "Drums",
+        "status": "U"
+      },
+      {
+        "name": "Garrett DuBose",
+        "pos": "Electric Guitar",
+        "status": "U"
+      },
+      {
+        "name": "Rachel Asire",
+        "pos": "Keys",
+        "status": "C"
+      },
+      {
+        "name": "Jenn Davis",
+        "pos": "Vocals",
+        "status": "U"
+      },
+      {
+        "name": "Lindsey Sunde",
+        "pos": "Vocals",
+        "status": "U"
+      }
+    ],
+    "2027-02-14": [
+      {
+        "name": "Will Vaughan",
+        "pos": "Worship Leader",
+        "status": "C"
+      },
+      {
+        "name": "Todd Singletary",
+        "pos": "Host",
+        "status": "U"
+      },
+      {
+        "name": "Camden Cunningham",
+        "pos": "Bass Guitar",
+        "status": "U"
+      },
+      {
+        "name": "Chris Davis",
+        "pos": "Drums",
+        "status": "C"
+      },
+      {
+        "name": "Brittany Saunders",
+        "pos": "Strings",
+        "status": "U"
+      },
+      {
+        "name": "Laura Lynn King",
+        "pos": "Keys",
+        "status": "U"
+      },
+      {
+        "name": "Catherine Peaden",
+        "pos": "Vocals",
+        "status": "U"
+      },
+      {
+        "name": "Shelby Rice",
+        "pos": "Vocals",
+        "status": "C"
+      }
+    ],
+    "2027-02-21": [
+      {
+        "name": "Will Vaughan",
+        "pos": "Worship Leader",
+        "status": "C"
+      },
+      {
+        "name": "Todd Singletary",
+        "pos": "Host",
+        "status": "U"
+      },
+      {
+        "name": "Tony White",
+        "pos": "Bass Guitar",
+        "status": "U"
+      },
+      {
+        "name": "Brandon Barrieau",
+        "pos": "Drums",
+        "status": "U"
+      },
+      {
+        "name": "Tyler Poythress",
+        "pos": "Electric Guitar",
+        "status": "U"
+      },
+      {
+        "name": "Adam Satterfield",
+        "pos": "Keys",
+        "status": "U"
+      },
+      {
+        "name": "Heather Nichols",
+        "pos": "Vocals",
+        "status": "U"
+      },
+      {
+        "name": "Jenn Davis",
+        "pos": "Vocals",
+        "status": "U"
+      }
+    ],
+    "2027-02-28": [
+      {
+        "name": "Will Vaughan",
+        "pos": "Worship Leader",
+        "status": "C"
+      },
+      {
+        "name": "Todd Singletary",
+        "pos": "Host",
+        "status": "U"
+      },
+      {
+        "name": "Scott Lundin",
+        "pos": "Bass Guitar",
+        "status": "C"
+      },
+      {
+        "name": "Keegan Davis",
+        "pos": "Drums",
+        "status": "U"
+      },
+      {
+        "name": "Garrett DuBose",
+        "pos": "Electric Guitar",
+        "status": "U"
+      },
+      {
+        "name": "Fran Snoap",
+        "pos": "Keys",
+        "status": "U"
+      },
+      {
+        "name": "Hannah Williams",
+        "pos": "Vocals",
+        "status": "C"
+      },
+      {
+        "name": "Shelby Rice",
+        "pos": "Vocals",
+        "status": "D"
+      }
+    ]
+  },
+  "teamMemberDetail": [
     {
-      "starts_at": "2025-04-13T13:00:00Z",
-      "ends_at": "2025-04-13T13:20:00Z",
+      "type": "PlanPerson",
+      "id": "1366356970",
+      "attributes": {
+        "can_accept_partial": false,
+        "created_at": "2026-09-22T16:49:31Z",
+        "decline_reason": null,
+        "name": "Will Vaughan",
+        "notes": null,
+        "notification_changed_at": "2026-09-23T15:04:32Z",
+        "notification_changed_by_name": "Will Vaughan",
+        "notification_prepared_at": null,
+        "notification_read_at": "2026-09-23T14:03:49Z",
+        "notification_sender_name": "Will Vaughan",
+        "notification_sent_at": "2026-09-23T14:03:31Z",
+        "photo_thumbnail": "https://avatars.planningcenteronline.com/uploads/initials/WV.png?g=224x224%23",
+        "prepare_notification": false,
+        "status": "C",
+        "status_updated_at": "2026-09-23T15:04:32Z",
+        "team_position_name": "Worship Leader",
+        "updated_at": "2026-09-23T15:04:32Z"
+      },
+      "relationships": {
+        "person": {
+          "data": {
+            "type": "Person",
+            "id": "166887099"
+          }
+        },
+        "plan": {
+          "data": {
+            "type": "Plan",
+            "id": "92197649"
+          }
+        },
+        "scheduled_by": {
+          "data": {
+            "type": "Person",
+            "id": "166887099"
+          }
+        },
+        "service_type": {
+          "data": {
+            "type": "ServiceType",
+            "id": "1620967"
+          }
+        },
+        "team": {
+          "data": {
+            "type": "Team",
+            "id": "6605380"
+          }
+        },
+        "responds_to": {
+          "data": {
+            "type": "Person",
+            "id": "0"
+          }
+        },
+        "times": {
+          "data": [
+            {
+              "type": "PlanTime",
+              "id": "228361086"
+            },
+            {
+              "type": "PlanTime",
+              "id": "228361088"
+            },
+            {
+              "type": "PlanTime",
+              "id": "228361090"
+            },
+            {
+              "type": "PlanTime",
+              "id": "228361092"
+            },
+            {
+              "type": "PlanTime",
+              "id": "228361096"
+            },
+            {
+              "type": "PlanTime",
+              "id": "228361099"
+            }
+          ]
+        },
+        "service_times": {
+          "data": [
+            {
+              "type": "PlanTime",
+              "id": "228361092"
+            },
+            {
+              "type": "PlanTime",
+              "id": "228361099"
+            }
+          ]
+        }
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/services/v2/service_types/1620967/plans/92197649/team_members/1366356970",
+        "html": "https://services.planningcenteronline.com/plans/92197649"
+      }
+    },
+    {
+      "type": "PlanPerson",
+      "id": "1366383756",
+      "attributes": {
+        "can_accept_partial": false,
+        "created_at": "2026-09-22T17:13:32Z",
+        "decline_reason": null,
+        "name": "Scott Lundin",
+        "notes": null,
+        "notification_changed_at": "2026-09-23T21:23:50Z",
+        "notification_changed_by_name": "Scott Lundin",
+        "notification_prepared_at": null,
+        "notification_read_at": "2026-09-24T14:55:57Z",
+        "notification_sender_name": "Will Vaughan",
+        "notification_sent_at": "2026-09-23T14:03:06Z",
+        "photo_thumbnail": "https://avatars.planningcenteronline.com/uploads/initials/SL.png?g=224x224%23",
+        "prepare_notification": false,
+        "status": "C",
+        "status_updated_at": "2026-09-23T21:23:50Z",
+        "team_position_name": "Bass Guitar",
+        "updated_at": "2026-09-24T14:55:57Z"
+      },
+      "relationships": {
+        "person": {
+          "data": {
+            "type": "Person",
+            "id": "177621292"
+          }
+        },
+        "plan": {
+          "data": {
+            "type": "Plan",
+            "id": "92197649"
+          }
+        },
+        "scheduled_by": {
+          "data": {
+            "type": "Person",
+            "id": "166887099"
+          }
+        },
+        "service_type": {
+          "data": {
+            "type": "ServiceType",
+            "id": "1620967"
+          }
+        },
+        "team": {
+          "data": {
+            "type": "Team",
+            "id": "6605379"
+          }
+        },
+        "responds_to": {
+          "data": {
+            "type": "Person",
+            "id": "0"
+          }
+        },
+        "times": {
+          "data": [
+            {
+              "type": "PlanTime",
+              "id": "228361086"
+            },
+            {
+              "type": "PlanTime",
+              "id": "228361088"
+            },
+            {
+              "type": "PlanTime",
+              "id": "228361090"
+            },
+            {
+              "type": "PlanTime",
+              "id": "228361092"
+            },
+            {
+              "type": "PlanTime",
+              "id": "228361096"
+            },
+            {
+              "type": "PlanTime",
+              "id": "228361099"
+            }
+          ]
+        },
+        "service_times": {
+          "data": [
+            {
+              "type": "PlanTime",
+              "id": "228361092"
+            },
+            {
+              "type": "PlanTime",
+              "id": "228361099"
+            }
+          ]
+        }
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/services/v2/service_types/1620967/plans/92197649/team_members/1366383756",
+        "html": "https://services.planningcenteronline.com/plans/92197649"
+      }
+    },
+    {
+      "type": "PlanPerson",
+      "id": "1366384563",
+      "attributes": {
+        "can_accept_partial": false,
+        "created_at": "2026-09-22T17:14:14Z",
+        "decline_reason": null,
+        "name": "Keegan Davis",
+        "notes": null,
+        "notification_changed_at": "2026-10-19T01:03:56Z",
+        "notification_changed_by_name": "Keegan Davis",
+        "notification_prepared_at": null,
+        "notification_read_at": "2026-09-23T14:04:23Z",
+        "notification_sender_name": "Will Vaughan",
+        "notification_sent_at": "2026-09-23T14:03:06Z",
+        "photo_thumbnail": "https://avatars.planningcenteronline.com/uploads/initials/kd.png?g=224x224%23",
+        "prepare_notification": false,
+        "status": "C",
+        "status_updated_at": "2026-10-19T01:03:56Z",
+        "team_position_name": "Drums",
+        "updated_at": "2026-10-19T01:03:56Z"
+      },
+      "relationships": {
+        "person": {
+          "data": {
+            "type": "Person",
+            "id": "181986462"
+          }
+        },
+        "plan": {
+          "data": {
+            "type": "Plan",
+            "id": "92197649"
+          }
+        },
+        "scheduled_by": {
+          "data": {
+            "type": "Person",
+            "id": "166887099"
+          }
+        },
+        "service_type": {
+          "data": {
+            "type": "ServiceType",
+            "id": "1620967"
+          }
+        },
+        "team": {
+          "data": {
+            "type": "Team",
+            "id": "6605379"
+          }
+        },
+        "responds_to": {
+          "data": {
+            "type": "Person",
+            "id": "0"
+          }
+        },
+        "times": {
+          "data": [
+            {
+              "type": "PlanTime",
+              "id": "228361086"
+            },
+            {
+              "type": "PlanTime",
+              "id": "228361088"
+            },
+            {
+              "type": "PlanTime",
+              "id": "228361090"
+            },
+            {
+              "type": "PlanTime",
+              "id": "228361092"
+            },
+            {
+              "type": "PlanTime",
+              "id": "228361096"
+            },
+            {
+              "type": "PlanTime",
+              "id": "228361099"
+            }
+          ]
+        },
+        "service_times": {
+          "data": [
+            {
+              "type": "PlanTime",
+              "id": "228361092"
+            },
+            {
+              "type": "PlanTime",
+              "id": "228361099"
+            }
+          ]
+        }
+      },
+      "links": {
+        "self": "https://api.planningcenteronline.com/services/v2/service_types/1620967/plans/92197649/team_members/1366384563",
+        "html": "https://services.planningcenteronline.com/plans/92197649"
+      }
+    }
+  ],
+  "times_2026-11-22": [
+    {
+      "created_at": "2026-09-22T16:49:14Z",
+      "ends_at": "2026-11-19T02:00:00Z",
+      "live_ends_at": null,
+      "live_starts_at": null,
+      "name": "Rehearsal",
+      "recorded": false,
+      "starts_at": "2026-11-19T01:00:00Z",
+      "team_reminders": [
+        {
+          "team_id": "6605378",
+          "value": 0
+        },
+        {
+          "team_id": "6605379",
+          "value": 0
+        },
+        {
+          "team_id": "6605380",
+          "value": 0
+        }
+      ],
+      "time_type": "rehearsal",
+      "updated_at": "2026-09-22T16:49:14Z",
+      "id": "228361086"
+    },
+    {
+      "created_at": "2026-09-22T16:49:14Z",
+      "ends_at": "2026-11-22T12:45:00Z",
+      "live_ends_at": null,
+      "live_starts_at": null,
+      "name": "Band/AV Arrival",
+      "recorded": false,
+      "starts_at": "2026-11-22T12:30:00Z",
+      "team_reminders": [
+        {
+          "team_id": "6605378",
+          "value": 2
+        },
+        {
+          "team_id": "6605379",
+          "value": 2
+        },
+        {
+          "team_id": "6605380",
+          "value": 2
+        }
+      ],
+      "time_type": "other",
+      "updated_at": "2026-09-22T16:49:14Z",
+      "id": "228361088"
+    },
+    {
+      "created_at": "2026-09-22T16:49:14Z",
+      "ends_at": "2026-11-22T13:25:00Z",
+      "live_ends_at": null,
+      "live_starts_at": null,
+      "name": "Run Through",
+      "recorded": false,
+      "starts_at": "2026-11-22T12:45:00Z",
+      "team_reminders": [
+        {
+          "team_id": "6605378",
+          "value": 2
+        },
+        {
+          "team_id": "6605379",
+          "value": 2
+        },
+        {
+          "team_id": "6605380",
+          "value": 2
+        },
+        {
+          "team_id": "6605382",
+          "value": 2
+        }
+      ],
+      "time_type": "other",
+      "updated_at": "2026-09-22T16:49:14Z",
+      "id": "228361090"
+    },
+    {
+      "created_at": "2026-09-22T16:49:14Z",
+      "ends_at": "2026-11-22T15:20:00Z",
+      "live_ends_at": null,
+      "live_starts_at": null,
+      "name": null,
+      "recorded": false,
+      "starts_at": "2026-11-22T14:00:00Z",
+      "team_reminders": [],
       "time_type": "service",
-      "name": null
+      "updated_at": "2026-09-22T16:49:14Z",
+      "id": "228361092"
     },
     {
-      "starts_at": "2025-04-13T14:45:00Z",
-      "ends_at": "2025-04-13T16:05:00Z",
+      "created_at": "2026-09-22T16:49:14Z",
+      "ends_at": "2026-11-22T17:00:00Z",
+      "live_ends_at": null,
+      "live_starts_at": null,
+      "name": "Student's Placeholder - IGNORE",
+      "recorded": false,
+      "starts_at": "2026-11-22T14:00:00Z",
+      "team_reminders": [],
+      "time_type": "other",
+      "updated_at": "2026-09-22T16:49:14Z",
+      "id": "228361096"
+    },
+    {
+      "created_at": "2026-09-22T16:49:14Z",
+      "ends_at": "2026-11-22T17:05:00Z",
+      "live_ends_at": null,
+      "live_starts_at": null,
+      "name": null,
+      "recorded": false,
+      "starts_at": "2026-11-22T15:45:00Z",
+      "team_reminders": [],
       "time_type": "service",
-      "name": null
+      "updated_at": "2026-09-22T16:49:14Z",
+      "id": "228361099"
     }
   ],
-  "teamPositionsSample": [
+  "times_2027-02-28": [
     {
-      "id": "35163826",
-      "name": "Audio"
+      "created_at": "2026-12-16T13:52:00Z",
+      "ends_at": "2027-02-28T12:45:00Z",
+      "live_ends_at": null,
+      "live_starts_at": null,
+      "name": "Rehearsal",
+      "recorded": false,
+      "starts_at": "2027-02-28T11:45:00Z",
+      "team_reminders": [
+        {
+          "team_id": "6605378",
+          "value": 3
+        },
+        {
+          "team_id": "6605379",
+          "value": 3
+        },
+        {
+          "team_id": "6605380",
+          "value": 3
+        }
+      ],
+      "time_type": "rehearsal",
+      "updated_at": "2026-12-16T13:52:00Z",
+      "id": "233732329"
     },
     {
-      "id": "35163832",
-      "name": "Slides"
+      "created_at": "2026-12-16T13:52:00Z",
+      "ends_at": "2027-02-28T12:45:00Z",
+      "live_ends_at": null,
+      "live_starts_at": null,
+      "name": "Band/AV Arrival",
+      "recorded": false,
+      "starts_at": "2027-02-28T12:30:00Z",
+      "team_reminders": [
+        {
+          "team_id": "6605378",
+          "value": 2
+        },
+        {
+          "team_id": "6605379",
+          "value": 2
+        },
+        {
+          "team_id": "6605380",
+          "value": 2
+        }
+      ],
+      "time_type": "other",
+      "updated_at": "2026-12-16T13:52:00Z",
+      "id": "233732330"
     },
     {
-      "id": "35163833",
-      "name": "Drums"
+      "created_at": "2026-12-16T13:52:00Z",
+      "ends_at": "2027-02-28T13:25:00Z",
+      "live_ends_at": null,
+      "live_starts_at": null,
+      "name": "Run Through",
+      "recorded": false,
+      "starts_at": "2027-02-28T12:45:00Z",
+      "team_reminders": [
+        {
+          "team_id": "6605378",
+          "value": 2
+        },
+        {
+          "team_id": "6605379",
+          "value": 2
+        },
+        {
+          "team_id": "6605380",
+          "value": 2
+        },
+        {
+          "team_id": "6605382",
+          "value": 2
+        }
+      ],
+      "time_type": "other",
+      "updated_at": "2026-12-16T13:52:00Z",
+      "id": "233732331"
     },
     {
-      "id": "35163834",
-      "name": "Bass Guitar"
+      "created_at": "2026-12-16T13:52:00Z",
+      "ends_at": "2027-02-28T15:20:00Z",
+      "live_ends_at": null,
+      "live_starts_at": null,
+      "name": null,
+      "recorded": false,
+      "starts_at": "2027-02-28T14:00:00Z",
+      "team_reminders": [],
+      "time_type": "service",
+      "updated_at": "2026-12-16T13:52:00Z",
+      "id": "233732332"
     },
     {
-      "id": "35163835",
-      "name": "Acoustic Guitar"
+      "created_at": "2026-12-16T13:52:00Z",
+      "ends_at": "2027-02-28T17:20:00Z",
+      "live_ends_at": null,
+      "live_starts_at": null,
+      "name": null,
+      "recorded": false,
+      "starts_at": "2027-02-28T16:00:00Z",
+      "team_reminders": [],
+      "time_type": "service",
+      "updated_at": "2026-12-16T13:52:00Z",
+      "id": "233732333"
     },
     {
-      "id": "35163836",
-      "name": "Electric Guitar"
-    },
-    {
-      "id": "35163837",
-      "name": "Keys"
-    },
-    {
-      "id": "35163840",
-      "name": "Vocals"
-    },
-    {
-      "id": "35163845",
-      "name": "Worship Leader"
-    },
-    {
-      "id": "35163901",
-      "name": "Director"
-    },
-    {
-      "id": "35163903",
-      "name": "Lights"
-    },
-    {
-      "id": "35163904",
-      "name": "Resource Download"
-    },
-    {
-      "id": "35163982",
-      "name": "Bass (Shadow)"
-    },
-    {
-      "id": "35163983",
-      "name": "Drums (Shadow)"
-    },
-    {
-      "id": "35163984",
-      "name": "Electric (Shadow)"
-    },
-    {
-      "id": "35163987",
-      "name": "Keys (Shadow)"
-    },
-    {
-      "id": "35163989",
-      "name": "Vocals (Shadow)"
-    },
-    {
-      "id": "35167912",
-      "name": "Host"
-    },
-    {
-      "id": "35167913",
-      "name": "Response"
-    },
-    {
-      "id": "35167929",
-      "name": "Strings"
-    },
-    {
-      "id": "35167951",
-      "name": "Percussion"
-    },
-    {
-      "id": "35537063",
-      "name": "Director"
-    },
-    {
-      "id": "35537066",
-      "name": "Lights"
-    },
-    {
-      "id": "35537067",
-      "name": "Resource Download"
-    },
-    {
-      "id": "36431563",
-      "name": "Audio (Shadow)"
-    },
-    {
-      "id": "36431564",
-      "name": "Slides (Shadow)"
+      "created_at": "2026-12-16T13:52:00Z",
+      "ends_at": "2027-03-01T01:00:00Z",
+      "live_ends_at": null,
+      "live_starts_at": null,
+      "name": "Student's Placeholder - IGNORE",
+      "recorded": false,
+      "starts_at": "2027-02-28T22:00:00Z",
+      "team_reminders": [],
+      "time_type": "other",
+      "updated_at": "2026-12-16T13:52:00Z",
+      "id": "233732334"
     }
   ],
-  "peopleSearchSample": [
-    {
-      "id": "164870122",
-      "full_name": "Austin Walker",
-      "first_name": "Austin",
-      "last_name": "Walker"
-    },
-    {
-      "id": "165635662",
-      "full_name": "Hudson Tankersley",
-      "first_name": "Hudson",
-      "last_name": "Tankersley"
-    },
-    {
-      "id": "166886660",
-      "full_name": "Brian Darnell",
-      "first_name": "Brian",
-      "last_name": "Darnell"
-    },
-    {
-      "id": "166886716",
-      "full_name": "Nathan Cousins",
-      "first_name": "Nathan",
-      "last_name": "Cousins"
-    },
-    {
-      "id": "166886784",
-      "full_name": "Vicki Williams",
-      "first_name": "Vicki",
-      "last_name": "Williams"
-    },
-    {
-      "id": "166886829",
-      "full_name": "Kenzie Lusk",
-      "first_name": "Kenzie",
-      "last_name": "Lusk"
-    },
-    {
-      "id": "166886868",
-      "full_name": "Robert Andrews",
-      "first_name": "Robert",
-      "last_name": "Andrews"
-    },
-    {
-      "id": "166886904",
-      "full_name": "Jeff Eenigenburg",
-      "first_name": "Jeff",
-      "last_name": "Eenigenburg"
-    },
-    {
-      "id": "166886952",
-      "full_name": "Daniel Pastran",
-      "first_name": "Daniel",
-      "last_name": "Pastran"
-    },
-    {
-      "id": "166886975",
-      "full_name": "Richie Blanton",
-      "first_name": "Richie",
-      "last_name": "Blanton"
-    }
+  "teamPositions": [
+    "Audio",
+    "Slides",
+    "Drums",
+    "Bass Guitar",
+    "Acoustic Guitar",
+    "Electric Guitar",
+    "Keys",
+    "Vocals",
+    "Worship Leader",
+    "Director",
+    "Lights",
+    "Resource Download",
+    "Bass (Shadow)",
+    "Drums (Shadow)",
+    "Electric (Shadow)",
+    "Keys (Shadow)",
+    "Vocals (Shadow)",
+    "Host",
+    "Response",
+    "Strings",
+    "Percussion",
+    "Director",
+    "Lights",
+    "Resource Download",
+    "Audio (Shadow)",
+    "Slides (Shadow)"
   ],
-  "blockoutsSample": [
-    {
-      "id": "37703338",
-      "attributes": {
-        "created_at": "2020-02-07T01:23:45Z",
-        "description": "March 29, 2020",
-        "ends_at": "2020-03-30T03:59:59Z",
-        "group_identifier": "52fd0b6b42b404271d1a40942e6d0cce",
-        "organization_name": "Grace Church Students",
-        "reason": "Friends Wedding",
+  "person_Will Vaughan": {
+    "id": "164870122",
+    "full_name": "Austin Walker",
+    "blockouts": [
+      {
+        "starts_at": "2026-11-01T04:00:00Z",
+        "ends_at": "2026-11-02T04:59:59Z",
+        "reason": "I may be out this day",
+        "description": "November 1, 2026",
         "repeat_frequency": "no_repeat",
         "repeat_interval": null,
         "repeat_period": null,
         "repeat_until": null,
-        "settings": null,
-        "share": true,
-        "starts_at": "2020-03-29T04:00:00Z",
-        "time_zone": "America/New_York",
-        "updated_at": "2020-02-07T01:23:45Z"
-      },
-      "relationships": {
-        "person": {
-          "data": {
-            "type": "Person",
-            "id": "26808729"
-          }
-        },
-        "organization": {
-          "data": {
-            "type": "Organization",
-            "id": "32147"
-          }
-        }
+        "group_identifier": "7103d0ddcef725ba1d855c3ea4d7ae6f"
       }
-    },
-    {
-      "id": "37703339",
-      "attributes": {
-        "created_at": "2020-02-07T01:23:45Z",
-        "description": "March 15, 2020",
-        "ends_at": "2020-03-16T03:59:59Z",
-        "group_identifier": "5dfa354471d6130504cc98c51ad92a14",
-        "organization_name": "Grace Church Students",
-        "reason": "Forge Retreat",
+    ],
+    "blockoutCount": 18
+  },
+  "person_Tyler King": {
+    "id": "164870122",
+    "full_name": "Austin Walker",
+    "blockouts": [
+      {
+        "starts_at": "2026-11-01T04:00:00Z",
+        "ends_at": "2026-11-02T04:59:59Z",
+        "reason": "I may be out this day",
+        "description": "November 1, 2026",
         "repeat_frequency": "no_repeat",
         "repeat_interval": null,
         "repeat_period": null,
         "repeat_until": null,
-        "settings": null,
-        "share": true,
-        "starts_at": "2020-03-15T04:00:00Z",
-        "time_zone": "America/New_York",
-        "updated_at": "2020-02-07T01:23:45Z"
-      },
-      "relationships": {
-        "person": {
-          "data": {
-            "type": "Person",
-            "id": "26808729"
-          }
-        },
-        "organization": {
-          "data": {
-            "type": "Organization",
-            "id": "32147"
-          }
-        }
+        "group_identifier": "7103d0ddcef725ba1d855c3ea4d7ae6f"
       }
-    },
-    {
-      "id": "37703340",
-      "attributes": {
-        "created_at": "2020-02-07T01:23:45Z",
-        "description": "March 22, 2020",
-        "ends_at": "2020-03-23T03:59:59Z",
-        "group_identifier": "3b693b22693cddbc917b766144fa83e4",
-        "organization_name": "Grace Church Students",
-        "reason": "24/7 Retreat",
+    ],
+    "blockoutCount": 18
+  },
+  "person_Max Borden": {
+    "id": "164870122",
+    "full_name": "Austin Walker",
+    "blockouts": [
+      {
+        "starts_at": "2026-11-01T04:00:00Z",
+        "ends_at": "2026-11-02T04:59:59Z",
+        "reason": "I may be out this day",
+        "description": "November 1, 2026",
         "repeat_frequency": "no_repeat",
         "repeat_interval": null,
         "repeat_period": null,
         "repeat_until": null,
-        "settings": null,
-        "share": true,
-        "starts_at": "2020-03-22T04:00:00Z",
-        "time_zone": "America/New_York",
-        "updated_at": "2020-02-07T01:23:45Z"
-      },
-      "relationships": {
-        "person": {
-          "data": {
-            "type": "Person",
-            "id": "26808729"
-          }
-        },
-        "organization": {
-          "data": {
-            "type": "Organization",
-            "id": "32147"
-          }
-        }
+        "group_identifier": "7103d0ddcef725ba1d855c3ea4d7ae6f"
       }
-    },
-    {
-      "id": "44452840",
-      "attributes": {
-        "created_at": "2021-09-26T00:44:32Z",
-        "description": "November 12, 2021",
-        "ends_at": "2021-11-15T04:59:59Z",
-        "group_identifier": "96ed4bd0deefa4b5d2a4ee9e1a9e5db5",
-        "organization_name": "Grace Church Students",
-        "reason": "Family Vacation",
+    ],
+    "blockoutCount": 18
+  },
+  "person_Tony White": {
+    "id": "164870122",
+    "full_name": "Austin Walker",
+    "blockouts": [
+      {
+        "starts_at": "2026-11-01T04:00:00Z",
+        "ends_at": "2026-11-02T04:59:59Z",
+        "reason": "I may be out this day",
+        "description": "November 1, 2026",
         "repeat_frequency": "no_repeat",
         "repeat_interval": null,
         "repeat_period": null,
         "repeat_until": null,
-        "settings": null,
-        "share": true,
-        "starts_at": "2021-11-12T05:00:00Z",
-        "time_zone": "America/New_York",
-        "updated_at": "2021-09-26T00:44:32Z"
-      },
-      "relationships": {
-        "person": {
-          "data": {
-            "type": "Person",
-            "id": "26808729"
-          }
-        },
-        "organization": {
-          "data": {
-            "type": "Organization",
-            "id": "32147"
-          }
-        }
+        "group_identifier": "7103d0ddcef725ba1d855c3ea4d7ae6f"
       }
-    },
-    {
-      "id": "44628167",
-      "attributes": {
-        "created_at": "2021-10-07T13:52:44Z",
-        "description": "November 11, 2021",
-        "ends_at": "2021-11-12T04:59:59Z",
-        "group_identifier": "651e50fcf6dd427677cbcfe3c1aaa42e",
-        "organization_name": "Grace Church (Old)",
-        "reason": "Family Vacation",
+    ],
+    "blockoutCount": 18
+  },
+  "person_Brittany Saunders": {
+    "id": "164870122",
+    "full_name": "Austin Walker",
+    "blockouts": [
+      {
+        "starts_at": "2026-11-01T04:00:00Z",
+        "ends_at": "2026-11-02T04:59:59Z",
+        "reason": "I may be out this day",
+        "description": "November 1, 2026",
         "repeat_frequency": "no_repeat",
         "repeat_interval": null,
         "repeat_period": null,
         "repeat_until": null,
-        "settings": null,
-        "share": true,
-        "starts_at": "2021-11-11T05:00:00Z",
-        "time_zone": "America/New_York",
-        "updated_at": "2021-10-07T13:52:44Z"
-      },
-      "relationships": {
-        "person": {
-          "data": {
-            "type": "Person",
-            "id": "98694249"
-          }
-        },
-        "organization": {
-          "data": {
-            "type": "Organization",
-            "id": "24699"
-          }
-        }
+        "group_identifier": "7103d0ddcef725ba1d855c3ea4d7ae6f"
       }
-    },
-    {
-      "id": "45246501",
-      "attributes": {
-        "created_at": "2021-11-17T17:45:16Z",
-        "description": "January 22, 2022",
-        "ends_at": "2022-01-23T04:59:59Z",
-        "group_identifier": "02e0a212c71d5b6068e477c855f9be8f",
-        "organization_name": "Grace Church Students",
-        "reason": "Hosting a guest for the weekend",
-        "repeat_frequency": "no_repeat",
-        "repeat_interval": null,
-        "repeat_period": null,
-        "repeat_until": null,
-        "settings": null,
-        "share": true,
-        "starts_at": "2022-01-22T05:00:00Z",
-        "time_zone": "America/New_York",
-        "updated_at": "2021-11-17T17:45:16Z"
-      },
-      "relationships": {
-        "person": {
-          "data": {
-            "type": "Person",
-            "id": "26808729"
-          }
-        },
-        "organization": {
-          "data": {
-            "type": "Organization",
-            "id": "32147"
-          }
-        }
-      }
-    },
-    {
-      "id": "45246502",
-      "attributes": {
-        "created_at": "2021-11-17T17:45:16Z",
-        "description": "January 15, 2022",
-        "ends_at": "2022-01-16T04:59:59Z",
-        "group_identifier": "17d13c043bb38e191af28855042370e2",
-        "organization_name": "Grace Church Students",
-        "reason": "Ruthie's Birthday",
-        "repeat_frequency": "no_repeat",
-        "repeat_interval": null,
-        "repeat_period": null,
-        "repeat_until": null,
-        "settings": null,
-        "share": true,
-        "starts_at": "2022-01-15T05:00:00Z",
-        "time_zone": "America/New_York",
-        "updated_at": "2021-11-17T17:45:16Z"
-      },
-      "relationships": {
-        "person": {
-          "data": {
-            "type": "Person",
-            "id": "26808729"
-          }
-        },
-        "organization": {
-          "data": {
-            "type": "Organization",
-            "id": "32147"
-          }
-        }
-      }
-    },
-    {
-      "id": "47071377",
-      "attributes": {
-        "created_at": "2022-03-10T14:12:43Z",
-        "description": "April 9, 2022",
-        "ends_at": "2022-04-10T03:59:59Z",
-        "group_identifier": "4aa3406e4c09e0a3f0c7ce6a98d4c4d1",
-        "organization_name": "Grace Church (Old)",
-        "reason": "Playing a show with the Residents",
-        "repeat_frequency": "no_repeat",
-        "repeat_interval": null,
-        "repeat_period": null,
-        "repeat_until": null,
-        "settings": null,
-        "share": true,
-        "starts_at": "2022-04-09T04:00:00Z",
-        "time_zone": "America/New_York",
-        "updated_at": "2022-03-10T14:12:43Z"
-      },
-      "relationships": {
-        "person": {
-          "data": {
-            "type": "Person",
-            "id": "98694249"
-          }
-        },
-        "organization": {
-          "data": {
-            "type": "Organization",
-            "id": "24699"
-          }
-        }
-      }
-    },
-    {
-      "id": "47071378",
-      "attributes": {
-        "created_at": "2022-03-10T14:12:44Z",
-        "description": "April 2, 2022",
-        "ends_at": "2022-04-03T03:59:59Z",
-        "group_identifier": "bcc5b586756d185ef95934f52752c733",
-        "organization_name": "Grace Church (Old)",
-        "reason": "Baby shower out of town",
-        "repeat_frequency": "no_repeat",
-        "repeat_interval": null,
-        "repeat_period": null,
-        "repeat_until": null,
-        "settings": null,
-        "share": true,
-        "starts_at": "2022-04-02T04:00:00Z",
-        "time_zone": "America/New_York",
-        "updated_at": "2022-03-10T14:12:44Z"
-      },
-      "relationships": {
-        "person": {
-          "data": {
-            "type": "Person",
-            "id": "98694249"
-          }
-        },
-        "organization": {
-          "data": {
-            "type": "Organization",
-            "id": "24699"
-          }
-        }
-      }
-    },
-    {
-      "id": "48524462",
-      "attributes": {
-        "created_at": "2022-05-17T13:21:50Z",
-        "description": "June 25, 2022",
-        "ends_at": "2022-06-26T03:59:59Z",
-        "group_identifier": "718b0ddc8a49a17550447be20bd76224",
-        "organization_name": "Grace Church (Old)",
-        "reason": "Disc Golf Tournament",
-        "repeat_frequency": "no_repeat",
-        "repeat_interval": null,
-        "repeat_period": null,
-        "repeat_until": null,
-        "settings": null,
-        "share": true,
-        "starts_at": "2022-06-25T04:00:00Z",
-        "time_zone": "America/New_York",
-        "updated_at": "2022-05-17T13:21:50Z"
-      },
-      "relationships": {
-        "person": {
-          "data": {
-            "type": "Person",
-            "id": "98694249"
-          }
-        },
-        "organization": {
-          "data": {
-            "type": "Organization",
-            "id": "24699"
-          }
-        }
-      }
-    }
-  ],
-  "schedulesSample": [
-    {
-      "id": "1386741406",
-      "attributes": {
-        "can_accept_partial": false,
-        "can_accept_partial_one_time": false,
-        "can_rehearse": true,
-        "dates": "December 24, 2026",
-        "decline_reason": null,
-        "organization_name": "Grace Church",
-        "organization_time_zone": "America/New_York",
-        "organization_twenty_four_hour_time": false,
-        "person_name": "Austin Walker",
-        "plan_visible": true,
-        "plan_visible_to_me": true,
-        "position_display_times": null,
-        "reschedule_declines": "with_needed_position",
-        "responds_to_name": "Kenzie Lusk",
-        "service_type_name": "Special Events",
-        "short_dates": "Dec 24",
-        "sort_date": "2026-12-24T08:30:00Z",
-        "status": "C",
-        "team_name": "Band",
-        "team_position_name": "Electric"
-      },
-      "relationships": {
-        "person": {
-          "data": {
-            "type": "Person",
-            "id": "164870122"
-          }
-        },
-        "service_type": {
-          "data": {
-            "type": "ServiceType",
-            "id": "1681923"
-          }
-        },
-        "organization": {
-          "data": {
-            "type": "Organization",
-            "id": "494729"
-          }
-        },
-        "plan_person": {
-          "data": {
-            "type": "PlanPerson",
-            "id": "1386741406"
-          }
-        },
-        "plan": {
-          "data": {
-            "type": "Plan",
-            "id": "93198628"
-          }
-        },
-        "team": {
-          "data": {
-            "type": "Team",
-            "id": "6877811"
-          }
-        },
-        "responds_to_person": {
-          "data": null
-        },
-        "times": {
-          "data": [
-            {
-              "type": "PlanTime",
-              "id": "230982484"
-            },
-            {
-              "type": "PlanTime",
-              "id": "230982485"
-            },
-            {
-              "type": "PlanTime",
-              "id": "230982486"
-            },
-            {
-              "type": "PlanTime",
-              "id": "230982487"
-            },
-            {
-              "type": "PlanTime",
-              "id": "230982488"
-            },
-            {
-              "type": "PlanTime",
-              "id": "230982489"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "1387541020",
-      "attributes": {
-        "can_accept_partial": false,
-        "can_accept_partial_one_time": false,
-        "can_rehearse": true,
-        "dates": "December 27, 2026",
-        "decline_reason": null,
-        "organization_name": "Grace Church",
-        "organization_time_zone": "America/New_York",
-        "organization_twenty_four_hour_time": false,
-        "person_name": "Austin Walker",
-        "plan_visible": true,
-        "plan_visible_to_me": true,
-        "position_display_times": null,
-        "reschedule_declines": "with_needed_position",
-        "responds_to_name": "Kenzie Lusk",
-        "service_type_name": "Pelham Worship Center 9 & 11 Services",
-        "short_dates": "Dec 27",
-        "sort_date": "2026-12-27T09:00:00Z",
-        "status": "C",
-        "team_name": "Band",
-        "team_position_name": "Electric Guitar"
-      },
-      "relationships": {
-        "person": {
-          "data": {
-            "type": "Person",
-            "id": "164870122"
-          }
-        },
-        "service_type": {
-          "data": {
-            "type": "ServiceType",
-            "id": "1606116"
-          }
-        },
-        "organization": {
-          "data": {
-            "type": "Organization",
-            "id": "494729"
-          }
-        },
-        "plan_person": {
-          "data": {
-            "type": "PlanPerson",
-            "id": "1387541020"
-          }
-        },
-        "plan": {
-          "data": {
-            "type": "Plan",
-            "id": "93172718"
-          }
-        },
-        "team": {
-          "data": {
-            "type": "Team",
-            "id": "6532009"
-          }
-        },
-        "responds_to_person": {
-          "data": null
-        },
-        "times": {
-          "data": [
-            {
-              "type": "PlanTime",
-              "id": "230911501"
-            },
-            {
-              "type": "PlanTime",
-              "id": "230911500"
-            },
-            {
-              "type": "PlanTime",
-              "id": "230911502"
-            },
-            {
-              "type": "PlanTime",
-              "id": "230911503"
-            },
-            {
-              "type": "PlanTime",
-              "id": "230911504"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "1402820829",
-      "attributes": {
-        "can_accept_partial": false,
-        "can_accept_partial_one_time": false,
-        "can_rehearse": true,
-        "dates": "January 3, 2027",
-        "decline_reason": null,
-        "organization_name": "Grace Church",
-        "organization_time_zone": "America/New_York",
-        "organization_twenty_four_hour_time": false,
-        "person_name": "Austin Walker",
-        "plan_visible": true,
-        "plan_visible_to_me": true,
-        "position_display_times": null,
-        "reschedule_declines": "with_needed_position",
-        "responds_to_name": "Laurel Stacy",
-        "service_type_name": "Pelham Student Center 11 AM Service",
-        "short_dates": "Jan 3",
-        "sort_date": "2027-01-03T11:00:00Z",
-        "status": "U",
-        "team_name": "Band",
-        "team_position_name": "Keys"
-      },
-      "relationships": {
-        "person": {
-          "data": {
-            "type": "Person",
-            "id": "164870122"
-          }
-        },
-        "service_type": {
-          "data": {
-            "type": "ServiceType",
-            "id": "1798765"
-          }
-        },
-        "organization": {
-          "data": {
-            "type": "Organization",
-            "id": "494729"
-          }
-        },
-        "plan_person": {
-          "data": {
-            "type": "PlanPerson",
-            "id": "1402820829"
-          }
-        },
-        "plan": {
-          "data": {
-            "type": "Plan",
-            "id": "93889071"
-          }
-        },
-        "team": {
-          "data": {
-            "type": "Team",
-            "id": "7434652"
-          }
-        },
-        "responds_to_person": {
-          "data": null
-        },
-        "times": {
-          "data": [
-            {
-              "type": "PlanTime",
-              "id": "232901011"
-            },
-            {
-              "type": "PlanTime",
-              "id": "232901013"
-            },
-            {
-              "type": "PlanTime",
-              "id": "232901015"
-            },
-            {
-              "type": "PlanTime",
-              "id": "232901016"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "1402167000",
-      "attributes": {
-        "can_accept_partial": false,
-        "can_accept_partial_one_time": false,
-        "can_rehearse": true,
-        "dates": "January 3, 2027",
-        "decline_reason": null,
-        "organization_name": "Grace Church",
-        "organization_time_zone": "America/New_York",
-        "organization_twenty_four_hour_time": false,
-        "person_name": "Austin Walker",
-        "plan_visible": true,
-        "plan_visible_to_me": true,
-        "position_display_times": null,
-        "reschedule_declines": "with_needed_position",
-        "responds_to_name": "Austin Walker",
-        "service_type_name": "PL 24Seven",
-        "short_dates": "Jan 3",
-        "sort_date": "2027-01-03T17:00:00Z",
-        "status": "C",
-        "team_name": "Band Lead & Vocals",
-        "team_position_name": "Band Lead Acoustic"
-      },
-      "relationships": {
-        "person": {
-          "data": {
-            "type": "Person",
-            "id": "164870122"
-          }
-        },
-        "service_type": {
-          "data": {
-            "type": "ServiceType",
-            "id": "1612031"
-          }
-        },
-        "organization": {
-          "data": {
-            "type": "Organization",
-            "id": "494729"
-          }
-        },
-        "plan_person": {
-          "data": {
-            "type": "PlanPerson",
-            "id": "1402167000"
-          }
-        },
-        "plan": {
-          "data": {
-            "type": "Plan",
-            "id": "94137315"
-          }
-        },
-        "team": {
-          "data": {
-            "type": "Team",
-            "id": "6561878"
-          }
-        },
-        "responds_to_person": {
-          "data": null
-        },
-        "times": {
-          "data": [
-            {
-              "type": "PlanTime",
-              "id": "233599149"
-            },
-            {
-              "type": "PlanTime",
-              "id": "233599150"
-            },
-            {
-              "type": "PlanTime",
-              "id": "233599151"
-            },
-            {
-              "type": "PlanTime",
-              "id": "233599152"
-            }
-          ]
-        }
-      }
-    },
-    {
-      "id": "1399730490",
-      "attributes": {
-        "can_accept_partial": false,
-        "can_accept_partial_one_time": false,
-        "can_rehearse": true,
-        "dates": "January 10, 2027",
-        "decline_reason": null,
-        "organization_name": "Grace Church",
-        "organization_time_zone": "America/New_York",
-        "organization_twenty_four_hour_time": false,
-        "person_name": "Austin Walker",
-        "plan_visible": true,
-        "plan_visible_to_me": true,
-        "position_display_times": null,
-        "reschedule_declines": "with_needed_position",
-        "responds_to_name": "Kenzie Lusk",
-        "service_type_name": "Pelham Worship Center 9 & 11 Services",
-        "short_dates": "Jan 10",
-        "sort_date": "2027-01-10T09:00:00Z",
-        "status": "C",
-        "team_name": "Band",
-        "team_position_name": "Electric Guitar"
-      },
-      "relationships": {
-        "person": {
-          "data": {
-            "type": "Person",
-            "id": "164870122"
-          }
-        },
-        "service_type": {
-          "data": {
-            "type": "ServiceType",
-            "id": "1606116"
-          }
-        },
-        "organization": {
-          "data": {
-            "type": "Organization",
-            "id": "494729"
-          }
-        },
-        "plan_person": {
-          "data": {
-            "type": "PlanPerson",
-            "id": "1399730490"
-          }
-        },
-        "plan": {
-          "data": {
-            "type": "Plan",
-            "id": "93889102"
-          }
-        },
-        "team": {
-          "data": {
-            "type": "Team",
-            "id": "6532009"
-          }
-        },
-        "responds_to_person": {
-          "data": null
-        },
-        "times": {
-          "data": [
-            {
-              "type": "PlanTime",
-              "id": "232901203"
-            },
-            {
-              "type": "PlanTime",
-              "id": "232901204"
-            },
-            {
-              "type": "PlanTime",
-              "id": "232901205"
-            },
-            {
-              "type": "PlanTime",
-              "id": "232901206"
-            },
-            {
-              "type": "PlanTime",
-              "id": "232901208"
-            }
-          ]
-        }
-      }
-    }
-  ]
+    ],
+    "blockoutCount": 18
+  }
 }
