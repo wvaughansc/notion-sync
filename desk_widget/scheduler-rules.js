@@ -525,7 +525,7 @@ function parseAvailabilityCsvText(text, monthHint) {
         person: rowPerson,
         date,
         status,
-        reason: reasonCell || cells[iType] || '',
+        reason: reasonCell,
         start: cells[idx(/start/, -1)] || null,
         end: cells[idx(/end/, -1)] || null,
         source: 'prep report',
@@ -547,40 +547,62 @@ function parseAvailabilityCsvText(text, monthHint) {
   return out;
 }
 
+function datesInLine(line, monthHint) {
+  const dates = [];
+  const reDate = /\b(\d{4}-\d{2}-\d{2}|\d{1,2}\/\d{1,2}\/\d{2,4}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2}(?:,\s*\d{4})?)\b/gi;
+  let m;
+  while ((m = reDate.exec(line))) {
+    const d = parseDateText(m[1], monthHint);
+    if (d && !dates.includes(d)) dates.push(d);
+  }
+  return dates;
+}
+
 function parseAvailabilityLines(text, monthHint, sourceLabel) {
   const out = { blockouts: [], assignments: [], warnings: [], source: sourceLabel };
   const warn = (msg) => { if (out.warnings.length < 40) out.warnings.push(msg); };
   const lines = String(text || '').split(/\r?\n/);
   let section = '';
+  let sectionStatus = 'confirmed';
+  let currentPerson = '';
   for (const raw of lines) {
     const line = raw.replace(/\s+/g, ' ').trim();
     if (!line) continue;
     const lower = line.toLowerCase();
-    if (/block\s*outs?|unavailab/.test(lower) && line.length < 70 && !/confirmed|unconfirmed/i.test(lower)) {
-      section = 'blockout';
+    const lineDates = datesInLine(line, monthHint);
+    // Section headings, e.g. "Blockouts (confirmed)" or "Assignments"
+    if (line.length < 90 && !lineDates.length) {
+      if (/block\s*outs?|unavailab/.test(lower)) {
+        section = 'blockout';
+        sectionStatus = /unconfirmed|not confirmed|pending/i.test(lower) ? 'unconfirmed' : 'confirmed';
+        continue;
+      }
+      if (/assignments?|commitments?|already scheduled|other service/.test(lower)) {
+        section = 'assignment';
+        sectionStatus = /unconfirmed|not confirmed|pending/i.test(lower) ? 'unconfirmed' : 'confirmed';
+        continue;
+      }
+    }
+    const linePerson = findPersonInText(line, ALL_PEOPLE);
+    if (linePerson && !lineDates.length) {
+      currentPerson = linePerson;
       continue;
     }
-    if (/assignments?|commitments?|already scheduled|serving/.test(lower) && line.length < 70 && !/\d+\/\d+|\d{4}-\d{2}-\d{2}/.test(line)) {
-      section = 'assignment';
-      continue;
-    }
-    const person = findPersonInText(line, ALL_PEOPLE);
+    const person = linePerson || currentPerson;
     if (!person) continue;
-    const dates = [];
-    const reDate = /\b(\d{4}-\d{2}-\d{2}|\d{1,2}\/\d{1,2}\/\d{2,4}|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2}(?:,\s*\d{4})?)\b/gi;
-    let m;
-    while ((m = reDate.exec(line))) {
-      const d = parseDateText(m[1], monthHint);
-      if (d && !dates.includes(d)) dates.push(d);
-    }
-    if (!dates.length) {
-      if (section) warn(`No date found on line: ${line.slice(0, 110)}`);
+    if (!lineDates.length) {
+      if (section && /[a-z]/i.test(line) && line.length > 3 && !/^[\s-]+$/.test(line)) warn(`No date found on line: ${line.slice(0, 110)}`);
       continue;
     }
     const position = positionFromText(line);
-    const kind = rowKind(line) || section || (position ? 'assignment' : 'blockout');
-    const status = parseStatusText(line);
-    for (const date of dates) {
+    const explicitKind = rowKind(line);
+    const kind = explicitKind || section || (position ? 'assignment' : 'blockout');
+    const status = /unconfirmed|not confirmed|pending|no response/i.test(line)
+      ? 'unconfirmed'
+      : /confirmed/i.test(line)
+        ? 'confirmed'
+        : sectionStatus;
+    for (const date of lineDates) {
       if (kind === 'blockout') {
         out.blockouts.push({ person, date, status, reason: line.slice(0, 160), source: 'prep report' });
       } else {
@@ -1011,10 +1033,10 @@ function buildSundayOptions(ctx, state, date, index) {
   // Optional: electric guitar, strings, or nothing — never both on one Sunday
   const optOpts = [{ names: [], penalty: 0, position: null }];
   for (const c of candidateList(ctx, state, date, ROSTER['Electric Guitar'], 'Electric Guitar').slice(0, 3)) {
-    optOpts.push({ names: [c.name], penalty: c.penalty - 12, position: 'Electric Guitar' });
+    optOpts.push({ names: [c.name], penalty: c.penalty - 25, position: 'Electric Guitar' });
   }
   for (const c of candidateList(ctx, state, date, ROSTER['Strings'], 'Strings', (p) => (state.counts[p] || 0) < 2).slice(0, 2)) {
-    optOpts.push({ names: [c.name], penalty: c.penalty - 12, position: 'Strings' });
+    optOpts.push({ names: [c.name], penalty: c.penalty - 25, position: 'Strings' });
   }
   optOpts.sort((a, b) => a.penalty - b.penalty);
   const topOpts = optOpts.slice(0, 4);
