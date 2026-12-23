@@ -269,7 +269,6 @@ function showApp() {
 
 $('lockBtn').addEventListener('click', tryUnlock);
 $('lockPass').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') tryUnlock(); });
-try { if (sessionStorage.getItem(UNLOCK_KEY) === '1') showApp(); } catch (e) {}
 
 let appStarted = false;
 let output = null;          // parsed schedule.json
@@ -279,6 +278,8 @@ let proposal = {};          // solver's proposal
 let schedule = {};          // editable schedule
 let uploadedPrep = null;    // parsed CSV/JSON upload
 let edited = false;
+
+try { if (sessionStorage.getItem(UNLOCK_KEY) === '1') showApp(); } catch (e) {}
 
 function buildCtxFromOutput(out, availability) {
   const c = out.context || {};
@@ -494,7 +495,7 @@ function renderChecks() {
   banner.classList.remove('hidden');
   if (critical.length) {
     banner.className = 'banner bad';
-    banner.textContent = `${critical.length} critical rule violation${critical.length === 1 ? '' : 's'} must be fixed before entering the schedule` + (attention.length ? ` · ${attention.length} more item${attention.length === 1 ? '' : 's'} need attention.` : '.');
+    banner.textContent = `${critical.length} critical rule violation${critical.length === 1 ? '' : 's'} must be fixed before entering the schedule` + (attention.length ? ` · ${attention.length} more item${attention.length === 1 ? ' needs' : 's need'} attention.` : '.');
   } else if (attention.length) {
     banner.className = 'banner warn';
     banner.textContent = `${attention.length} item${attention.length === 1 ? '' : 's'} need${attention.length === 1 ? 's' : ''} your attention before entering the schedule.`;

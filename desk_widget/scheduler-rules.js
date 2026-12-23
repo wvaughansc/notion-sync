@@ -1484,7 +1484,7 @@ export function checkSchedule(schedule, ctx) {
     ['Confirmed blockout', 'Unconfirmed blockout', 'Existing commitment conflict', 'Unconfirmed commitment', 'Unconfirmed commitment conflict', 'Possible commitment conflict', 'Same-day commitment (review)'].includes(v.category)
   );
   if (availIssues.length) {
-    points.push(`Availability compromises: ${availIssues.length} flagged item${availIssues.length === 1 ? '' : 's'} involve blockouts or other commitments. Review the exceptions above.`);
+    points.push(`Availability compromises: ${availIssues.length} flagged item${availIssues.length === 1 ? ' involves' : 's involve'} blockouts or other commitments. Review the exceptions above.`);
   } else {
     points.push('No availability compromises: no confirmed blockout or actual commitment conflict is being ignored.');
   }

@@ -18,7 +18,7 @@ on:
     # 20th of each month at 14:00 UTC (9/10 AM Eastern): proposes the next month
     - cron: "0 14 20 * *"
   push:
-    branches: [main, freebuff/513bfe8415f42389075c2995]
+    branches: [main]
     paths:
       - "scheduler/**"
       - ".github/workflows/worship-schedule.yml"
@@ -50,7 +50,7 @@ jobs:
           PCO_CLIENT_ID: ${{ secrets.PCO_CLIENT_ID }}
           PCO_CLIENT_SECRET: ${{ secrets.PCO_CLIENT_SECRET }}
           PCO_SERVICE_TYPE_ID: ${{ secrets.PCO_SERVICE_TYPE_ID }}
-          MONTH: ${{ inputs.month || '2027-02' }}
+          MONTH: ${{ inputs.month }}
       - name: Build proposed schedule
         run: node scheduler/build.mjs --availability "${{ inputs.availability_file }}"
         env:
@@ -64,6 +64,7 @@ jobs:
             echo "No schedule changes to commit"
           else
             git commit -m "Update proposed worship schedule [skip ci]"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
             git push
           fi
       - name: Publish page
