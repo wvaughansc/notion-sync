@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Worship Schedule Builder</title>
+<!-- Published by deploy-dashboard.yml from desk_widget/. Data comes from schedule.json, written by worship-schedule.yml. -->
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --card: #ffffff;
+    --ink: #1f2937;
+    --muted: #6b7280;
+    --line: #d9d4c7;
+    --navy: #23395d;
+    --gold: #b7791f;
+    --red: #b42318;
+    --red-bg: #fef3f2;
+    --amber: #b54708;
+    --amber-bg: #fffaeb;
+    --green: #067647;
+    --green-bg: #ecfdf3;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+  }
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 20px 24px;
+  }
+  header h1 { margin: 0 0 4px; font-size: 22px; font-weight: 600; }
+  header .sub { font-size: 13px; opacity: 0.85; }
+  header a { color: #cfe0ff; text-decoration: none; font-size: 13px; }
+  header a:hover { text-decoration: underline; }
+  main { max-width: 1180px; margin: 0 auto; padding: 20px 16px 60px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  }
+  .card h2 { margin: 0 0 10px; font-size: 17px; color: var(--navy); }
+  .hint { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+  button, .filebtn {
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 8px 14px;
+    border: 1px solid var(--navy);
+    background: var(--navy);
+    color: #fff;
+    cursor: pointer;
+  }
+  button.secondary, .filebtn.secondary { background: #fff; color: var(--navy); }
+  button:hover, .filebtn:hover { opacity: 0.9; }
+  button:disabled { opacity: 0.45; cursor: default; }
+  .banner { border-radius: 10px; padding: 12px 16px; font-weight: 600; margin-bottom: 18px; font-size: 14px; }
+  .banner.ok { background: var(--green-bg); color: var(--green); border: 1px solid #abefc6; }
+  .banner.warn { background: var(--amber-bg); color: var(--amber); border: 1px solid #fedf89; }
+  .banner.bad { background: var(--red-bg); color: var(--red); border: 1px solid #fecdca; }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+  thead th { background: #f8f6f0; color: var(--navy); font-weight: 700; white-space: nowrap; }
+  #scheduleTable td.pos { font-weight: 700; white-space: nowrap; background: #faf9f5; min-width: 120px; width: 130px; }
+  #scheduleTable td { min-width: 135px; }
+  #scheduleTable select {
+    width: 100%;
+    font: inherit;
+    font-size: 13px;
+    padding: 5px 6px;
+    border: 1px solid #c9c3b4;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--ink);
+  }
+  #scheduleTable select + select { margin-top: 4px; }
+  #scheduleTable tr.optional td.pos { color: var(--muted); font-style: italic; }
+  #workloadTable th, #workloadTable td { padding: 6px 10px; }
+  #workloadTable td.num { text-align: center; width: 110px; }
+  #workloadTable tr.zero td { color: var(--muted); }
+  #workloadTable tr.heavy td:nth-child(3) { color: var(--red); font-weight: 700; }
+  .alert { border: 2px solid var(--amber); background: var(--amber-bg); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; }
+  .alert.critical { border-color: var(--red); background: var(--red-bg); }
+  .alert h3 { margin: 0 0 8px; font-size: 14px; letter-spacing: 0.04em; color: var(--amber); }
+  .alert.critical h3 { color: var(--red); }
+  ul.viol { margin: 0; padding-left: 18px; }
+  ul.viol li { margin-bottom: 7px; font-size: 13.5px; }
+  .badge { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 1px 6px; border-radius: 999px; margin-right: 6px; vertical-align: 1px; }
+  .badge.critical { background: var(--red); color: #fff; }
+  .badge.attention { background: var(--amber); color: #fff; }
+  .badge.note { background: #e5e7eb; color: #374151; }
+  .cat { font-weight: 700; }
+  .ok-box { background: var(--green-bg); border: 1px solid #abefc6; color: var(--green); border-radius: 10px; padding: 12px 16px; font-weight: 600; font-size: 14px; }
+  .notes-box { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .notes-box h4 { margin: 0 0 6px; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .notes-box ul { margin: 0; padding-left: 18px; font-size: 13px; color: #4b5563; }
+  #recommendation ul { margin: 0; padding-left: 20px; }
+  #recommendation li { margin-bottom: 6px; font-size: 14px; }
+  #copyBox { width: 100%; min-height: 150px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 10px; white-space: pre; overflow-x: auto; }
+  .status-line { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
+  .status-line strong { color: var(--ink); }
+  .warning-list { margin: 8px 0 0; padding-left: 18px; font-size: 12px; color: var(--amber); }
+  details { margin-top: 12px; font-size: 13px; }
+  summary { cursor: pointer; color: var(--navy); font-weight: 600; }
+  details ul { margin: 8px 0 0; padding-left: 18px; }
+  details li { margin-bottom: 4px; }
+  footer { text-align: center; font-size: 12px; color: var(--muted); padding: 10px 16px 30px; }
+  /* Lock screen */
+  #lock {
+    position: fixed; inset: 0; z-index: 50;
+    background: linear-gradient(160deg, #23395d, #4a6fa5);
+    display: flex; align-items: center; justify-content: center; padding: 20px;
+  }
+  #lock .lock-card {
+    background: #fff; border-radius: 14px; padding: 26px 24px; width: 100%; max-width: 360px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.25); text-align: center;
+  }
+  #lock h1 { font-size: 19px; margin: 0 0 4px; color: var(--navy); }
+  #lock p { font-size: 13px; color: var(--muted); margin: 0 0 16px; }
+  #lock input {
+    width: 100%; font: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid #c9c3b4;
+    border-radius: 8px; margin-bottom: 10px;
+  }
+  #lock button { width: 100%; padding: 10px; }
+  #lock .err { color: var(--red); font-size: 13px; min-height: 18px; margin-top: 8px; }
+  .hidden { display: none !important; }
+  @media (max-width: 640px) {
+    header { padding: 14px 16px; }
+    .card { padding: 14px; }
+    main { padding: 12px 10px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div id="lock">
+  <div class="lock-card">
+    <h1>Worship Schedule Builder</h1>
+    <p>Greer Adult Worship · enter the password to open.</p>
+    <input id="lockPass" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password">
+    <button id="lockBtn" type="button">Unlock</button>
+    <div class="err" id="lockErr" role="alert"></div>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <header>
+    <h1>Greer Adult Worship — Monthly Schedule</h1>
+    <div class="sub" id="meta">Loading…</div>
+    <div style="margin-top:6px"><a href="./">&larr; Back to dashboard</a></div>
+  </header>
+
+  <main>
+    <div id="banner" class="banner ok hidden"></div>
+
+    <section class="card" id="scheduleCard">
+      <h2>A. Proposed Monthly Schedule</h2>
+      <p class="hint">Swap any person with the dropdowns. Rules and workload re-check live. Blank = unfilled. This tool never writes to Planning Center.</p>
+      <div class="toolbar">
+        <button type="button" id="copyBtn">Copy table</button>
+        <button type="button" id="resetBtn" class="secondary">Reset to proposal</button>
+        <span id="editNote" class="hint" style="margin:0"></span>
+      </div>
+      <div class="table-wrap">
+        <table id="scheduleTable"></table>
+      </div>
+      <details id="existingBox" class="hidden">
+        <summary>What is already entered in Planning Center for this month</summary>
+        <ul id="existingList"></ul>
+      </details>
+    </section>
+
+    <section class="card" id="exceptionsCard">
+      <h2>C. Scheduling Rule Violations &amp; Exceptions</h2>
+      <div id="violations"></div>
+    </section>
+
+    <section class="card" id="workloadCard">
+      <h2>B. Workload Summary</h2>
+      <p class="hint">Counts every assignment across all positions. Previous month is from the Greer plans already in Planning Center.</p>
+      <div class="table-wrap">
+        <table id="workloadTable"></table>
+      </div>
+    </section>
+
+    <section class="card" id="recommendationCard">
+      <h2>D. Final Recommendation</h2>
+      <div id="recommendation"></div>
+    </section>
+
+    <section class="card" id="availabilityCard">
+      <h2>Availability &amp; Prep Report</h2>
+      <p class="hint" id="availSource">Loading availability…</p>
+      <div class="toolbar">
+        <label class="filebtn secondary" for="prepFile">Upload prep report (CSV or JSON)</label>
+        <input id="prepFile" type="file" accept=".csv,.json,text/csv,application/json" class="hidden">
+        <button type="button" id="rebuildBtn" class="secondary" disabled>Rebuild proposal with these blockouts</button>
+      </div>
+      <p class="hint">Planning Center blockouts come from the Services API. A Planning Center Monthly Scheduling Prep Report can be added here as CSV/JSON, or committed as <code>scheduler/availability.pdf</code> / <code>.csv</code> and picked up by the GitHub Action. Re-checking here changes nothing in Planning Center.</p>
+      <ul id="prepWarnings" class="warning-list"></ul>
+      <div id="prepStatus" class="status-line"></div>
+    </section>
+
+    <section class="card">
+      <h2>Copy-Ready Table</h2>
+      <p class="hint">Tab-separated, one row per position, ready to paste. Updates when you swap people.</p>
+      <textarea id="copyBox" readonly aria-label="Copy-ready schedule table"></textarea>
+    </section>
+  </main>
+  <footer>Greer Adult Worship scheduling helper · read-only · never writes to Planning Center</footer>
+</div>
+
+<script type="module">
+import {
+  POSITIONS,
+  ROSTER,
+  ALL_PEOPLE,
+  REQUIRED_POSITIONS,
+  solveSchedule,
+  checkSchedule,
+  shortDate,
+  parseAvailabilityInput,
+} from './scheduler-rules.js';
+
+// SHA-256 of the page password. Change both this hash and the password you share.
+const PASS_HASH = 'd80c577ed57158a9318f044005c9c792429d86f0e5579e0a56534c1f6e03e43b';
+const UNLOCK_KEY = 'worshipScheduleUnlocked';
+
+const $ = (id) => document.getElementById(id);
+
+function clone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+async function sha256(text) {
+  const data = new TextEncoder().encode(text);
+  const buf = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+async function tryUnlock() {
+  const pass = $('lockPass').value;
+  if (!pass) { $('lockErr').textContent = 'Enter the password.'; return; }
+  let hash = '';
+  try { hash = await sha256(pass); } catch (e) { $('lockErr').textContent = 'This browser cannot unlock the page here. Open it on the GitHub Pages site over HTTPS.'; return; }
+  if (hash === PASS_HASH) {
+    try { sessionStorage.setItem(UNLOCK_KEY, '1'); } catch (e) {}
+    showApp();
+  } else {
+    $('lockErr').textContent = 'Wrong password.';
+    $('lockPass').select();
+  }
+}
+
+function showApp() {
+  $('lock').classList.add('hidden');
+  $('app').classList.remove('hidden');
+  if (!appStarted) { appStarted = true; init(); }
+}
+
+$('lockBtn').addEventListener('click', tryUnlock);
+$('lockPass').addEventListener('keydown', (ev) => { if (ev.key === 'Enter') tryUnlock(); });
+try { if (sessionStorage.getItem(UNLOCK_KEY) === '1') showApp(); } catch (e) {}
+
+let appStarted = false;
+let output = null;          // parsed schedule.json
+let baseCtx = null;         // context built from schedule.json
+let activeCtx = null;       // base context plus any uploaded prep report
+let proposal = {};          // solver's proposal
+let schedule = {};          // editable schedule
+let uploadedPrep = null;    // parsed CSV/JSON upload
+let edited = false;
+
+function buildCtxFromOutput(out, availability) {
+  const c = out.context || {};
+  return {
+    month: out.month,
+    monthLabel: out.monthLabel,
+    prevMonth: out.prevMonth,
+    nextMonth: out.nextMonth,
+    prevMonthLabel: out.prevMonthLabel,
+    nextMonthLabel: out.nextMonthLabel,
+    sundays: out.sundays,
+    prevWorkload: clone(c.prevWorkload || {}),
+    prevPositions: clone(c.prevPositions || {}),
+    prevLastSunday: c.prevLastSunday,
+    prevLastSundayPeople: clone(c.prevLastSundayPeople || []),
+    nextFirstSunday: c.nextFirstSunday,
+    nextFirstSundayPeople: clone(c.nextFirstSundayPeople || []),
+    availability: clone(availability || c.availability || {}),
+    existing: clone(c.existing || {}),
+    maxReturnDate: c.maxReturnDate,
+    tonyParity: c.tonyParity,
+    tonyExpectedDates: clone(c.tonyExpectedDates || []),
+    sourceCounts: clone(c.sourceCounts || {}),
+    notes: clone(c.notes || []),
+    prepWarnings: clone(c.prepWarnings || []),
+    prepSource: c.prepSource || null,
+  };
+}
+
+// Apply a parsed prep report on top of the Planning Center availability already in
+// the context. Confirmed blockouts block; unconfirmed ones warn; assignments warn.
+function applyPrepToCtx(ctx, prep) {
+  if (!prep) return ctx;
+  const prepClean = { person: true };
+  const counts = { blockouts: 0, assignments: 0, unconfirmedBlockouts: 0 };
+  for (const b of prep.blockouts || []) {
+    if (!ctx.sundays.includes(b.date)) continue;
+    const person = b.person;
+    if (!ctx.availability[person] || !ctx.availability[person][b.date]) continue;
+    const info = ctx.availability[person][b.date];
+    const rec = { source: 'prep report', reason: b.reason || '', start: b.start || null, end: b.end || null };
+    if (b.status === 'unconfirmed') { info.unconfirmedBlockouts.push(rec); counts.unconfirmedBlockouts++; }
+    else { info.confirmedBlockouts.push(rec); counts.blockouts++; }
+  }
+  for (const a of prep.assignments || []) {
+    if (!ctx.sundays.includes(a.date)) continue;
+    if (a.status === 'declined') continue;
+    const person = a.person;
+    if (!ctx.availability[person] || !ctx.availability[person][a.date]) continue;
+    if (person === 'Scott Lundin' && /cabin/i.test(`${a.serviceType || ''} ${a.position || ''}`)) continue;
+    const info = ctx.availability[person][a.date];
+    const rec = {
+      source: 'prep report',
+      status: a.status,
+      serviceTypeName: a.serviceType || 'Other commitment (prep report)',
+      position: a.position || '',
+      teamName: '',
+      overlaps: false,
+      noTimes: true,
+    };
+    counts.assignments++;
+    if (a.status === 'unconfirmed') info.unconfirmedCommitments.push(rec);
+    else info.potentialConflicts.push(rec);
+  }
+  ctx.prepWarnings = [...(ctx.prepWarnings || []), ...(prep.warnings || [])];
+  ctx.uploadCounts = counts;
+  return ctx;
+}
+
+function fmtGenerated(iso) {
+  try {
+    return new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+  } catch (e) { return iso || ''; }
+}
+
+async function init() {
+  try {
+    const res = await fetch('schedule.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    output = await res.json();
+  } catch (err) {
+    $('meta').textContent = 'No schedule yet';
+    const banner = $('banner');
+    banner.className = 'banner warn';
+    banner.textContent = 'No schedule.json found yet. Run the "Worship schedule" workflow in GitHub Actions (Actions tab → Worship schedule → Run workflow) to build one.';
+    banner.classList.remove('hidden');
+    return;
+  }
+  proposal = clone(output.schedule || {});
+  schedule = clone(proposal);
+  baseCtx = buildCtxFromOutput(output);
+  activeCtx = baseCtx;
+  $('meta').textContent = `${output.church} · ${output.serviceType ? output.serviceType.name : 'Greer service'} · ${output.monthLabel} · built ${fmtGenerated(output.generatedAt)}${output.sourceFile ? ' · prep report: ' + output.sourceFile.split('/').pop() : ''}`;
+  renderAll();
+  renderAvailabilityInfo();
+}
+
+// ---------- Schedule table ----------
+
+function optionNamesFor(position) {
+  const qualified = ROSTER[position] || [];
+  const others = ALL_PEOPLE.filter((p) => !qualified.includes(p));
+  return { qualified, others };
+}
+
+function makeSelect(position, date, index, current) {
+  const sel = document.createElement('select');
+  sel.dataset.position = position;
+  sel.dataset.date = date;
+  sel.dataset.index = String(index);
+  sel.setAttribute('aria-label', `${position} on ${date}`);
+  const blank = document.createElement('option');
+  blank.value = '';
+  blank.textContent = position === 'Vocals' ? '— vocalist —' : '—';
+  sel.appendChild(blank);
+  const { qualified, others } = optionNamesFor(position);
+  const g1 = document.createElement('optgroup');
+  g1.label = position + ' team';
+  for (const name of qualified) {
+    const o = document.createElement('option');
+    o.value = name; o.textContent = name;
+    g1.appendChild(o);
+  }
+  sel.appendChild(g1);
+  const g2 = document.createElement('optgroup');
+  g2.label = 'Other roster members';
+  for (const name of others) {
+    const o = document.createElement('option');
+    o.value = name; o.textContent = name;
+    g2.appendChild(o);
+  }
+  sel.appendChild(g2);
+  sel.value = current || '';
+  sel.addEventListener('change', onCellChange);
+  return sel;
+}
+
+function onCellChange(ev) {
+  const sel = ev.target;
+  const date = sel.dataset.date;
+  const position = sel.dataset.position;
+  const index = Number(sel.dataset.index || 0);
+  if (!schedule[date]) schedule[date] = {};
+  const arr = (schedule[date][position] || []).slice();
+  if (position === 'Vocals') {
+    while (arr.length < 2) arr.push('');
+    arr[index] = sel.value;
+    schedule[date][position] = arr.map((n) => (n || '').trim()).filter(Boolean);
+  } else {
+    schedule[date][position] = sel.value ? [sel.value] : [];
+  }
+  edited = JSON.stringify(schedule) !== JSON.stringify(proposal);
+  $('editNote').textContent = edited ? 'Edited — not yet entered in Planning Center' : '';
+  renderChecks();
+}
+
+function vocalsForDisplay(slots) {
+  const list = (slots && slots.Vocals) || [];
+  return [list[0] || '', list[1] || ''];
+}
+
+function renderScheduleTable() {
+  const table = $('scheduleTable');
+  table.textContent = '';
+  const thead = document.createElement('thead');
+  const hr = document.createElement('tr');
+  const thPos = document.createElement('th');
+  thPos.textContent = 'Position';
+  hr.appendChild(thPos);
+  for (const date of output.sundays) {
+    const th = document.createElement('th');
+    th.textContent = shortDate(date).header;
+    th.title = shortDate(date).full;
+    hr.appendChild(th);
+  }
+  thead.appendChild(hr);
+  table.appendChild(thead);
+  const tbody = document.createElement('tbody');
+  for (const position of POSITIONS) {
+    const tr = document.createElement('tr');
+    if (!REQUIRED_POSITIONS.includes(position)) tr.className = 'optional';
+    const tdPos = document.createElement('td');
+    tdPos.className = 'pos';
+    tdPos.textContent = position;
+    tr.appendChild(tdPos);
+    for (const date of output.sundays) {
+      const td = document.createElement('td');
+      const slots = schedule[date] || {};
+      if (position === 'Vocals') {
+        const vals = vocalsForDisplay(slots);
+        td.appendChild(makeSelect(position, date, 0, vals[0]));
+        td.appendChild(makeSelect(position, date, 1, vals[1]));
+      } else {
+        const list = slots[position] || [];
+        td.appendChild(makeSelect(position, date, 0, list[0] || ''));
+      }
+      tr.appendChild(td);
+    }
+    tbody.appendChild(tr);
+  }
+  table.appendChild(tbody);
+}
+
+// ---------- Checks, workload, recommendation ----------
+
+function renderChecks() {
+  const checked = checkSchedule(schedule, activeCtx);
+  const critical = checked.violations.filter((v) => v.severity === 'critical');
+  const attention = checked.violations.filter((v) => v.severity === 'attention');
+  const notes = checked.violations.filter((v) => v.severity === 'note');
+
+  const banner = $('banner');
+  banner.classList.remove('hidden');
+  if (critical.length) {
+    banner.className = 'banner bad';
+    banner.textContent = `${critical.length} critical rule violation${critical.length === 1 ? '' : 's'} must be fixed before entering the schedule` + (attention.length ? ` · ${attention.length} more item${attention.length === 1 ? '' : 's'} need attention.` : '.');
+  } else if (attention.length) {
+    banner.className = 'banner warn';
+    banner.textContent = `${attention.length} item${attention.length === 1 ? '' : 's'} need${attention.length === 1 ? 's' : ''} your attention before entering the schedule.`;
+  } else {
+    banner.className = 'banner ok';
+    banner.textContent = 'All scheduling rules pass. No exceptions.';
+  }
+
+  const box = $('violations');
+  box.textContent = '';
+  if (!critical.length && !attention.length) {
+    const ok = document.createElement('div');
+    ok.className = 'ok-box';
+    ok.textContent = 'No rule violations or exceptions. Every required position is filled, blockouts and restrictions are respected.';
+    box.appendChild(ok);
+  } else {
+    if (critical.length) {
+      const alert = document.createElement('div');
+      alert.className = 'alert critical';
+      const h = document.createElement('h3');
+      h.textContent = 'CRITICAL — FIX BEFORE ENTERING';
+      alert.appendChild(h);
+      const ul = document.createElement('ul');
+      ul.className = 'viol';
+      for (const v of critical) {
+        const li = document.createElement('li');
+        const badge = document.createElement('span');
+        badge.className = 'badge critical'; badge.textContent = 'Critical';
+        const cat = document.createElement('span');
+        cat.className = 'cat'; cat.textContent = v.category + ': ';
+        li.appendChild(badge); li.appendChild(cat); li.appendChild(document.createTextNode(v.message));
+        ul.appendChild(li);
+      }
+      alert.appendChild(ul);
+      box.appendChild(alert);
+    }
+    if (attention.length) {
+      const alert = document.createElement('div');
+      alert.className = 'alert';
+      const h = document.createElement('h3');
+      h.textContent = 'ATTENTION — REQUIRES DISCUSSION';
+      alert.appendChild(h);
+      const ul = document.createElement('ul');
+      ul.className = 'viol';
+      for (const v of attention) {
+        const li = document.createElement('li');
+        const badge = document.createElement('span');
+        badge.className = 'badge attention'; badge.textContent = 'Review';
+        const cat = document.createElement('span');
+        cat.className = 'cat'; cat.textContent = v.category + ': ';
+        li.appendChild(badge); li.appendChild(cat); li.appendChild(document.createTextNode(v.message));
+        ul.appendChild(li);
+      }
+      alert.appendChild(ul);
+      box.appendChild(alert);
+    }
+  }
+  if (notes.length) {
+    const nb = document.createElement('div');
+    nb.className = 'notes-box';
+    const h = document.createElement('h4');
+    h.textContent = 'Notes & preferences';
+    nb.appendChild(h);
+    const ul = document.createElement('ul');
+    for (const v of notes) {
+      const li = document.createElement('li');
+      const cat = document.createElement('span');
+      cat.className = 'cat'; cat.textContent = v.category + ': ';
+      li.appendChild(cat); li.appendChild(document.createTextNode(v.message));
+      ul.appendChild(li);
+    }
+    nb.appendChild(ul);
+    box.appendChild(nb);
+  }
+
+  // Workload
+  const wt = $('workloadTable');
+  wt.textContent = '';
+  const thead = document.createElement('thead');
+  const hr = document.createElement('tr');
+  for (const label of ['Person', `Previous Month (${output.prevMonthLabel})`, `Proposed Month (${output.monthLabel})`, 'Positions Assigned']) {
+    const th = document.createElement('th');
+    th.textContent = label;
+    hr.appendChild(th);
+  }
+  thead.appendChild(hr); wt.appendChild(thead);
+  const tbody = document.createElement('tbody');
+  for (const row of checked.workload) {
+    const tr = document.createElement('tr');
+    if (row.proposed === 0) tr.className = 'zero';
+    if (row.proposed >= 3) tr.className = 'heavy';
+    const cells = [row.person, String(row.previous), String(row.proposed), row.positions];
+    cells.forEach((text, i) => {
+      const td = document.createElement('td');
+      if (i === 1 || i === 2) td.className = 'num';
+      td.textContent = text;
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  }
+  wt.appendChild(tbody);
+
+  // Recommendation
+  const rec = $('recommendation');
+  rec.textContent = '';
+  const ul = document.createElement('ul');
+  for (const point of checked.recommendation.points) {
+    const li = document.createElement('li');
+    li.textContent = point;
+    ul.appendChild(li);
+  }
+  rec.appendChild(ul);
+
+  // Copy box
+  $('copyBox').value = buildCopyText();
+  $('editNote').textContent = edited ? 'Edited — not yet entered in Planning Center' : '';
+}
+
+function cellText(position, date) {
+  const slots = schedule[date] || {};
+  const list = (slots[position] || []).filter(Boolean);
+  return list.join(', ');
+}
+
+function buildCopyText() {
+  const headers = ['Position', ...output.sundays.map((d) => shortDate(d).header)];
+  const lines = [headers.join('\t')];
+  for (const position of POSITIONS) {
+    lines.push([position, ...output.sundays.map((d) => cellText(position, d))].join('\t'));
+  }
+  return lines.join('\n');
+}
+
+function renderAll() {
+  renderScheduleTable();
+  renderChecks();
+  renderExisting();
+  renderPrepWarnings();
+}
+
+function renderExisting() {
+  const existing = (activeCtx && activeCtx.existing) || {};
+  const dates = Object.keys(existing).filter((d) => existing[d] && existing[d].length).sort();
+  const box = $('existingBox');
+  const list = $('existingList');
+  list.textContent = '';
+  if (!dates.length) { box.classList.add('hidden'); return; }
+  box.classList.remove('hidden');
+  for (const date of dates) {
+    const li = document.createElement('li');
+    const parts = existing[date].map((m) => `${m.name} (${m.position}${m.status === 'unconfirmed' ? ', unconfirmed' : m.status === 'confirmed' ? ', confirmed' : ''})`);
+    li.textContent = `${shortDate(date).header}: ${parts.join('; ')}`;
+    list.appendChild(li);
+  }
+}
+
+function renderAvailabilityInfo() {
+  const c = (activeCtx || baseCtx || {}).sourceCounts || {};
+  const parts = [];
+  parts.push(`${c.planningCenterBlockouts || 0} Planning Center blockout occurrence${(c.planningCenterBlockouts || 0) === 1 ? '' : 's'}`);
+  if (c.prepBlockouts) parts.push(`${c.prepBlockouts} prep-report blockout${c.prepBlockouts === 1 ? '' : 's'}`);
+  if (c.prepAssignments) parts.push(`${c.prepAssignments} prep-report assignment${c.prepAssignments === 1 ? '' : 's'}`);
+  let text = 'Availability from Planning Center blockouts and other-service schedules: ' + parts.join(', ') + '.';
+  if (activeCtx && activeCtx.uploadCounts) {
+    const u = activeCtx.uploadCounts;
+    text += ` Uploaded prep report adds ${u.blockouts} confirmed blockout(s), ${u.unconfirmedBlockouts} unconfirmed blockout(s), ${u.assignments} assignment(s).`;
+  } else if (baseCtx && baseCtx.prepSource) {
+    text += ` Prep report source: ${baseCtx.prepSource}.`;
+  }
+  $('availSource').textContent = text;
+  renderPrepWarnings();
+}
+
+function renderPrepWarnings() {
+  const ul = $('prepWarnings');
+  ul.textContent = '';
+  const all = [...((baseCtx && baseCtx.prepWarnings) || []), ...((activeCtx && activeCtx.uploadCounts && uploadedPrep && uploadedPrep.warnings) || [])];
+  for (const w of all.slice(0, 12)) {
+    const li = document.createElement('li');
+    li.textContent = w;
+    ul.appendChild(li);
+  }
+  const notes = ((baseCtx && baseCtx.notes) || []);
+  for (const n of notes.slice(0, 6)) {
+    const li = document.createElement('li');
+    li.textContent = n;
+    li.style.color = '#6b7280';
+    ul.appendChild(li);
+  }
+}
+
+// ---------- Availability upload ----------
+
+$('prepFile').addEventListener('change', async (ev) => {
+  const file = ev.target.files && ev.target.files[0];
+  if (!file) return;
+  $('prepStatus').textContent = 'Reading ' + file.name + '…';
+  try {
+    const text = await file.text();
+    const ext = (file.name.split('.').pop() || '').toLowerCase();
+    let type = ext === 'json' ? 'json' : 'csv';
+    const parsed = parseAvailabilityInput(text, output.month, type);
+    uploadedPrep = parsed;
+    activeCtx = buildCtxFromOutput(output);
+    applyPrepToCtx(activeCtx, parsed);
+    $('prepStatus').textContent = `${file.name}: ${parsed.blockouts.length} blockout(s), ${parsed.assignments.length} assignment(s), ${parsed.warnings.length} warning(s). Schedule re-checked.`;
+    $('rebuildBtn').disabled = false;
+    renderAvailabilityInfo();
+    renderChecks();
+  } catch (err) {
+    $('prepStatus').textContent = 'Could not read ' + file.name + ': ' + (err.message || 'unknown error');
+  }
+});
+
+$('rebuildBtn').addEventListener('click', () => {
+  if (!activeCtx) return;
+  const solved = solveSchedule(activeCtx);
+  schedule = clone(solved.schedule);
+  proposal = clone(schedule);
+  edited = false;
+  $('prepStatus').textContent = 'Proposal rebuilt with the uploaded availability. Review it before entering anything in Planning Center.';
+  renderAll();
+});
+
+$('resetBtn').addEventListener('click', () => {
+  schedule = clone(proposal);
+  edited = false;
+  renderScheduleTable();
+  renderChecks();
+});
+
+$('copyBtn').addEventListener('click', async () => {
+  const text = buildCopyText();
+  try {
+    await navigator.clipboard.writeText(text);
+    $('copyBtn').textContent = 'Copied ✓';
+    setTimeout(() => { $('copyBtn').textContent = 'Copy table'; }, 1800);
+  } catch (err) {
+    const box = $('copyBox');
+    box.focus();
+    box.select();
+    try { document.execCommand('copy'); $('copyBtn').textContent = 'Copied ✓'; setTimeout(() => { $('copyBtn').textContent = 'Copy table'; }, 1800); } catch (e2) {
+      $('copyBtn').textContent = 'Select the text below';
+    }
+  }
+});
+</script>
+</body>
+</html>

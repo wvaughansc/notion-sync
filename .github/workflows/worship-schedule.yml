@@ -1,0 +1,73 @@
+name: Worship schedule
+
+# Builds a read-only proposed schedule for Greer Adult Worship and commits it to
+# desk_widget/schedule.json for the page at /notion-sync/schedule.html.
+# It NEVER writes to Planning Center.
+on:
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "Month to plan (YYYY-MM). Leave blank for next month."
+        required: false
+        default: ""
+      availability_file:
+        description: "Optional prep report path in the repo (PDF, CSV, TXT or JSON). Blank checks scheduler/availability.*"
+        required: false
+        default: ""
+  schedule:
+    # 20th of each month at 14:00 UTC (9/10 AM Eastern): proposes the next month
+    - cron: "0 14 20 * *"
+  push:
+    branches: [main, freebuff/513bfe8415f42389075c2995]
+    paths:
+      - "scheduler/**"
+      - ".github/workflows/worship-schedule.yml"
+      - "desk_widget/scheduler-rules.js"
+      - "desk_widget/schedule.html"
+
+permissions:
+  contents: write   # commit desk_widget/schedule.json
+  actions: write    # dispatch deploy-dashboard.yml after the data changes
+
+concurrency:
+  group: worship-schedule
+  cancel-in-progress: false
+
+jobs:
+  schedule:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TZ: America/New_York
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch Planning Center data (read-only)
+        run: node scheduler/fetch-pco.mjs
+        env:
+          PCO_CLIENT_ID: ${{ secrets.PCO_CLIENT_ID }}
+          PCO_CLIENT_SECRET: ${{ secrets.PCO_CLIENT_SECRET }}
+          PCO_SERVICE_TYPE_ID: ${{ secrets.PCO_SERVICE_TYPE_ID }}
+          MONTH: ${{ inputs.month || '2027-02' }}
+      - name: Build proposed schedule
+        run: node scheduler/build.mjs --availability "${{ inputs.availability_file }}"
+        env:
+          AVAILABILITY_FILE: ${{ inputs.availability_file }}
+      - name: Commit schedule data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add desk_widget/schedule.json
+          if git diff --cached --quiet; then
+            echo "No schedule changes to commit"
+          else
+            git commit -m "Update proposed worship schedule [skip ci]"
+            git push
+          fi
+      - name: Publish page
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run deploy-dashboard.yml --ref main
