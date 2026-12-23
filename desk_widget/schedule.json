@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T17:17:05.515Z",
+  "generatedAt": "2026-12-23T17:25:10.928Z",
   "church": "Greer Adult Worship",
   "month": "2027-01",
   "monthLabel": "January 2027",
@@ -2753,6 +2753,5 @@
     ],
     "prepWarnings": [],
     "prepSource": null
-  },
-  "sourceFile": null
+  }
 }
