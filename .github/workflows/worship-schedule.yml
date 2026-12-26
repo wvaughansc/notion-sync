@@ -41,11 +41,22 @@ jobs:
           node-version: 20
       - name: Choose month
         id: month
+        env:
+          MONTH_INPUT: ${{ inputs.month }}
         run: |
-          MONTH="${{ inputs.month }}"
+          MONTH="$MONTH_INPUT"
+          # Validate the input before using it (empty or YYYY-MM only)
+          if [ -n "$MONTH" ] && ! printf '%s' "$MONTH" | grep -Eq '^[0-9]{4}-(0[1-9]|1[0-2])$'; then
+            echo "Error: month must be empty or in YYYY-MM format (got: $MONTH)"
+            exit 1
+          fi
           # On a code push, refresh the month the page is already showing.
           if [ -z "$MONTH" ] && [ "${GITHUB_EVENT_NAME}" = "push" ] && [ -f desk_widget/schedule.json ]; then
             MONTH=$(node -e "try{console.log(require('./desk_widget/schedule.json').month||'')}catch(e){console.log('')}")
+          fi
+          if [ -n "$MONTH" ] && ! printf '%s' "$MONTH" | grep -Eq '^[0-9]{4}-(0[1-9]|1[0-2])$'; then
+            echo "Error: month must be empty or in YYYY-MM format (got: $MONTH)"
+            exit 1
           fi
           echo "month=$MONTH" >> "$GITHUB_OUTPUT"
       - name: Fetch Planning Center data (read-only)
